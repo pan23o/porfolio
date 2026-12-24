@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iván Ledesma, porfolio</title>
+<meta property="og:title" content="Iván Ledesma, porfolio">
+<meta property="og:description" content="Cuatro aplicaciones propias: KCALculator, Alfred, LOLBITS y OneBase.">
+<meta property="og:url" content="https://pan23o.github.io/porfolio/">
+<meta property="og:image" content="https://pan23o.github.io/porfolio/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Cuatro aplicaciones creadas por Iván Ledesma: KCALculator, Alfred, LOLBITS y OneBase.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17141c);--ink:light-dark(#17141c,#f6f3fa);--soft:light-dark(#55505f,#bdb6c9);
+ --sol:#ffd93b;--brasa:#ff7a3d;--lila:#b9a2ff;--mar:#12305c;--oro:#f0c263;--tinta:#17141c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2{font-stretch:122%;font-weight:850;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.9rem);max-width:17ch}
+h2{font-size:clamp(2.1rem,5.6vw,4.4rem)}
+h3{font-size:1.06rem;font-weight:750;line-height:1.3}
+
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:18px;font-weight:600}
+nav b{margin-inline-end:auto;font-stretch:115%;font-weight:800}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(28px,4.500vw,60px) clamp(28px,4vw,48px)}
+.top p{color:var(--soft);font-size:1.12rem;max-width:36em}
+
+/* Las cuatro apps en fila: la que se señala se abre */
+.fila{display:flex;height:clamp(330px,46vh,500px)}
+.fila a{flex:1;position:relative;overflow:hidden;text-decoration:none;background:var(--c);color:var(--t);transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.fila a:hover,.fila a:focus-visible{flex-grow:1.9}
+.fila a:focus-visible{outline-offset:-6px}
+.fila span{position:absolute;inset:20px 22px auto;font-weight:800;font-stretch:112%;font-size:clamp(1.05rem,1.900vw,1.600rem);letter-spacing:-.02em;line-height:1.1}
+.fila small{display:block;font-size:15px;font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1.35;margin-top:6px}
+.fila img{position:absolute;top:122px;left:22px;width:auto;max-width:none;height:clamp(300px,44vh,480px);border-radius:14px}
+
+.k{--c:var(--sol);--t:var(--tinta)}.a{--c:var(--brasa);--t:var(--tinta)}.l{--c:var(--lila);--t:var(--tinta)}.o{--c:var(--mar);--t:#fff}
+article{background:var(--c);color:var(--t);padding-block:clamp(56px,8vw,112px)}
+.cab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.cab p{font-size:1.16rem;max-width:34em}
+.o h2{color:var(--oro)}
+figure img{border-radius:16px}
+figcaption{font-size:15px;margin-top:10px;max-width:60ch}
+.duo{display:grid;gap:clamp(24px,4vw,60px);align-items:center}
+.k .duo{grid-template-columns:minmax(0,370px) minmax(0,1fr)}
+.k figure img{border-radius:34px;border:9px solid var(--tinta)}
+.a .duo{grid-template-columns:minmax(0,1fr) minmax(0,250px);align-items:end}
+.a .mov img{border-radius:28px;border:7px solid var(--tinta)}
+.dato{font-weight:850;font-stretch:122%;letter-spacing:-.04em;font-size:clamp(3.1rem,10vw,7.800rem);line-height:.9;white-space:nowrap}
+.dato+p{font-size:1.16rem;max-width:32em;margin-top:14px}
+.barras{display:grid;gap:10px;margin:26px 0 0;max-width:560px}
+.barras div{display:grid;grid-template-columns:7.500em minmax(0,1fr);gap:12px;align-items:center}
+.barras dd{height:34px;background:#17141c1f;border-radius:6px}
+.barras i{display:flex;align-items:center;justify-content:flex-end;height:100%;padding-inline-end:10px;border-radius:6px;background:var(--tinta);color:#fff;font-style:normal;font-weight:700}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px;margin-top:clamp(32px,4vw,52px)}
+.k .pts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:38px}
+.pts p{margin-top:5px}
+.pie{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:clamp(32px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border-radius:10px;background:var(--tinta);color:#fff;font-weight:700;text-decoration:none}
+.o .btn{background:var(--oro);color:var(--tinta)}
+.btn:hover{text-decoration:underline}
+.permiso{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:center;margin-top:clamp(36px,5vw,64px)}
+.permiso h3{font-size:clamp(1.500rem,2.600vw,2.200rem);font-stretch:114%;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+
+.yo{padding-block:clamp(56px,8vw,112px)}
+.yo h2{font-size:clamp(1.900rem,4.400vw,3.300rem);max-width:20ch}
+.yo .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 64px;margin-top:36px}
+.yo p{color:var(--soft);margin-top:6px;max-width:58ch}
+.tec{display:grid;gap:0;margin-top:44px}
+.tec div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 20px;padding-block:13px;border-top:1px solid light-dark(#dcd8e3,#3b3545)}
+.tec dt{font-weight:750}
+footer{background:var(--tinta);color:#fff;padding-block:clamp(52px,7vw,96px) 34px}
+footer h2{font-size:clamp(1.900rem,4.800vw,3.700rem);max-width:18ch}
+.correo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
+.correo a{font-size:clamp(1.02rem,2.400vw,1.500rem);font-weight:700;overflow-wrap:anywhere}
+.correo button{min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:var(--sol);color:var(--tinta);font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}
+footer small{display:block;font-size:14px;color:#bdb6c9;margin-top:52px;max-width:80ch}
+
+@media(max-width:820px){
+ .top,.cab,.permiso,.yo .g,.k .duo{grid-template-columns:minmax(0,1fr)}
+ .k figure{max-width:310px;margin-inline:auto}
+ .pts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fila{flex-wrap:wrap;height:auto}
+ .fila a,.fila a:hover,.fila a:focus-visible{flex:1 0 50%;height:236px}
+ .fila span{inset:16px 16px auto}
+ .fila img{top:112px;left:16px;height:240px}
+}
+@media(max-width:560px){
+ .pts,.k .pts{grid-template-columns:minmax(0,1fr);gap:20px}
+ .a .duo{grid-template-columns:minmax(0,1fr)}
+ .a .mov{max-width:240px;margin-inline:auto}
+ .tec div{grid-template-columns:minmax(0,1fr)}
+ nav b{flex-basis:100%}
+ nav{gap:0 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{.fila{display:none}article{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="w">
+ <nav aria-label="Secciones"><b>Iván Ledesma</b><a href="#proyectos">Proyectos</a><a href="#trabajo">Cómo trabajo</a><a href="#contacto">Contacto</a></nav>
+ <div class="top">
+  <h1>Hago las aplicaciones que echo en falta.</h1>
+  <p>Estas son cuatro: una para comer mejor, un asistente de voz, una para League of Legends y otra para llevar al día las series. Las he llevado de la idea a una aplicación que funciona.</p>
+ </div>
+</header>
+
+<div class="fila" id="proyectos">
+ <a class="k" href="#kcalculator"><span>KCALculator<small>Calorías con una foto</small></span><img src="img/kcal.webp" alt=""></a>
+ <a class="a" href="#alfred"><span>Alfred<small>Asistente de voz</small></span><img src="img/alfred.webp" alt=""></a>
+ <a class="l" href="#lolbits"><span>LOLBITS<small>League of Legends</small></span><img src="img/lolbits.webp" alt=""></a>
+ <a class="o" href="#onebase"><span>OneBase<small>Series y películas</small></span><img src="img/onebase.webp" alt=""></a>
+</div>
+
+<main>
+<article class="k" id="kcalculator"><div class="w">
+ <div class="cab"><h2>KCALculator</h2><p>Haces una foto al plato y la app propone los ingredientes, los gramos y las calorías. Tú corriges lo que haga falta y queda apuntado en el diario.</p></div>
+ <div class="duo">
+  <figure><img src="img/kcal.webp" width="780" height="1688" alt="Diario de KCALculator: calorías consumidas, proteína, carbohidratos, grasas y comidas del día"><figcaption>El diario, con datos de ejemplo.</figcaption></figure>
+  <div>
+   <p class="dato">73 de 100</p>
+   <p>fotos de móvil con el plato completo acertado, en mis pruebas. La versión anterior se quedaba en 62.</p>
+   <dl class="barras">
+    <div><dt>Versión 5.3</dt><dd><i style="width:73%">73</i></dd></div>
+    <div><dt>La anterior</dt><dd><i style="width:62%">62</i></dd></div>
+   </dl>
+   <ul class="pts">
+    <li><h3>Inteligencia artificial propia</h3><p>Un modelo afinado para reconocer 63 grupos de alimentos. Funciona dentro del móvil.</p></li>
+    <li><h3>Código de barras sin conexión</h3><p>Más de 80.000 productos guardados en la propia app.</p></li>
+    <li><h3>Comida y entrenamiento</h3><p>Lee pasos, sueño y pulso de Health Connect y los entrenamientos de Hevy.</p></li>
+    <li><h3>Mejora con datos</h3><p>Comparo los modelos con fotos que no han visto al entrenar.</p></li>
+   </ul>
+   <div class="pie"><p>App para Android. Se la enseño a quien quiera verla.</p></div>
+  </div>
+ </div>
+</div></article>
+
+<article class="a" id="alfred"><div class="w">
+ <div class="cab"><h2>Alfred</h2><p>Un mayordomo para el PC y el móvil. Le dices «Alfred» y le pides algo en voz alta: abre programas, busca en internet, te recuerda cosas y te contesta hablando.</p></div>
+ <div class="duo">
+  <figure><img src="img/alfred.webp" width="1225" height="850" alt="Ventana de Alfred en Windows respondiendo qué tiempo hace en Sevilla"><figcaption>En Windows.</figcaption></figure>
+  <figure class="mov"><img src="img/alfred-movil.webp" width="600" height="1333" alt="Alfred en Android con recordatorios y la lista de la compra"><figcaption>En Android.</figcaption></figure>
+ </div>
+ <div class="permiso">
+  <img src="img/alfred-permiso.webp" width="1024" height="400" alt="Alfred pide permiso antes de crear un archivo, con los botones Autorizar y Rechazar">
+  <div><h3>Lo delicado no lo hace sin permiso</h3><p>Antes de enviar un mensaje o crear un archivo, enseña exactamente qué va a hacer y espera un sí. Cada permiso vale para una sola acción y caduca.</p></div>
+ </div>
+ <ul class="pts">
+  <li><h3>Privado</h3><p>La voz y la inteligencia artificial funcionan en los aparatos del usuario. A internet solo sale lo que hay que buscar.</p></li>
+  <li><h3>Entiende el andaluz</h3><p>El reconocimiento de voz está ajustado para el acento de aquí, y aprende de las correcciones.</p></li>
+  <li><h3>Probado</h3><p>672 pruebas automáticas superadas en la versión 0.10.5. Sigue en desarrollo.</p></li>
+ </ul>
+ <div class="pie"><a class="btn" href="https://pan23o.github.io/alfred/">Ver la web de Alfred</a><p>Windows y Android, gratis.</p></div>
+</div></article>
+
+<article class="l" id="lolbits"><div class="w">
+ <div class="cab"><h2>LOLBITS</h2><p>Un compañero de escritorio para League of Legends. Eliges campeón y la app deja puestas las runas y los objetos, sin salir a buscarlos en una web.</p></div>
+ <figure><img src="img/lolbits.webp" width="1600" height="1000" alt="LOLBITS con el campeón Teemo equipado, la partida y los objetos recomendados"><figcaption>La pantalla de inicio durante una partida.</figcaption></figure>
+ <ul class="pts">
+  <li><h3>173 campeones</h3><p>Objetos, runas, rivales difíciles y buenos compañeros, con el parche y la fuente de cada dato.</p></li>
+  <li><h3>Una nota al terminar</h3><p>Puntúa la partida del 0 al 10 y señala un punto fuerte y otro que mejorar.</p></li>
+  <li><h3>Actualizaciones ligeras</h3><p>Se actualiza sola y con firma. La 7.0.58 descarga 1,6 MB en vez de los 31 MB del programa entero.</p></li>
+ </ul>
+ <div class="pie"><a class="btn" href="https://pan23o.github.io/lolbits/">Ver la web de LOLBITS</a><p>Windows 10 y 11.</p></div>
+</div></article>
+
+<article class="o" id="onebase"><div class="w">
+ <div class="cab"><h2>OneBase</h2><p>Una biblioteca personal para anime, series y películas. Dice por qué capítulo vas, qué te queda y cuándo sale el siguiente.</p></div>
+ <figure><img src="img/onebase.webp" width="1600" height="1125" alt="Inicio de OneBase con estadísticas de la biblioteca y las series a medias"><figcaption>La página de inicio, con una biblioteca de ejemplo.</figcaption></figure>
+ <ul class="pts">
+  <li><h3>Avisa de capítulos nuevos</h3><p>Un proceso en el servidor lo comprueba cada seis horas y manda una notificación aunque la web esté cerrada.</p></li>
+  <li><h3>Tu cuenta en cualquier sitio</h3><p>La lista se guarda al momento y se sincroniza. Cada usuario solo puede ver sus datos.</p></li>
+  <li><h3>Fichas completas</h3><p>Usa AniList para el anime y TMDB para series y películas.</p></li>
+ </ul>
+ <div class="pie"><p>Aplicación web.</p></div>
+</div></article>
+
+<section class="yo" id="trabajo"><div class="w">
+ <h2>Cómo trabajo</h2>
+ <div class="g">
+  <div><h3>Parto de un problema mío</h3><p>Uso lo que hago. Así veo pronto lo que falla y lo que sobra.</p></div>
+  <div><h3>Programo con inteligencia artificial</h3><p>Trabajo con Claude Code y Codex. Yo decido qué se construye, cómo debe comportarse y cuándo está listo.</p></div>
+  <div><h3>Pruebo antes de publicar</h3><p>Comparo cada versión con la anterior y apunto también lo que empeora.</p></div>
+  <div><h3>Pienso en quien lo va a usar</h3><p>Vengo de Comercio y Marketing y he hecho prácticas en un supermercado. Me fijo en que se entienda a la primera.</p></div>
+ </div>
+ <dl class="tec">
+  <div><dt>Móvil</dt><dd>Android, Kotlin y Java</dd></div>
+  <div><dt>Escritorio</dt><dd>Python en Windows, con instalador y actualizaciones</dd></div>
+  <div><dt>Web</dt><dd>HTML, CSS, JavaScript, Supabase, Vercel y GitHub Pages</dd></div>
+  <div><dt>IA</dt><dd>Modelos de imagen, voz y texto que funcionan en el propio equipo</dd></div>
+  <div><dt>Idiomas</dt><dd>Español nativo, inglés medio</dd></div>
+ </dl>
+</div></section>
+</main>
+
+<footer id="contacto"><div class="w">
+ <h2>¿Hablamos? Te las enseño funcionando.</h2>
+ <div class="correo"><a href="mailto:ivanledesmamartinez2007@gmail.com">ivanledesmamartinez2007@gmail.com</a><button id="copiar" type="button">Copiar correo</button></div>
+ <p style="margin-top:20px"><a href="https://github.com/pan23o">github.com/pan23o</a></p>
+ <small>LOLBITS es un proyecto independiente, sin respaldo ni patrocinio de Riot Games. League of Legends y su arte pertenecen a Riot Games. OneBase usa la API de TMDB, pero no está avalado ni certificado por TMDB.</small>
+</div></footer>
+
+<script>
+{
+ const b = document.getElementById('copiar')
+ b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('ivanledesmamartinez2007@gmail.com'); b.textContent = 'Correo copiado' }
+  catch { b.textContent = 'Selecciónalo y cópialo a mano' }
+  setTimeout(() => b.textContent = 'Copiar correo', 2500)
+ })
+}
+</script>
+</body>
+</html>
