@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffd93b">
+<title>KCALculator, las calorías con una foto</title>
+<meta name="description" content="Haces una foto al plato y KCALculator te dice qué hay, cuánto pesa y cuántas calorías tiene. Pruébalo aquí mismo.">
+<meta property="og:title" content="KCALculator, las calorías con una foto">
+<meta property="og:description" content="Foto al plato y a comer. Pruébalo aquí mismo.">
+<meta property="og:url" content="https://pan23o.github.io/porfolio/web-kcalculator/">
+<meta property="og:image" content="https://pan23o.github.io/porfolio/web-kcalculator/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg">
+<link rel="preload" href="letras/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#app">Ir a la app</a>
+
+<div class="isla" id="isla"><i aria-hidden="true">K</i><p id="isla-texto" role="status">KCALculator</p></div>
+
+<main>
+<section class="portada" id="inicio">
+ <div class="dicho">
+  <h1>Foto<br>al plato<br>y a comer.</h1>
+  <p class="frase">KCALculator mira la foto y te dice qué hay, cuánto pesa y cuántas calorías tiene. Si algo no cuadra, mueves los gramos.</p>
+  <div class="menu" id="menu" role="group" aria-label="Elige un plato"></div>
+  <div class="gramos" id="gramos"></div>
+ </div>
+ <div class="mesa" id="mesa">
+  <canvas id="plato" role="img" aria-label="Un plato visto desde arriba. El borde se llena según las calorías."></canvas>
+  <div class="etiquetas" id="etiquetas" aria-hidden="true"></div>
+  <div class="visor" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  <div class="total" aria-live="polite"><b id="kcal">0</b><span>kcal</span><small id="macros"></small></div>
+  <button type="button" class="disparo" id="disparo"><i aria-hidden="true"></i><span>Hacer la foto</span></button>
+ </div>
+</section>
+
+<section class="movil" id="app" style="--antes:var(--sol);--b:72%">
+ <div class="cuenta">
+  <h2>Esta es la app. Tócala.</h2>
+  <p>Es la de verdad, con un día de ejemplo. Abre el desayuno, apunta un vaso de agua o mira la semana.</p>
+  <p class="letra">Lo que hagas aquí no se guarda en ningún sitio. La foto con IA solo funciona en el móvil.</p>
+  <button type="button" class="boton" id="reinicia">Empezar de cero</button>
+ </div>
+ <div class="telefono" id="telefono"><p>Abriendo la app…</p></div>
+</section>
+
+<section class="caja" id="caja" style="--antes:var(--tinta);--b:14%">
+ <div class="cuenta">
+  <h2>En el súper, pásalo por caja</h2>
+  <p>Escaneas el código y sale lo que lleva. Hay más de 80.000 guardados en el móvil, así que funciona sin cobertura.</p>
+ </div>
+ <div class="linea">
+  <div class="cinta" id="cinta" role="group" aria-label="Pulsa un producto para escanearlo"></div>
+  <div class="laser" id="laser" aria-hidden="true"></div>
+ </div>
+ <div class="ticket" aria-live="polite"><div class="papel"><b>KCALculator</b><ol id="compra"><li class="nada">Pulsa un producto de la cinta</li></ol><p><span>Total</span><strong id="suma">0 kcal</strong></p></div></div>
+</section>
+
+<section class="peso" id="peso" style="--antes:var(--cielo);--b:60%">
+ <div class="cuenta">
+  <h2>Pesan igual. No cuentan igual.</h2>
+  <p id="porque"></p>
+  <div class="menu" id="secos" role="group" aria-label="Elige qué pesas"></div>
+  <label class="mando"><span>En la báscula <b id="v-peso">100 g</b></span><input type="range" id="m-peso" min="20" max="200" step="5" value="100"></label>
+ </div>
+ <div class="basculas">
+  <figure><canvas id="crudo"></canvas><figcaption><span id="n-crudo">En seco</span><b id="k-crudo"></b></figcaption></figure>
+  <figure><canvas id="cocido"></canvas><figcaption><span>Cocido</span><b id="k-cocido"></b></figcaption></figure>
+ </div>
+</section>
+
+<section class="racha" id="racha" style="--antes:var(--tomate);--b:22%">
+ <div class="llama"><img id="llama" src="app/level0.png" width="240" height="240" alt=""></div>
+ <div class="cuenta">
+  <h2><span id="dias">1 día</span> <span id="seguido">seguido</span></h2>
+  <p>Cada día que apuntas alimenta la llama. Tiene 100 formas y la última llega a los 1.000 días.</p>
+  <label class="mando"><span>Días seguidos</span><input type="range" id="m-dias" min="0" max="99" value="7"></label>
+ </div>
+</section>
+
+<section class="acierto" id="acierto" style="--antes:var(--tinta);--b:80%">
+ <div class="cuenta">
+  <h2><span id="cuantos">73</span> de cada 100 platos, enteros</h2>
+  <p>Solo cuenta si acierta todos los ingredientes. Son mis pruebas con fotos de móvil que la IA no había visto antes.</p>
+  <p>Cuando falla, lo corriges tú y la app lo recuerda para la próxima.</p>
+  <div class="menu" id="version" role="group" aria-label="Versión de la IA"><button type="button" data-n="62" aria-pressed="false">La IA de antes</button><button type="button" data-n="73" aria-pressed="true">La de ahora</button></div>
+ </div>
+ <div class="cien" id="cien" aria-hidden="true"></div>
+</section>
+
+<section class="final" id="final" style="--antes:var(--lechuga);--b:34%">
+ <h2>Lo que se suele preguntar</h2>
+ <div class="dudas">
+  <details open><summary>¿Mi foto sale del móvil?</summary><p>No hace falta. La IA va dentro de la app y mira la foto en tu propio móvil.</p></details>
+  <details><summary>¿Son calorías exactas?</summary><p>Son una estimación. Desde una foto no se ve el aceite ni lo que hay debajo. Si pesas la comida, pon tus gramos y la cuenta sale mucho mejor.</p></details>
+  <details><summary>¿Cuenta el ejercicio?</summary><p>Sí. Lee los pasos y lo que gastas de Health Connect, y tus entrenamientos de Hevy.</p></details>
+  <details><summary>¿Dónde la descargo?</summary><p>Todavía no está publicada. Es una app de Android que uso yo a diario y que sigo mejorando.</p></details>
+ </div>
+ <a class="boton" href="https://pan23o.github.io/porfolio/">Ver mis otras aplicaciones</a>
+</section>
+</main>
+<footer><p>Hecha por Iván Ledesma. Valores nutricionales de USDA y Open Food Facts.</p></footer>
+<noscript><p class="sin">Esta web necesita JavaScript para las demostraciones.</p></noscript>
+<script src="pagina.js"></script>
+</body>
+</html>
