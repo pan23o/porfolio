@@ -1,0 +1,29 @@
+/* Existing controls photographed consistently: no new feature or layout engine. */
+body .ob-library-page .ob-library-tabs {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;
+  border:1px solid var(--line,#303030);border-radius:13px;background:var(--panel,#151515);overflow:visible;
+}
+body .ob-library-page .ob-library-tab {
+  justify-content:center;min-height:44px;min-width:0;padding:7px 8px;gap:6px;border-radius:9px;
+  color:var(--muted,#aaa);font-weight:650;font-size:13px;transition:background .16s ease,color .16s ease;
+}
+body .ob-library-page .ob-library-tab.active {background:var(--soft,#252019);color:var(--accent,#e4bc70);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,#e4bc70) 35%,transparent)}
+body .ob-library-page .ob-library-tab.active::after {display:none}
+body .ob-library-page .ob-library-tab:hover {background:var(--soft,#242424)}
+body .ob-library-page .ob-library-tab span {background:transparent;font-size:11px;font-variant-numeric:tabular-nums;padding:0 2px;color:inherit}
+body .ob-library-page .ob-library-filter-toggle,body .ob-library-heading .ob-page-add {min-height:44px;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+body .ob-library-page .ob-library-filter-grid :is(button,select),body .ob-library-page .ob-library-search {min-height:44px}
+body .ob-library-page .ob-anime-card .ob-card-delete {width:38px;height:38px;z-index:9;}
+body .ob-library-page .ob-anime-card:focus-within .ob-card-delete {opacity:1;transform:none}
+body .ob-library-page .ob-card-delete:focus-visible {outline:2px solid #ff8585;outline-offset:3px}
+body .ob-library-page .ob-card-open:active,body .ob-library-page .ob-library-tab:active {transform:scale(.99)}
+.ob-release-card .ob-release-date {display:block;width:fit-content;margin:6px 0 2px;padding:5px 9px;border-radius:6px;background:#d6aa5320;color:#e9c47d;font-size:13px;line-height:1.35;font-weight:750;font-variant-numeric:tabular-nums;}
+.ob-release-card .ob-release-countdown {font-size:11px;line-height:1.4;margin-top:3px;color:var(--muted,#b4b4b4)}
+.ob-release-card .ob-release-countdown[data-release-at]{color:var(--accent,#e4bc70);font-variant-numeric:tabular-nums}
+.ob-release-card .ob-release-watch {min-height:44px;}
+#ob-screen-modal .ob-screen-detail-actions button,#ob-screen-modal .ob-screen-search button,#ob-screen-modal .ob-screen-page {min-height:44px;line-height:1.3}
+#ob-screen-modal .ob-screen-episode {min-height:44px;}
+#ob-screen-modal .ob-screen-detail-actions button:focus-visible,#ob-screen-modal .ob-screen-episode:focus-visible {outline:2px solid var(--accent,#e4bc70);outline-offset:2px}
+#ob-screen-modal .ob-screen-detail-actions button:disabled,#ob-screen-modal .ob-screen-page:disabled {opacity:.5;cursor:not-allowed}
+@media (max-width:480px){body .ob-library-page .ob-library-tabs{gap:3px;padding:4px}body .ob-library-page .ob-library-tab{font-size:11px;padding:6px 2px;gap:3px;letter-spacing:-.2px}body .ob-library-page .ob-library-tab span{font-size:10px;padding:0}body .ob-library-page .ob-anime-card .ob-card-delete{width:40px;height:40px}#ob-screen-modal .ob-screen-detail-actions button{min-height:44px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){body .ob-library-page .ob-library-tab,body .ob-library-page .ob-card-open,body .ob-library-page .ob-card-delete{transition:none!important;transform:none!important}}

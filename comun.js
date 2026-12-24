@@ -1,9 +1,6 @@
-// Navegación entre pantallas, pestañas, visor y utilidades que usan las cuatro demos.
+// Navegación entre pantallas, pestañas y marcos con las webs reales.
 const $ = (s, d = document) => d.querySelector(s)
 const $$ = (s, d = document) => [...d.querySelectorAll(s)]
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
-const num = (x, d = 0) => Number(x).toLocaleString('es-ES', {maximumFractionDigits: d})
-const espera = ms => new Promise(r => setTimeout(r, ms))
 const alEntrar = {}
 
 {
@@ -63,13 +60,44 @@ const alEntrar = {}
     elige(0)
   })
 
-  $$('.ver').forEach(b => b.onclick = () => {
-    const i = $('#visor img')
-    i.src = b.dataset.img
-    i.alt = b.dataset.alt
-    $('#visor').showModal()
+  // Cada marco carga la web real al entrar, y la reduce para que se vea como en un ordenador.
+  $$('.marco').forEach(marco => {
+    const escena = $('.escena', marco), caps = $('.caps', marco), soloMovil = marco.classList.contains('solo-movil')
+    let modo = soloMovil ? 'movil' : 'pc', web
+    const ajusta = () => {
+      const W = escena.clientWidth, H = escena.clientHeight
+      if (!web || !W) return
+      const ancho = modo === 'movil' ? Math.min(W, 390) : W < 600 ? W : Math.max(W, 1280)
+      const escala = modo === 'movil' ? 1 : W / ancho
+      Object.assign(web.style, {width: ancho + 'px', height: H / escala + 'px', transform: `scale(${escala})`, left: modo === 'movil' ? (W - ancho) / 2 + 'px' : 0})
+    }
+    new ResizeObserver(ajusta).observe(escena)
+    alEntrar[marco.closest('.vista').id.slice(2)] = () => {
+      if (web) return
+      web = document.createElement('iframe')
+      web.title = marco.dataset.titulo
+      web.allow = 'autoplay; fullscreen'
+      web.onload = () => $('p', escena)?.remove()
+      web.src = marco.dataset.src
+      escena.append(web)
+      ajusta()
+    }
+    const pulsa = (a, b) => [a, b].forEach((x, i) => $(`[data-m=${x}]`, marco)?.setAttribute('aria-pressed', !i))
+    $('.util', marco).onclick = e => {
+      const m = e.target.dataset.m
+      if (m === 'toda') return document.fullscreenElement ? document.exitFullscreen() : marco.requestFullscreen()
+      if (m === 'web' || m === 'app') {
+        escena.hidden = m === 'app'
+        caps.hidden = m === 'web'
+        $$('[data-m=pc],[data-m=movil]', marco).forEach(b => b.hidden = m === 'app')
+        pulsa(m, m === 'web' ? 'app' : 'web')
+      }
+      if (m === 'pc' || m === 'movil') { modo = m; pulsa(m, m === 'pc' ? 'movil' : 'pc') }
+      ajusta()
+    }
+    if (!document.fullscreenEnabled) $('[data-m=toda]', marco).remove()
+    marco.addEventListener('fullscreenchange', () => $('[data-m=toda]', marco).textContent = document.fullscreenElement ? 'Salir' : 'Pantalla completa')
   })
-  $('#visor').onclick = e => { if (e.target.id === 'visor') e.target.close() }
 
   $('#copiar').onclick = async e => {
     const b = e.target
@@ -79,9 +107,4 @@ const alEntrar = {}
   }
 
   addEventListener('DOMContentLoaded', () => ruta(true))
-}
-
-// En el móvil la demo queda debajo de los botones: al pulsar uno, se baja hasta ella.
-const mira = id => {
-  if (innerWidth <= 860) $(id).scrollIntoView({behavior: 'smooth', block: 'center'})
 }

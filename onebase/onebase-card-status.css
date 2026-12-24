@@ -1,0 +1,31 @@
+/* One state token drives the visible label, full card frame and cover accent. */
+body .ob-library-page .ob-anime-card.is-watching { --ob-state-color: #73ffae; }
+body .ob-library-page .ob-anime-card.is-completed { --ob-state-color: #9bc6ff; }
+body .ob-library-page .ob-anime-card.is-pending { --ob-state-color: #df9dff; }
+body .ob-library-page .ob-anime-card.is-paused { --ob-state-color: #ffd36a; }
+body .ob-library-page .ob-anime-card.is-abandoned { --ob-state-color: #ff8585; }
+body .ob-library-page .ob-anime-card.is-waiting { --ob-state-color: #d5a3ff; }
+
+/* The extra specificity prevents theme, hover, favorite and rating rules from changing the state. */
+body .ob-library-page .ob-anime-card .ob-card-open,
+body .ob-library-page .ob-anime-card:hover .ob-card-open,
+body .ob-library-page .ob-anime-card .ob-card-open:focus-visible {
+  border: 2px solid var(--ob-state-color, var(--line,#303030)) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ob-state-color,#aaa) 24%, transparent),
+              0 0 15px color-mix(in srgb, var(--ob-state-color,#aaa) 18%, transparent) !important;
+}
+body .ob-library-page .ob-anime-card .ob-card-meta span:first-child {
+  color: var(--ob-state-color,#ddd) !important;
+  border-color: var(--ob-state-color,#ddd) !important;
+  background: color-mix(in srgb, var(--ob-state-color,#ddd) 12%, #111) !important;
+}
+body .ob-library-page .ob-anime-card .ob-card-cover::after {
+  background: var(--ob-state-color,#aaa) !important;
+}
+body .ob-library-page .ob-anime-card .ob-card-progress span {
+  background: var(--ob-state-color,#aaa) !important;
+}
+body .ob-library-page .ob-anime-card .ob-card-open:focus-visible {
+  outline: 2px solid var(--text,#fff) !important;
+  outline-offset: 3px;
+}
