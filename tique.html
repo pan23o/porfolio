@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tique de pedido, Iván Ledesma</title>
+<meta property="og:title" content="Tique de pedido">
+<meta property="og:description" content="Ábrelo para ver el tique y guardarlo como imagen.">
+<link rel="icon" href="img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+body{margin:0;min-height:100svh;box-sizing:border-box;padding:24px 16px 40px;background:#0a7a4a;color:#fff;font:18px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;display:grid;gap:18px;justify-items:center;align-content:start}
+img{width:min(460px,100%);height:auto;background:#fff}
+button{min-height:54px;padding:0 28px;border:0;border-radius:12px;background:#ffd93b;color:#17141c;font:750 18px Archivo,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<p role="status">Abriendo el tique…</p>
+<button type="button" hidden>Guardar la imagen</button>
+<img alt="Tique del pedido" hidden>
+<script src="tique.js"></script>
+<script>
+(async () => {
+  const [aviso, boton, imagen] = ['p', 'button', 'img'].map(s => document.querySelector(s))
+  try {
+    const foto = await dibujaTique(await abreTique(location.hash.slice(1)))
+    imagen.src = URL.createObjectURL(foto)
+    imagen.hidden = boton.hidden = false
+    aviso.hidden = true
+    boton.onclick = () => bajaTique(foto)
+  } catch { aviso.textContent = 'Este enlace no lleva un tique completo. Pide que te lo manden otra vez.' }
+})()
+</script>
+</body>
+</html>

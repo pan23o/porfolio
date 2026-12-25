@@ -1,6 +1,6 @@
-// Pedidos: pasos, precio orientativo, tique y envío a mi correo.
+// Pedidos: pasos, vista previa, precio orientativo, tique en imagen y envío por WhatsApp.
 {
-  const CORREO = 'ivanledesmamartinez2007@gmail.com'
+  const {correo: CORREO, whatsapp: WHATSAPP} = MIO
 
   // PRECIOS en euros. Para cambiarlos, toca solo estos números.
   const COSAS = {
@@ -20,8 +20,12 @@
     ia: ['Inteligencia artificial', 150],
     avisos: ['Avisos o correos automáticos', 45],
     reservas: ['Reservas o citas', 90],
+    carta: ['Carta o catálogo', 45],
+    galeria: ['Galería de fotos', 30],
+    mapa: ['Mapa y horario', 20],
+    whatsapp: ['Botón de WhatsApp', 15],
     idiomas: ['Otro idioma', 45],
-    logo: ['Logo y colores', 60]
+    logo: ['Logo sencillo', 60]
   }
   const PLAZOS = {
     calma: ['Sin prisa', 0],
@@ -29,22 +33,30 @@
     quincena: ['En dos semanas', 25],
     ya: ['Lo antes posible', 40]
   }
-  const USOS = ['Mi negocio', 'Un proyecto personal', 'Un evento', 'Estudios', 'Mi empresa, para dentro', 'Otro']
+  const USOS = ['Conseguir clientes', 'Vender', 'Dar citas o reservas', 'Enseñar mi trabajo', 'Organizarme por dentro', 'Otra cosa']
+  const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido'}
+  const COLORES = {'#0a7a4a': 'Verde', '#1457d9': 'Azul', '#d3222f': 'Rojo', '#ff7a3d': 'Naranja', '#ffd93b': 'Amarillo', '#e35d9b': 'Rosa', '#6b3fd4': 'Morado', '#17141c': 'Negro'}
+  const TENGO = ['Fotos', 'Textos', 'Dominio', 'Una web antigua']
 
   const euros = n => n.toLocaleString('es-ES') + ' €'
-  const forma = $('#pedido'), tique = $('#tique'), pasos = $$('fieldset', forma)
+  const forma = $('#pedido'), tique = $('#tique'), pasos = $$('fieldset', forma), fin = $('#hecho')
   const opcion = (tipo, nombre, valor, titulo, nota, precio) =>
     `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span><b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
 
   $('[data-op=cosa]').innerHTML = Object.entries(COSAS).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
   $('[data-op=uso]').innerHTML = USOS.map(u => opcion('radio', 'uso', u, u)).join('')
+  $('[data-op=estilo]').innerHTML = Object.entries(ESTILOS).map(([k, t]) => opcion('radio', 'estilo', k, t)).join('')
+  $('[data-op=color]').innerHTML = Object.entries(COLORES).map(([c, t]) => `<label class="bote" style="--b:${c}"><input type="radio" name="color" value="${c}" aria-label="${t}"><span></span></label>`).join('') +
+    '<label class="bote otro"><input type="color" id="otro-color" value="#00a3a3" aria-label="Elegir otro color"><span>Otro</span></label>'
   $('[data-op=extra]').innerHTML = Object.entries(EXTRAS).map(([k, [t, p]]) => opcion('checkbox', 'extra', k, t, '', '+' + euros(p))).join('')
+  $('[data-op=tengo]').innerHTML = TENGO.map(t => opcion('checkbox', 'tengo', t, t)).join('')
   $('[data-op=plazo]').innerHTML = Object.entries(PLAZOS).map(([k, [t, p]]) => opcion('radio', 'plazo', k, t, '', p ? `+${p} %` : 'sin recargo')).join('')
+  $('[name=estilo]').checked = $('[name=color]').checked = true
 
   const hoy = new Date()
   const numero = `${String(hoy.getFullYear()).slice(2)}${String(hoy.getMonth() + 1).padStart(2, 0)}${String(hoy.getDate()).padStart(2, 0)}-${Math.floor(1000 + Math.random() * 9000)}`
   const fecha = hoy.toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'})
-  let paso = 0
+  let paso = 0, vistos = 0, colorSuelto = '', segundo = '', logo = null, foto, enlace = ''
 
   const lee = () => {
     const d = new FormData(forma), v = n => (d.get(n) || '').trim()
@@ -52,11 +64,38 @@
     const base = COSAS[cosa]?.[2] || 0
     const suma = base + extras.reduce((s, e) => s + EXTRAS[e][1], 0)
     const prisa = plazo ? Math.round(suma * PLAZOS[plazo][1] / 100) : 0
-    return {cosa, hablar, extras, plazo, base, prisa, total: suma + prisa, uso: hablar ? '' : v('uso'), detalle: v('detalle'), nombre: v('nombre'), contacto: v('contacto'), via: v('via'), trampa: v('_honey')}
+    return {
+      cosa, hablar, extras, plazo, base, prisa, total: suma + prisa,
+      uso: hablar ? '' : v('uso'), negocio: hablar ? '' : v('negocio'), sector: hablar ? '' : v('sector'),
+      detalle: [hablar ? '' : v('detalle'), v('mensaje')].filter(Boolean).join('\n'),
+      estilo: hablar || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
+      nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
+    }
   }
-  // Los pasos que tocan: para hablar basta con el primero y el último.
+  // Para hablar basta con el primer paso y el último.
   const ruta = () => lee().hablar ? [0, pasos.length - 1] : pasos.map((_, i) => i)
   const precio = p => p.hablar ? 'Gratis' : p.cosa === 'otra' ? (p.total ? 'Desde ' + euros(p.total) : 'A medida') : euros(p.total)
+
+  const lineas = p => [
+    p.cosa && [COSAS[p.cosa][0], p.hablar ? '' : p.base ? euros(p.base) : 'a medida'],
+    ...p.extras.map(e => [EXTRAS[e][0], euros(EXTRAS[e][1])]),
+    p.prisa && [`Prisa (${PLAZOS[p.plazo][0].toLowerCase()})`, euros(p.prisa)]
+  ].filter(Boolean)
+  const datos = p => [
+    p.negocio && ['Negocio', p.negocio],
+    p.sector && ['A qué se dedica', p.sector],
+    p.uso && ['Para', p.uso],
+    p.estilo && ['Estilo', p.estilo],
+    p.estilo && ['Colores', [p.color, segundo].filter(Boolean).map(c => COLORES[c] ? `${COLORES[c]} (${c})` : c).join(' y ')],
+    p.logotipo && ['Logo', p.logotipo],
+    p.gusta && ['Le gusta', p.gusta],
+    p.tengo.length && ['Ya tiene', p.tengo.join(', ')],
+    p.plazo && ['Plazo', PLAZOS[p.plazo][0]],
+    p.nombre && ['Cliente', p.nombre],
+    p.correo && ['Correo', p.correo],
+    p.telefono && ['Teléfono', p.telefono],
+    p.nombre && ['Contestar por', p.via]
+  ].filter(Boolean)
 
   const fila = (a, b, clase = '') => {
     const li = document.createElement('li'), s = document.createElement('span'), n = document.createElement('b')
@@ -66,17 +105,19 @@
     li.append(s, n)
     return li
   }
-  const lineas = p => [
-    p.cosa && [COSAS[p.cosa][0], p.hablar ? '' : p.base ? euros(p.base) : 'a medida'],
-    ...p.extras.map(e => [EXTRAS[e][0], euros(EXTRAS[e][1])]),
-    p.prisa && [`Prisa (${PLAZOS[p.plazo][0].toLowerCase()})`, euros(p.prisa)]
-  ].filter(Boolean)
-  const datos = p => [
-    p.uso && ['Para', p.uso],
-    p.plazo && ['Plazo', PLAZOS[p.plazo][0]],
-    p.nombre && ['Cliente', p.nombre],
-    p.contacto && [p.via || 'Contacto', p.contacto]
-  ].filter(Boolean)
+
+  // Vista previa con su nombre, su color y su estilo
+  const maqueta = p => {
+    const m = $('.maqueta'), [r, g, b] = [1, 3, 5].map(i => parseInt(p.color.slice(i, i + 2), 16))
+    m.dataset.estilo = new FormData(forma).get('estilo')
+    m.dataset.forma = p.cosa === 'movil' ? 'movil' : 'web'
+    m.style.setProperty('--col', p.color)
+    m.style.setProperty('--col2', segundo || p.color)
+    m.style.setProperty('--sobre', r * .299 + g * .587 + b * .114 > 150 ? '#17141c' : '#fff')
+    $('.m-nombre').textContent = p.negocio || 'Tu negocio'
+    $('.m-titulo').textContent = p.sector || 'Lo que haces, dicho claro'
+    $('.m-boton').textContent = p.cosa === 'tienda' || p.uso === 'Vender' ? 'Comprar' : p.extras.includes('reservas') || p.uso === 'Dar citas o reservas' ? 'Pedir cita' : 'Escríbenos'
+  }
 
   const pinta = () => {
     const p = lee(), l = lineas(p)
@@ -84,151 +125,202 @@
     $('.t-fecha').textContent = fecha
     $('.t-lineas').replaceChildren(...(l.length ? l.map(([a, b]) => fila(a, b)) : [fila('Elige qué quieres', '', 'vacio')]))
     $('.t-datos').replaceChildren(...datos(p).map(([a, b]) => fila(a, b)))
-    $('.t-total b').textContent = p.cosa ? precio(p) : euros(0)
+    $('.t-detalle').textContent = p.detalle
+    $('.t-total b').textContent = $('.mini b').textContent = p.cosa ? precio(p) : euros(0)
     $('.t-nota').textContent = p.hablar ? 'Hablar no cuesta nada' : 'Precio orientativo. No compromete a nada.'
-    $('.mini b').textContent = p.cosa ? precio(p) : euros(0)
+    maqueta(p)
   }
 
   const ve = (n, foco = true) => {
     paso = n
+    vistos = Math.max(vistos, n)
     const r = ruta(), i = r.indexOf(n)
     pasos.forEach((f, j) => f.hidden = j !== n)
     $('.avance').textContent = `Paso ${i + 1} de ${r.length}`
     $('.barra-paso i').style.width = (i + 1) / r.length * 100 + '%'
     $('#atras').hidden = i === 0
-    $('#sigue').textContent = i === r.length - 1 ? (lee().hablar ? 'Enviar mensaje' : 'Enviar pedido') : 'Siguiente'
+    $('#sigue').textContent = i === r.length - 1 ? 'Enviar el tique' : 'Siguiente'
     $('#fallo').textContent = ''
-    if (foco) $('legend', pasos[n]).focus({preventScroll: true})
-    const arriba = forma.getBoundingClientRect().top
-    if (foco && arriba < 60) scrollBy({top: arriba - 90, behavior: 'smooth'})
-  }
-
-  const falta = () => {
-    const p = lee()
-    if (paso === 0 && !p.cosa) return 'Elige una de las opciones.'
-    if (paso === 1 && !p.uso) return 'Dime para qué es.'
-    if (paso === 3 && !p.plazo) return 'Dime para cuándo lo quieres.'
-    if (paso === pasos.length - 1) {
-      if (!p.nombre) return 'Escribe tu nombre.'
-      const correo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.contacto), tel = /^\+?[\d\s().-]{9,20}$/.test(p.contacto) && p.contacto.replace(/\D/g, '').length >= 9
-      if (p.via === 'Correo' ? !correo : !tel) return p.via === 'Correo' ? 'Revisa el correo: parece que falta algo.' : 'Revisa el teléfono: tiene que llevar al menos 9 cifras.'
-      if ((p.hablar || p.cosa === 'otra') && !p.detalle && !$('#detalle2').value.trim()) return 'Cuéntame en una frase qué necesitas.'
-      if (!$('#vale').checked) return 'Marca la casilla para poder enviármelo.'
+    $('#mensaje-nombre').textContent = lee().hablar ? '¿Qué me quieres decir?' : '¿Algo más? (si quieres)'
+    pinta()
+    if (foco) {
+      $('legend', pasos[n]).focus({preventScroll: true})
+      const arriba = forma.getBoundingClientRect().top
+      if (arriba < 60) scrollBy({top: arriba - 90, behavior: 'smooth'})
     }
   }
 
-  const texto = p => [`${p.hablar ? 'Mensaje' : 'Pedido'} ${numero} (${fecha})`, '', ...lineas(p).map(([a, b]) => b ? `${a}: ${b}` : a), `Total orientativo: ${precio(p)}`, '', ...datos(p).map(([a, b]) => `${a}: ${b}`), p.detalle && `Detalles: ${p.detalle}`].filter(x => typeof x === 'string').join('\n')
+  // Devuelve [aviso, campo] si falta algo en el paso actual
+  const falta = () => {
+    const p = lee(), campo = n => $(`[name=${n}]`, forma)
+    if (paso === 0 && !p.cosa) return ['Elige una de las opciones.']
+    if (paso === 1 && !p.uso) return ['Dime para qué la quieres.']
+    if (paso === 1 && p.detalle.length < 10) return ['Cuéntame en una frase qué necesitas.', campo('detalle')]
+    if (paso === 4 && !p.plazo) return ['Dime para cuándo la quieres.']
+    if (paso === pasos.length - 1) {
+      if (!p.nombre) return ['Escribe tu nombre.', campo('nombre')]
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.correo)) return ['Revisa el correo: parece que falta algo.', campo('correo')]
+      const cifras = p.telefono.replace(/\D/g, '').length
+      if (p.via !== 'Correo' && !p.telefono) return [`Para contestarte por ${p.via === 'WhatsApp' ? 'WhatsApp' : 'teléfono'} necesito tu número.`, campo('telefono')]
+      if (p.telefono && (cifras < 9 || cifras > 15)) return ['Revisa el teléfono: tiene que llevar al menos 9 cifras.', campo('telefono')]
+      if (p.hablar && !p.detalle) return ['Escríbeme al menos una frase.', campo('mensaje')]
+    }
+  }
 
-  const envia = async () => {
-    const p = lee()
-    p.detalle = [p.detalle, $('#detalle2').value.trim()].filter(Boolean).join('\n')
-    const boton = $('#sigue')
-    boton.disabled = true
-    boton.textContent = 'Enviando…'
-    let bien = false
-    if (!p.trampa) try {
+  const texto = p => [
+    `*${p.hablar ? 'Mensaje' : 'Pedido'} ${numero}*`, fecha, '',
+    ...lineas(p).map(([a, b]) => b ? `${a}: ${b}` : a),
+    p.hablar ? '' : `*Total orientativo: ${precio(p)}*`, '',
+    ...datos(p).map(([a, b]) => `${a}: ${b}`), '',
+    p.detalle && `*${p.hablar ? 'Mensaje' : 'Qué necesita'}*\n${p.detalle}`
+  ].join('\n').replace(/\n{3,}/g, '\n\n').trim()
+
+  const resumen = p => ({k: p.hablar ? 'Mensaje' : 'Pedido', n: numero, f: fecha, l: lineas(p), t: p.hablar ? '' : precio(p), o: $('.t-nota').textContent, d: datos(p), x: p.detalle})
+
+  // Copia de reserva a mi correo. Si no sale, no estorba: el pedido va por WhatsApp.
+  const correo = async (p, t) => {
+    if (p.trampa) return
+    try {
       const r = await fetch('https://formsubmit.co/ajax/' + CORREO, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           _subject: `${p.hablar ? 'Mensaje' : 'Pedido'} ${numero} de ${p.nombre}: ${COSAS[p.cosa][0]}`,
-          _template: 'table',
-          _captcha: 'false',
-          ...(p.via === 'Correo' ? {email: p.contacto} : {}),
-          Pedido: numero,
-          Cliente: p.nombre,
-          [p.via]: p.contacto,
-          Quiere: COSAS[p.cosa][0],
-          ...(p.hablar ? {} : {Para: p.uso, Extras: p.extras.map(e => EXTRAS[e][0]).join(', ') || 'Ninguno', Plazo: PLAZOS[p.plazo][0], 'Total orientativo': precio(p)}),
-          Detalles: p.detalle || 'Sin detalles',
-          Tique: texto(p)
+          _template: 'table', _captcha: 'false', email: p.correo,
+          ...Object.fromEntries(datos(p)), Total: precio(p), Tique: t
         })
       })
       const j = await r.json()
-      bien = r.ok && String(j.success) === 'true'
-    } catch { /* se ofrece mandarlo a mano */ }
-    boton.disabled = false
-    const carta = `mailto:${CORREO}?subject=${encodeURIComponent((p.hablar ? 'Mensaje ' : 'Pedido ') + numero)}&body=${encodeURIComponent(texto(p))}`
-    forma.hidden = true
-    const fin = $('#hecho')
-    fin.hidden = false
-    $('h3', fin).textContent = bien ? `Recibido, ${p.nombre}` : 'Falta un toque tuyo'
-    $('p', fin).textContent = bien ? `Me ha llegado tu ${p.hablar ? 'mensaje' : 'pedido'} al correo. Te contesto por ${p.via === 'Correo' ? 'correo' : p.via === 'WhatsApp' ? 'WhatsApp' : 'teléfono'}. Si quieres hablarme tú antes, aquí tienes mi contacto.` : 'No se ha podido enviar solo. Pulsa el botón y se abrirá tu correo con todo escrito.'
-    $('#escribe').href = carta
-    $('#escribe').textContent = bien ? 'Escribirme' : 'Enviarlo desde mi correo'
-    tique.classList.toggle('sellado', bien)
-    tique.classList.remove('sale')
-    void tique.offsetWidth
-    tique.classList.add('sale')
-    $('h3', fin).focus({preventScroll: true})
-    const alto = fin.getBoundingClientRect().top
-    if (alto < 60 || alto > innerHeight * .6) fin.scrollIntoView({block: 'center', behavior: 'smooth'})
+      if (r.ok && String(j.success) === 'true') {
+        tique.classList.add('sellado')
+        $('.copia').textContent = 'También me ha llegado una copia al correo.'
+      }
+    } catch { /* va por WhatsApp */ }
   }
 
-  forma.addEventListener('input', () => { $('#fallo').textContent = ''; pinta() })
+  const movil = matchMedia('(pointer: coarse)').matches, pregunta = $('#pregunta')
+  const copia = () => navigator.clipboard.write([new ClipboardItem({'image/png': foto})])
+  const termina = async () => {
+    const p = lee(), q = resumen(p), boton = $('#sigue')
+    boton.disabled = true
+    enlace = ''
+    try {
+      foto = await dibujaTique(q, logo)
+      enlace = new URL('tique.html', location.href.split('#')[0]).href + '#' + await guardaTique(q)
+    } catch { /* sin imagen, el pedido va igual por escrito */ }
+    boton.disabled = false
+    const t = texto(p) + (enlace ? `\n\n*Ver el tique:* ${enlace}` : '')
+    $$('.wa').forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`)
+    $('#mail').href = `mailto:${CORREO}?subject=${encodeURIComponent('Pedido ' + numero)}&body=${encodeURIComponent(t.replaceAll('*', ''))}`
+    $('h3', fin).textContent = `Aquí tienes tu tique, ${p.nombre}`
+    $('.estado').textContent = 'Mándamelo por WhatsApp y te contesto yo mismo.'
+    $('#guarda').hidden = $('#foto').hidden = !foto
+    $('#foto').textContent = movil && navigator.canShare?.({files: [foto]}) ? 'Mandar también la imagen' : 'Copiar la imagen'
+    $('.copia').textContent = ''
+    forma.hidden = true
+    fin.hidden = false
+    tique.classList.remove('sale', 'sellado')
+    void tique.offsetWidth
+    tique.classList.add('sale')
+    pregunta.showModal()
+    correo(p, t)
+  }
+  // Al decir que sí se abre mi chat con el pedido escrito, y la imagen queda copiada por si la quiere pegar.
+  const enviado = copiada => {
+    $('h3', fin).textContent = 'Te espero en WhatsApp'
+    $('.estado').textContent = 'Dale a enviar en el chat y ya hablamos por ahí. Si tienes logo o fotos, mándamelos también.' + (copiada && !movil ? ' La imagen del tique está copiada: puedes pegarla con Ctrl + V.' : '')
+  }
+  $$('.wa').forEach(a => a.addEventListener('click', () => {
+    pregunta.close()
+    enviado(false)
+    if (foto && !movil && navigator.clipboard?.write) copia().then(() => enviado(true), () => {})
+  }))
+  $('#ahora-no').onclick = () => pregunta.close()
+  pregunta.addEventListener('close', () => {
+    $('h3', fin).focus({preventScroll: true})
+    const alto = fin.getBoundingClientRect().top
+    if (alto < 60 || alto > innerHeight * .4) scrollBy({top: alto - 90, behavior: 'smooth'})
+  })
+  $('#foto').onclick = async () => {
+    const ayuda = $('.copia')
+    if (movil && navigator.canShare?.({files: [foto]})) {
+      try { await navigator.share({files: [foto]}) } catch (e) { if (e.name !== 'AbortError') bajaTique(foto) }
+      return
+    }
+    try { await copia(); ayuda.textContent = 'Imagen copiada. Pégala en el chat con Ctrl + V.' }
+    catch { bajaTique(foto); ayuda.textContent = 'Imagen guardada. Adjúntala en el chat.' }
+  }
+
+  // Su logo se queda en su navegador: sale en la vista previa y en el tique, y da el color principal.
+  const ponColor = c => {
+    const otro = $('#otro-color'), bote = otro.parentElement
+    otro.value = colorSuelto = c
+    bote.style.setProperty('--b', c)
+    bote.classList.add('puesto')
+    $$('[name=color]', forma).forEach(x => x.checked = false)
+  }
+  const colorDe = img => {
+    const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true}), cuenta = {}
+    c.width = c.height = 48
+    x.drawImage(img, 0, 0, 48, 48)
+    const d = x.getImageData(0, 0, 48, 48).data
+    for (let i = 0; i < d.length; i += 4) {
+      const [r, g, b, a] = d.slice(i, i + 4), viveza = Math.max(r, g, b) - Math.min(r, g, b)
+      if (a < 200 || viveza < 50) continue
+      const k = [r, g, b].map(v => v >> 5).join()
+      const t = cuenta[k] ||= [0, 0, 0, 0]
+      t[0]++; t[1] += r; t[2] += g; t[3] += b
+    }
+    const gana = Object.values(cuenta).sort((a, b) => b[0] - a[0])[0]
+    return gana && gana[0] > 20 && '#' + gana.slice(1).map(v => Math.round(v / gana[0]).toString(16).padStart(2, 0)).join('')
+  }
+  $('#logo').onchange = async e => {
+    const archivo = e.target.files[0], aviso = $('.logo-aviso')
+    if (!archivo) return
+    const img = new Image()
+    img.src = URL.createObjectURL(archivo)
+    try { await img.decode() } catch { aviso.textContent = 'No he podido abrir esa imagen. Prueba con un JPG o un PNG.'; return }
+    logo = img
+    $('.m-logo').src = img.src
+    $('.m-logo').hidden = false
+    $('[name=logotipo][value^="Lo tiene"]').checked = true
+    $('[name=extra][value=logo]').checked = false
+    const c = colorDe(img)
+    if (c) ponColor(c)
+    aviso.textContent = c ? 'He cogido el color de tu logo. Cámbialo si no es ese.' : 'Logo puesto. Elige tú los colores.'
+    pinta()
+  }
+  $('#segundo').oninput = e => { segundo = e.target.value; $('#segundo').parentElement.classList.add('puesto'); $('#segundo').parentElement.style.setProperty('--b', segundo) }
+
+  forma.addEventListener('input', e => {
+    if (e.target.id === 'otro-color') ponColor(e.target.value)
+    if (e.target.name === 'logotipo') $('[name=extra][value=logo]').checked = e.target.value.startsWith('Que se lo')
+    if (e.target.name === 'extra' && e.target.value === 'logo') $('[name=logotipo]:checked').checked = false, $(`[name=logotipo][value^="${e.target.checked ? 'Que se lo' : 'No necesita'}"]`).checked = true
+    if (e.target.name === 'color') { colorSuelto = ''; $('.bote.otro').classList.remove('puesto') }
+    $('#fallo').textContent = ''
+    pinta()
+  })
   forma.addEventListener('change', e => {
-    if (e.target.name === 'cosa') {
-      // Lo que ya va incluido no se ofrece como añadido.
-      const incluido = {tienda: 'pagos', ia: 'ia'}[e.target.value]
-      $$('[name=extra]', forma).forEach(x => {
-        x.closest('.op').hidden = x.value === incluido
-        if (x.value === incluido) x.checked = false
-      })
-      ve(0, false)
-      pinta()
-    }
-    if (e.target.name === 'via') {
-      const correo = e.target.value === 'Correo', c = $('#contacto-dato')
-      c.type = correo ? 'email' : 'tel'
-      c.autocomplete = correo ? 'email' : 'tel'
-      $('#contacto-nombre').textContent = correo ? 'Tu correo' : 'Tu teléfono'
-    }
+    if (e.target.name !== 'cosa') return
+    // Lo que ya va incluido no se ofrece como añadido.
+    const incluido = {tienda: 'pagos', ia: 'ia'}[e.target.value]
+    $$('[name=extra]', forma).forEach(x => {
+      x.closest('.op').hidden = x.value === incluido
+      if (x.value === incluido) x.checked = false
+    })
+    ve(0, false)
   })
   forma.addEventListener('submit', e => {
     e.preventDefault()
     const mal = falta()
-    if (mal) { $('#fallo').textContent = mal; return }
+    if (mal) { $('#fallo').textContent = mal[0]; mal[1]?.focus(); return }
     const r = ruta(), i = r.indexOf(paso)
-    i === r.length - 1 ? envia() : ve(r[i + 1])
+    i === r.length - 1 ? termina() : ve(r[i + 1])
   })
   $('#atras').onclick = () => { const r = ruta(); ve(r[r.indexOf(paso) - 1]) }
-  $('#otro').onclick = () => location.reload()
-
-  // Guardar el tique como imagen
-  $('#guarda').onclick = async () => {
-    await document.fonts.ready
-    const p = lee(), l = lineas(p), d = datos(p), W = 640, H = 470 + (l.length + d.length) * 44
-    const c = document.createElement('canvas'), x = c.getContext('2d')
-    c.width = W
-    c.height = H
-    x.fillStyle = '#fff'
-    x.fillRect(0, 0, W, H)
-    x.fillStyle = '#17141c'
-    let y = 70
-    const letra = (t, f = '500 24px Archivo, sans-serif') => { x.font = f; x.textAlign = 'center'; x.fillText(t, W / 2, y) }
-    const raya = () => { x.setLineDash([10, 8]); x.lineWidth = 3; x.beginPath(); x.moveTo(44, y); x.lineTo(W - 44, y); x.stroke(); y += 46 }
-    const par = (a, b, f = '600 25px Archivo, sans-serif') => {
-      x.font = f
-      x.textAlign = 'right'
-      x.fillText(b, W - 44, y, 330)
-      x.textAlign = 'left'
-      x.fillText(a, 44, y, W - 110 - Math.min(330, x.measureText(b).width))
-      y += 44
-    }
-    letra('Iván Ledesma', '900 40px Archivo, sans-serif'); y += 40
-    letra(`Pedido ${numero}, ${fecha}`); y += 34
-    raya(); l.forEach(([a, b]) => par(a, b)); y -= 12; raya()
-    par('Total', p.cosa ? precio(p) : euros(0), '900 36px Archivo, sans-serif')
-    letra($('.t-nota').textContent, '500 20px Archivo, sans-serif'); y += 30
-    raya(); d.forEach(([a, b]) => par(a, b)); y -= d.length ? 12 : 46; if (d.length) raya()
-    letra('Mi contacto: ' + CORREO, '650 21px Archivo, sans-serif')
-    const a = document.createElement('a')
-    a.download = `pedido-${numero}.png`
-    a.href = c.toDataURL('image/png')
-    a.click()
-  }
+  $('#corrige').onclick = () => { fin.hidden = true; forma.hidden = false; ve(pasos.length - 1) }
+  $('#guarda').onclick = () => bajaTique(foto)
 
   ve(0, false)
-  pinta()
 }
