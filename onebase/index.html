@@ -218,9 +218,10 @@
     }, 250)
   })
 }
-
+// Dentro del porfolio no se gastan pasos del historial: «atrás» vuelve a la estantería a la primera.
+if (self !== top) history.pushState = history.replaceState
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JQPYqNfMERFu5VR5Me3zGIEx7cmFITdFUB/frQxwS9g=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-8InXIy69lds8KgJ6K6YYCA9VMdOCkpE6SVNAW6XaJWw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-8InXIy69lds8KgJ6K6YYCA9VMdOCkpE6SVNAW6XaJWw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style id="onebase-startup-css">
 body>main>.dashboard,body>main>.toolbar,body>main>.table,body>main>.hint,body>main>.footerNote,body>main>.onebase-home-panel,body>header>.controls{display:none!important}
 #onebaseBoot{display:none}

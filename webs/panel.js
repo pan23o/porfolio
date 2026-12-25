@@ -20,9 +20,11 @@ const previa = () => {
   marco.onload = () => { marco.dataset.va = 1; w.document.documentElement.style.scrollBehavior = 'auto'; w.scrollTo(0, y); encaja() }
   marco.dataset.va ? w.location.reload() : marco.src = (DEMO ? ID + '.html' : './') + '?marco'
 }
+const faltan = () => !d.titular || !d.nif || !(d.domicilio || d.direccion)
 const fallos = () => {
   const mal = revisa(ID, d).mal
   $$('nav button').forEach(b => b.classList.toggle('ojo', PARTES[b.textContent].de.some(k => mal.includes(k))))
+  $$('nav button').forEach(b => b.classList.toggle('vacia', !DEMO && b.textContent === 'Datos legales' && faltan()))
   return mal.map(k => Object.keys(PARTES).find(p => PARTES[p].de.includes(k))).filter((p, i, l) => p && l.indexOf(p) === i)
 }
 // Las fotos pesan demasiado para ir en un enlace: el cliente las manda por WhatsApp
@@ -130,7 +132,18 @@ const lista = (l, columnas, nuevo, boton, repinta, {min = 0, max = 60} = {}) => 
       if (tipo === 'foto') { const e = foto(f, k, 'Poner foto'); e.classList.add('ancha'); c.append(e) }
       else if (tipo === 'marcas') {
         const e = crea('div', '', 'marcas ancha')
-        for (const [m, n] of [['g', 'Sin gluten'], ['l', 'Sin lactosa'], ['v', 'Vegetariano']]) { const b = crea('label'), x = document.createElement('input'); x.type = 'checkbox'; x.checked = f[k].includes(m); x.onchange = () => { f[k] = [...'glv'].filter(y => y === m ? x.checked : f[k].includes(y)).join(''); cambia() }; b.append(x, n); e.append(b) }
+        for (const [m, n] of [['g', 'Sin gluten'], ['l', 'Sin lactosa'], ['v', 'Vegetariano']]) { const b = crea('label'), x = document.createElement('input'); x.type = 'checkbox'; x.checked = f[k].includes(m); x.onchange = () => { if (m === 'g' && x.checked && (f[4] || '').includes('a')) { x.checked = false; return estado('Has marcado que lleva gluten.', true) } f[k] = [...'glv'].filter(y => y === m ? x.checked : f[k].includes(y)).join(''); cambia() }; b.append(x, n); e.append(b) }
+        c.append(e)
+      } else if (tipo === 'alergenos') {
+        const e = crea('fieldset', '', 'marcas ancha'), casillas = {}
+        const marca = (m, n) => { const b = crea('label'), x = document.createElement('input'); x.type = 'checkbox'; x.checked = (f[k] || '').includes(m); casillas[m] = x; x.onchange = () => {
+          f[k] = m === '-' ? (x.checked ? '-' : '') : Object.keys(ALERGENOS).filter(y => casillas[y].checked).join('')
+          Object.entries(casillas).forEach(([y, z]) => { z.checked = f[k].includes(y) })
+          // Si lleva gluten no puede ir como «Sin gluten»
+          if (f[k].includes('a') && f[3].includes('g')) { f[3] = f[3].replace('g', ''); $('input', e.previousSibling).checked = false }
+          cambia()
+        }; b.append(x, n); return b }
+        e.append(crea('legend', t), ...Object.entries(ALERGENOS).map(([m, n]) => marca(m, n)), marca('-', 'No lleva ninguno'))
         c.append(e)
       } else if (tipo === 'si') { const b = crea('label', '', 'si ancha'), x = document.createElement('input'); x.type = 'checkbox'; x.checked = !!f[k]; x.onchange = () => { f[k] = x.checked; cambia() }; b.append(x, t); c.append(b) }
       else if (tipo === 'horas') {
@@ -202,11 +215,11 @@ const monta = () => {
         x.onchange = () => { const t = x.value.trim(), si = t && !/^\d+$/.test(t) && !l.some((o, j) => j !== i && o[0] === t); if (si) { s[0] = t; junta(); re(); cambia() } else { x.value = s[0]; estado('Ese apartado necesita un nombre distinto.', true) } }
         if (i) { const b = crea('button', 'Subir el apartado'); b.onclick = () => { mueveEn(l, i, i - 1); junta(); re(); cambia() }; pie.append(b) }
         if (l.length > 1) { const b = crea('button', 'Quitar el apartado'); b.onclick = () => { quitando(); l.splice(i, 1); junta(); re(); cambia() }; pie.append(b) }
-        g.append(n, lista(s[1], [['Plato', 'text', 70, 1], ['Explicación', 'text', 140], ['Precio', 'precio'], ['', 'marcas']], ['', '', NaN, ''], 'Añadir un plato', re, {min: 1}), pie)
+        g.append(n, lista(s[1], [['Plato', 'text', 70, 1], ['Explicación', 'text', 140], ['Precio', 'precio'], ['', 'marcas'], ['Alérgenos que lleva', 'alergenos']], ['', '', NaN, '', ''], 'Añadir un plato', re, {min: 1}), pie)
         c.append(crea('summary', `${s[0]} (${s[1].length})`), g)
         return c
       }), ...(l.length < 15 ? [(() => { const b = crea('button', 'Añadir un apartado', 'mas'); b.onclick = () => { let n = 'Apartado nuevo', k = 2; while (d.carta[n]) n = `Apartado nuevo ${k++}`; d.carta[n] = [['Plato nuevo', '', 1, '']]; re(); $$('main details').at(-1).open = true; cambia() }; return b })()] : []))]
-    }, 'Marca lo que de verdad no lleva gluten o lactosa: hay clientes que se fían de esto.')
+    }, 'Marca los alérgenos de cada plato: es obligatorio informar de ellos, y hay clientes que se fían de esto. Lo que dejes sin marcar sale como «pregúntanos».')
     P('Platos con foto', ['destacados'], re => [lista(d.destacados, [['Plato', 'text', 60], ['Precio', 'precio'], ['', 'foto']], ['', NaN, ''], 'Añadir un plato', re, {max: 6})], 'Lo que más se pide. Tres quedan muy bien.')
     P('Mesas', ['zonas', 'maximo'], () => [grupo(campo(d, 'maximo', 'Personas como mucho en una mesa', {tipo: 'numero'}), sueltos(d, 'zonas', 'Sitios que se pueden pedir', 40))])
   }
@@ -215,7 +228,7 @@ const monta = () => {
     P('Equipo', ['equipo'], () => [grupo(sueltos(d, 'equipo', 'Quién corta', 40))], 'Con dos o más, el cliente puede elegir con quién.')
   }
   if (ID === 'gimnasio') {
-    P('Precios', ['cuotas', 'aviso'], re => [lista(d.cuotas, [['Tarifa', 'text', 50], ['Precio', 'precio'], ['Cada cuánto', 'text', 30, 1], ['Qué entra, uno en cada línea', 'lineas', 90, 1], ['Destacarla', 'si']], ['', NaN, 'al mes', [], false], 'Añadir una tarifa', re, {min: 1, max: 8}), grupo(campo(d, 'aviso', 'Nota debajo de los precios', {tipo: 'largo', max: 200}))])
+    P('Precios', ['cuotas', 'aviso', 'matricula', 'permanencia', 'baja'], re => [lista(d.cuotas, [['Tarifa', 'text', 50], ['Precio', 'precio'], ['Cada cuánto', 'text', 30, 1], ['Qué entra, uno en cada línea', 'lineas', 90, 1], ['Destacarla', 'si']], ['', NaN, 'al mes', [], false], 'Añadir una tarifa', re, {min: 1, max: 8}), grupo(campo(d, 'aviso', 'Nota debajo de los precios', {tipo: 'largo', max: 200}), campo(d, 'matricula', 'Matrícula', {max: 200}), campo(d, 'permanencia', 'Permanencia', {tipo: 'largo', max: 200}), campo(d, 'baja', 'Cómo darse de baja', {tipo: 'largo', max: 200}))])
     P('Clases', ['clases'], re => [lista(d.clases, [['Clase', 'text', 50, 1], ['Qué es', 'text', 140, 1], ['Quién la da', 'text', 40], ['Minutos', 'numero'], ['', 'foto'], ['Días y horas', 'horas']], ['', '', '', 60, '', [[1, '18:00']]], 'Añadir una clase', re, {min: 1, max: 25})])
   }
   P('Fotos', ['portada', 'fotos'], re => {
@@ -223,7 +236,7 @@ const monta = () => {
     g.append(...d.fotos.map((_, i) => foto(d.fotos, i, 'Poner foto', {quita: () => { quitando(); d.fotos.splice(i, 1); re(); cambia() }})))
     if (d.fotos.length < 12) { const nueva = ['']; const f = foto(nueva, 0, 'Añadir una foto'), x = $('input', f), sigue = x.onchange; x.onchange = async () => { await sigue(); if (nueva[0]) { d.fotos.push(nueva[0]); re(); cambia() } }; g.append(f) }
     return [grupo(crea('h3', 'Portada'), foto(d, 'portada', 'Poner foto'), crea('h3', 'Galería'), g)]
-  }, 'Hechas con el móvil valen, si son de día y sin flash. La primera de la galería sale más grande.')
+  }, 'Hechas con el móvil valen, si son de día y sin flash. La primera de la galería sale más grande. Si sale gente, pídele permiso, y a sus padres si tiene menos de 14 años.')
   P('Logo, colores y letra', ['logo', 'c', 'c2', 'p', 'letra'], re => {
     const pal = crea('div', '', 'pal'), tres = crea('div', '', 'tres'), letras = crea('div', '', 'letras')
     pal.append(...ORIGEN.paletas.map((v, i) => { const b = crea('button'); b.setAttribute('aria-label', `Colores ${i + 1}`); b.setAttribute('aria-pressed', [d.c, d.c2, d.p].join() === v.join()); v.forEach(x => { const s = crea('i'); s.style.background = x; b.append(s) }); b.onclick = () => { [d.c, d.c2, d.p] = v; re(); cambia() }; return b }))
@@ -254,6 +267,7 @@ const empieza = () => {
   $('#guarda').hidden = DEMO; $('#quiero').hidden = !DEMO; $('#quiero').href = `../?plantilla=${ID}#contacto`
   estado(DEMO ? 'Pruébalo: solo lo ves tú. En tu web se entra con contraseña.' : 'Cambia lo que quieras y dale a Guardar.')
   monta(); abre('Mi negocio'); fallos(); previa()
+  if (!DEMO && faltan()) estado('Rellena «Datos legales»: la ley pide que se vea quién lleva el negocio.', true)
 }
 const pideClave = () => { $('#entra').hidden = false; $('#todo').hidden = true; $('#entra input').focus() }
 $('#entra').onsubmit = async e => {

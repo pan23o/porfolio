@@ -4,7 +4,8 @@ https://pan23o.github.io/porfolio/
 
 Webs para negocios locales y una estantería con cuatro aplicaciones: KCALculator, Alfred, LOLBITS y OneBase. Las cajas se giran y, al abrirlas, se usa la web real de cada una.
 
-- `index.html`, `estilo.css`: la página.
+- `index.html`: la página que vende las webs. `ivan.html`: mi presentación, la estantería y mi trabajo. Comparten `estilo.css` y `comun.js`.
+- `prueba.js`: el trozo de panel de la portada y las cuentas del precio (salen de `tique.js`). `condiciones.html`: lo que se acuerda en un encargo.
 - `comun.js`: cambio de pantalla, pestañas y marcos con las webs.
 - `tienda.js`: cajas, PDA y comparaciones de la portada.
 - `pedido.js`: pedidos por pasos, vista previa, tique en PNG y envío por WhatsApp (con copia al correo por FormSubmit). Los precios están arriba de `tique.js`.

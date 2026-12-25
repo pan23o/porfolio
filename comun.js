@@ -25,9 +25,7 @@ const alEntrar = {}
     const foco = () => $(parte ? '#' + parte + ' :is(h1,h2)' : '#v-' + v + ' :is(h1,h2)').focus({preventScroll: true})
     if (primera === true) { pinta(v); if (parte) va(); return }
     if (v === 'inicio' && document.body.dataset.v === 'inicio') { va(true); foco(); return }
-    // Al volver atrás desde una aplicación se sigue en la estantería
-    const vuelve = !pedido && document.body.dataset.v !== 'inicio'
-    const cambia = () => { pinta(v); if (parte) va(); else if (vuelve) $('#proyectos').scrollIntoView({behavior: 'instant'}) }
+    const cambia = () => { pinta(v); if (parte) va() }
     if (!document.startViewTransition || quieto.matches) { cambia(); foco(); return }
     document.startViewTransition(cambia).updateCallbackDone.then(foco)
   }

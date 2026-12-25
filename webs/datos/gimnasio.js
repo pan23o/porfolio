@@ -15,7 +15,9 @@ const DATOS = {
   fotos: [FOTO + 'weights-dumbbells_QP7WI19WFG.jpg', FOTO + 'girl-gym_00RNNUWGLM.jpg', FOTO + 'gym-weights_SRWV8BAHE6.jpg', FOTO + 'girl-kickboxing_CBZ63WHPRO.jpg', FOTO + 'girl-woman_XBU0JECP7E.jpg'],
   // Cuota, precio, cada cuánto y qué entra. La marcada con true sale destacada.
   cuotas: [['Mañanas', 22, 'al mes', ['Sala de pesas hasta las 15:00', 'Una clase a la semana']], ['Completa', 30, 'al mes', ['Sala de pesas a cualquier hora', 'Todas las clases', 'Tabla hecha por un monitor'], true], ['Bono de 10 días', 35, 'sin cuota', ['Entras 10 días cuando quieras', 'Caduca a los 3 meses']]],
-  aviso: 'Sin permanencia. La matrícula cuesta 15 € y se paga una vez.',
+  aviso: 'IVA incluido.',
+  // Lo que hay que saber antes de apuntarse. Lo vacío no sale
+  matricula: '15 €, una sola vez.', permanencia: 'No hay. Te quedas los meses que quieras.', baja: 'Avísanos antes del día 25 y no pagas el mes siguiente. Vale por WhatsApp o en recepción.',
   // Clase: qué es, quién la da, minutos, foto y sus horas (1 es lunes)
   clases: [
     ['Fuerza', 'Pesas en grupo, para empezar o para apretar', 'Marta', 60, FOTO + 'weights-fitness_3H89EH3WIJ.jpg', [[1, '19:00'], [3, '19:00'], [5, '19:00']]],

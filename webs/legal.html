@@ -27,6 +27,16 @@ s.onload = () => {
   h('Quién lleva esta web')
   lista([dato('Negocio', d.nombre), dato('Titular', d.titular, 'aquí va tu nombre o el de tu empresa'), dato('NIF', d.nif, 'aquí va tu NIF'), dato('Domicilio', d.domicilio || d.direccion), dato('Registro', d.registro), dato('Teléfono', d.telefono || d.whatsapp), dato('Correo', d.correo)])
   p('Aquí contamos qué hacemos, a qué precio y con qué horario, y puedes escribirnos para reservar o preguntar. Los precios llevan el IVA incluido. Una reserva vale cuando te la confirmamos.')
+  if (d.textos?.cancela && DATOS.id !== 'gimnasio') p(d.textos.cancela)
+  if (DATOS.id === 'gimnasio') {
+    h('Apuntarse y darse de baja')
+    lista([dato('Matrícula', d.matricula), dato('Permanencia', d.permanencia), dato('Baja', d.baja)])
+    p('Desde aquí solo nos pides apuntarte: el alta se firma en el gimnasio. Si alguna vez la cerramos a distancia, por teléfono o por internet, tienes 14 días naturales para echarte atrás sin dar explicaciones. Si ya has entrado a entrenar, se te puede cobrar solo la parte de esos días.')
+  }
+  if (DATOS.id === 'restaurante') { h('Alérgenos'); p('En la carta ponemos los alérgenos de cada plato. Si en alguno no salen, pregúntanos antes de pedir. En la cocina se trabaja con todos, así que puede haber trazas.') }
+  h('Quejas y reclamaciones')
+  p('Dinos qué ha pasado y lo intentamos arreglar. Tenemos hojas de quejas y reclamaciones: pídelas en el local.')
+  { const q = crea('p', 'En Andalucía también puedes informarte y reclamar en '), a = crea('a', 'Consumo Responde'); a.href = 'https://www.consumoresponde.es'; a.target = '_blank'; a.rel = 'noopener'; q.append(a, ', de la Junta.'); m.append(q) }
   h('Tus datos')
   p(`Lo que escribes al reservar (tu nombre y lo que nos cuentes) no se guarda en esta web: se prepara un mensaje y eres tú quien nos lo manda por ${como}. Al recibirlo tenemos también ${como === 'correo' ? 'tu dirección de correo' : 'tu número'}.`)
   lista([['Para qué', 'solo para atender lo que nos pides y contestarte.'], ['Por qué podemos', 'porque nos lo pides tú: sin esos datos no podemos apuntarte.'], ['Cuánto tiempo', 'el que haga falta para atenderte, y lo que la ley obligue a guardar.'], ['Con quién', `con nadie más, salvo que nos obligue la ley. El mensaje pasa por ${como === 'WhatsApp' ? 'WhatsApp, que tiene sus propias condiciones' : 'tu servicio y el nuestro'}.`]])

@@ -52,4 +52,7 @@ const CLIENTES = []
     luna.setAttribute('aria-label', `Entrar en la web de muestra ${TIPOS[t]}`)
     $('img', luna).src = `img/web-${t}.webp`
   })
+
+  // El tique sale de la caja la primera vez que se ve
+  new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { l[0].target.classList.add('sale'); o.disconnect() } }, {threshold: .35}).observe($('#tique'))
 }

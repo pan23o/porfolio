@@ -14,6 +14,7 @@
 .menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,70px);align-items:center}.menu strong{display:block;font:var(--fw) clamp(4.6rem,10vw,7.6rem)/1 var(--ft);margin:10px 0 6px}.menu .hoja{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;padding:clamp(22px,3vw,40px);background:#fff;color:#17141c;border-radius:8px}.menu h3{font-size:1.5rem;margin-bottom:10px;color:var(--c)}.menu li{padding:8px 0;border-bottom:1px solid #0002}
 .estrella{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 56px}.estrella img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.estrella p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700;font-size:1.12rem}
 .carta{columns:2;column-gap:clamp(32px,6vw,90px)}.carta section{break-inside:avoid;padding-bottom:38px}.carta h3{font-size:1.9rem;color:var(--c);padding-bottom:10px;border-bottom:3px solid}.carta li{display:grid;grid-template-columns:1fr auto;gap:0 18px;padding:12px 0;border-bottom:1px solid var(--raya)}.carta b{font-size:1.1rem}.carta small{grid-column:1;font-size:15.5px}.carta em{font-style:normal;font-weight:800;font-size:1.1rem}.carta i{font-style:normal;font-size:14px;font-weight:650;white-space:nowrap}
+.sin{margin-bottom:44px}.sin h3{font-size:1.5rem;margin-bottom:12px}.sin p{min-height:1.6em;margin-top:12px;font-weight:700}.carta .lleva{opacity:.5}.carta .lleva b{text-decoration:line-through}.carta .aler{color:inherit}
 .mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,70px)}.mesa>div>p{font-size:1.15rem;margin-top:14px;max-width:26em}
 .gente{display:flex;align-items:center;gap:16px}.gente button{width:52px;height:52px;border-radius:50%;background:#f0f1f3;font-size:1.6rem;font-weight:700;line-height:1}.gente output{min-width:7.5em;text-align:center;font-weight:800;font-size:1.25rem}
 @media(max-width:820px){.menu,.mesa,.estrella{grid-template-columns:minmax(0,1fr)}.carta{columns:1}.menu .hoja{grid-template-columns:minmax(0,1fr)}.tira .in{display:grid}}
@@ -25,8 +26,8 @@
 <section class="entrada"><img class="portada" alt="" hidden><div class="in"><h1 data-d="nombre"></h1><p data-d="lema"></p><div class="fila"><a class="b" href="#mesa" data-t="mesa">Pedir mesa</a><a class="b dos" href="#carta" data-t="vercarta">Ver la carta</a></div></div></section>
 <div class="tira"><div class="in"><span class="hoy-abre"></span><span data-d="direccion"></span><a class="llama"></a></div></div>
 <section class="z c2" id="menu"><div class="in menu"><div><h2 data-t="menu">Menú del día</h2><strong></strong><p></p><p></p></div><div class="hoja"></div></div></section>
-<section class="z" id="carta"><div class="in"><h2 data-t="carta">La carta</h2><div class="estrella"></div><div class="carta"></div><p data-t="alergia">¿Tienes alergia o intolerancia? Dínoslo al pedir mesa y te decimos qué puedes tomar. IVA incluido.</p></div></section>
-<section class="z c" id="mesa"><div class="in mesa"><div><h2 data-t="pide">Pide tu mesa</h2><p data-t="pidetexto">Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.</p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p></div>
+<section class="z" id="carta"><div class="in"><h2 data-t="carta">La carta</h2><div class="estrella"></div><div class="sin" hidden><h3>¿Eres alérgico a algo? Márcalo</h3><div class="fila" role="group" aria-label="Alérgenos"></div><p role="status"></p></div><div class="carta"></div><p data-t="alergia">¿Tienes alergia o intolerancia? Dínoslo siempre al pedir: en la cocina puede haber trazas. IVA incluido.</p></div></section>
+<section class="z c" id="mesa"><div class="in mesa"><div><h2 data-t="pide">Pide tu mesa</h2><p data-t="pidetexto">Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.</p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p><p data-t="cancela"></p></div>
  <div class="reserva"><div><h3>¿Cuántos sois?</h3><div class="gente"><button type="button" aria-label="Uno menos">−</button><output></output><button type="button" aria-label="Uno más">+</button></div></div>
  <div><h3>¿Qué día y a qué hora?</h3><div class="cuando"></div></div><div><h3>¿Dónde os ponemos?</h3><div class="fila zona" role="group" aria-label="Zona"></div></div>
  <div class="par"><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label><label class="dato">Algo que debamos saber (si quieres)<input id="nota" maxlength="140" placeholder="Una trona, una alergia…"></label></div>
@@ -43,16 +44,33 @@ const M = DATOS.menu
 if (M) {
   $('.menu strong').textContent = euros(M.precio)
   ;[M.dias, M.incluye].forEach((t, i) => $$('.menu p')[i].textContent = t && t + '.')
+  $$('.menu p')[1].textContent += ' Pregúntanos por los alérgenos.'
   $('.menu .hoja').append(...Object.entries(M.platos).map(([t, l]) => { const d = crea('div'), u = crea('ul'); u.append(...l.map(p => crea('li', p))); d.append(crea('h3', t), u); return d }))
 } else { $('#menu').hidden = true; $('nav [href="#menu"]').hidden = true }
 $('.estrella').hidden = !DATOS.destacados.length
 $('.estrella').append(...DATOS.destacados.map(([n, p, f]) => { const d = crea('div'), i = new Image(), t = crea('p'); if (f) i.src = f; i.alt = n; i.loading = 'lazy'; t.append(crea('span', n), crea('span', euros(p))); d.append(...(f ? [i] : []), t); return d }))
+const dice = al => al === '-' ? 'Sin ninguno de los 14 alérgenos' : al ? 'Lleva ' + [...al].map(k => ALERGENOS[k].toLowerCase()).join(', ') : 'Alérgenos: pregúntanos'
 const MARCAS = {g: 'Sin gluten', l: 'Sin lactosa', v: 'Vegetariano'}
 $('.carta').append(...Object.entries(DATOS.carta).map(([t, l]) => {
   const s = crea('section'), u = crea('ul')
-  u.append(...l.map(([n, d, p, m]) => { const li = crea('li'), x = crea('small', d ? d + (m ? '. ' : '') : ''); x.append(crea('i', t === 'Bebidas' ? '' : [...m].map(k => MARCAS[k]).join(', '))); li.append(crea('b', n), crea('em', euros(p)), x); return li }))
+  u.append(...l.map(([n, d, p, m, al = '']) => { const li = crea('li'), x = crea('small', d ? d + (m ? '. ' : '') : ''); x.append(crea('i', t === 'Bebidas' ? '' : [...m].map(k => MARCAS[k]).join(', '))); li.append(crea('b', n), crea('em', euros(p)), x, crea('small', dice(al), 'aler')); li.al = al; return li }))
   s.append(crea('h3', t), u)
   return s
+}))
+// Quien tiene alergia marca a qué, y se tachan los platos que lo llevan o que están sin rellenar
+const platos = $$('.carta li'), hay = Object.keys(ALERGENOS).filter(k => platos.some(p => p.al.includes(k))), evita = new Set()
+$('.sin').hidden = !hay.length
+$('.sin .fila').append(...hay.map(k => {
+  const b = crea('button', ALERGENOS[k], 'chip')
+  b.setAttribute('aria-pressed', false)
+  b.onclick = () => {
+    evita.has(k) ? evita.delete(k) : evita.add(k)
+    b.setAttribute('aria-pressed', evita.has(k))
+    platos.forEach(p => p.classList.toggle('lleva', !!evita.size && (!p.al || [...evita].some(x => p.al.includes(x)))))
+    const quedan = platos.filter(p => !p.classList.contains('lleva')).length
+    $('.sin p').textContent = evita.size ? `Te quedan ${quedan} de ${platos.length}. Dínoslo igualmente al pedir, por las trazas.` : ''
+  }
+  return b
 }))
 let gente = 2, zona = DATOS.zonas[0]
 const [menos, mas] = $$('.gente button'), cuenta = () => { $('.gente output').textContent = gente === 1 ? '1 persona' : `${gente} personas` }

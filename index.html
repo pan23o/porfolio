@@ -19,19 +19,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <link rel="stylesheet" href="estilo.css">
+<script>if (/^#(proyectos|sobre-mi|trabajo|kcalculator|alfred|lolbits|onebase)$/.test(location.hash)) location.replace('ivan' + location.hash) // enlaces de antes</script>
 </head>
 <body data-v="inicio">
 
 <header class="barra">
  <a class="yo" href="#inicio">Iván Ledesma</a>
- <nav class="partes" aria-label="Secciones"><a href="#webs">Webs</a><a href="#proyectos">Aplicaciones</a><a href="#sobre-mi">Sobre mí</a><a href="#trabajo">Cómo trabajo</a></nav>
- <nav class="apps" aria-label="Aplicaciones">
-  <a class="vuelta" href="#proyectos">Volver a la estantería</a>
-  <a class="k" href="#kcalculator"><i>K</i><span>KCALculator</span></a>
-  <a class="a" href="#alfred"><i>A</i><span>Alfred</span></a>
-  <a class="l" href="#lolbits"><i>L</i><span>LOLBITS</span></a>
-  <a class="o" href="#onebase"><i>O</i><span>OneBase</span></a>
- </nav>
+ <nav class="partes" aria-label="Secciones"><a href="#webs">Webs</a><a href="#panel">El panel</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a><a class="otra" href="ivan">Mi porfolio</a></nav>
  <a class="contacto" href="#contacto">Contacto</a>
 </header>
 
@@ -54,18 +48,44 @@
 
  <div class="hechas" id="webs">
   <h2 tabindex="-1">Webs ya hechas, 220&nbsp;€</h2>
-  <p class="lema">Ábrelas y dale a «Editarla»: ese es el panel que tendrías tú. Los negocios de muestra son inventados.</p>
+  <p class="lema">Ábrelas y pruébalas. Los negocios de muestra son inventados.</p>
   <ul class="escaparate">
    <li><a class="ventana" href="webs/restaurante.html"><img src="img/web-restaurante.webp" alt="Web de muestra: restaurante" width="720" height="450" loading="lazy"></a><h3>Restaurante</h3><p>Menú del día, carta con precios y pedir mesa.</p><div><a class="btn" href="webs/restaurante.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="restaurante">La quiero</a></div></li>
    <li><a class="ventana" href="webs/barberia.html"><img src="img/web-barberia.webp" alt="Web de muestra: barbería" width="720" height="450" loading="lazy"></a><h3>Barbería</h3><p>Lista de precios y cita con día, hora y barbero.</p><div><a class="btn" href="webs/barberia.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="barberia">La quiero</a></div></li>
    <li><a class="ventana" href="webs/gimnasio.html"><img src="img/web-gimnasio.webp" alt="Web de muestra: gimnasio" width="720" height="450" loading="lazy"></a><h3>Gimnasio</h3><p>Precios, horario de clases y apuntarse a la que quieras.</p><div><a class="btn" href="webs/gimnasio.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="gimnasio">La quiero</a></div></li>
   </ul>
-  <div class="incluye"><h3>Qué va en los 220&nbsp;€</h3><ul>
-   <li><b>Tu panel</b>Entras con tu contraseña y cambias precios, fotos, textos, colores y horario cuando quieras.</li>
-   <li><b>Tu dominio</b>Una dirección tuya, como barmanolo.es, el primer año.</li>
-   <li><b>El alojamiento</b>La web se queda puesta en internet, y me encargo yo de subirla.</li>
-   <li><b>Tus contactos</b>Teléfono para llamarte, WhatsApp, correo, mapa y redes.</li></ul>
-   <p>Desde el segundo año, el dominio y el alojamiento son 30&nbsp;€ al año.</p></div>
+ </div>
+
+ <div class="vivo" id="panel">
+  <div class="mando">
+   <h2 tabindex="-1">Cambias el precio y ya está</h2>
+   <p class="lema">Esto es la web del restaurante, de verdad. Toca algo y mírala.</p>
+   <form>
+    <label class="campo"><span>Precio del menú</span><input id="v-precio" inputmode="decimal" maxlength="6" value="12"></label>
+    <label class="campo"><span>Primer plato de hoy</span><input id="v-plato" maxlength="60" value="Potaje de garbanzos con espinacas"></label>
+    <fieldset><legend>Colores</legend><div class="v-colores"></div></fieldset>
+   </form>
+   <a class="btn" href="webs/panel.html?web=restaurante">Abrir el panel entero</a>
+  </div>
+  <div class="telefono"><iframe title="Así cambia la web del restaurante" tabindex="-1" loading="lazy" src="webs/restaurante.html?marco"></iframe></div>
+ </div>
+
+ <div class="porque" id="precio">
+  <h2 tabindex="-1">Por qué cuesta 220&nbsp;€</h2>
+  <p class="lema">Es lo que cobro por cada cosa cuando hago una web desde cero. La base de estas ya está hecha, y eso te lo descuento.</p>
+  <div class="cuentas">
+   <div class="cuenta"><b>Web para tu negocio</b><ul></ul><p class="suma"><span>Total</span><strong></strong></p><small>Desde el segundo año, <span class="cuota"></span> al año</small></div>
+   <div class="donde-va">
+    <h3>Dónde está puesta tu web</h3>
+    <p>En Cloudflare, una empresa que tiene ordenadores encendidos día y noche por todo el mundo. Así tu web se abre rápido y no depende de mi ordenador ni del tuyo. La subo yo y lleva el candado de web segura.</p>
+    <h3>Cómo se compra tu dominio</h3>
+    <ol><li>Me dices el nombre que quieres, como barmanolo.es, y miro si está libre.</li><li>Lo registro a tu nombre, con tus datos, en una empresa autorizada para vender dominios.</li><li>Lo conecto con tu web. Un dominio se paga cada año: un .es sale por unos 10&nbsp;€. Si quieres otro, como .com, te digo antes si cambia el precio.</li></ol>
+    <h3>Por qué pagas 30&nbsp;€ desde el segundo año</h3>
+    <p>La web no sube: se paga una vez. Lo que se renueva es el dominio, que es como un alquiler y vence cada año. El primero va dentro de los 220&nbsp;€. Después, unos 10&nbsp;€ pagan el dominio, y el resto, que yo lo renueve a tiempo, mire que la web siga funcionando y te atienda si algo falla.</p>
+    <ol class="anos"><li><span>Primer año</span><b>220&nbsp;€</b><small>La web y el dominio</small></li><li><span>Segundo año</span><b>30&nbsp;€</b><small>Dominio y mantenimiento</small></li><li><span>Los siguientes</span><b>30&nbsp;€</b><small>Lo mismo cada año</small></li></ol>
+    <p>Si un año no quieres seguir, no pagas: te doy una copia y el dominio sigue siendo tuyo.</p>
+   </div>
+  </div>
  </div>
 
  <div class="clientes" id="opiniones" hidden>
@@ -74,92 +94,24 @@
   <ul class="resenas"></ul>
  </div>
 
- <div class="tienda" id="proyectos">
-  <div class="hola">
-   <h2 tabindex="-1">Esta estantería la he llenado yo</h2>
-   <p>En mis prácticas reponía un supermercado. Ahora hago también aplicaciones. Coge una caja, gírala y ábrela. <a href="#contacto">O pídeme la tuya</a></p>
-  </div>
-  <ul class="estante">
-  <li class="hueco k">
-   <div class="fondo"><a class="caja" href="#kcalculator" aria-label="Abrir KCALculator: Calorías con una foto del plato" draggable="false">
-    <span class="cara frente"><b>KCALculator</b><em>Calorías con una foto del plato</em><img src="img/kcal.webp" alt="" draggable="false"><strong>80.000 códigos de barras</strong></span>
-    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Android</b></span><span><i>Hecha con</i><b>Java, JavaScript, Python, Supabase</b></span><span><i>Códigos de barras</i><b>+80.000</b></span><span><i>Grupos de alimentos</i><b>63</b></span><span><i>Platos acertados</i><b>73 de 100</b></span><small>La IA va dentro del móvil.</small></span>
-    <span class="cara lado izq"><b>KCALculator</b></span><span class="cara lado der"><b>KCALculator</b></span><span class="cara tapa"></span>
-   </a></div>
-   <div class="precio"><b>KCALculator</b><p>Calorías con una foto del plato</p><div><a href="#kcalculator" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de KCALculator">Girar</button></div></div>
-  </li>
-  <li class="hueco a">
-   <div class="fondo"><a class="caja" href="#alfred" aria-label="Abrir Alfred: Un mayordomo para el PC y el móvil" draggable="false">
-    <span class="cara frente"><b>Alfred</b><em>Un mayordomo para el PC y el móvil</em><img src="img/alfred.webp" alt="" draggable="false"><strong>Con oído andaluz</strong></span>
-    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Windows y Android</b></span><span><i>Hecho con</i><b>Python y Kotlin</b></span><span><i>Pruebas automáticas</i><b>672</b></span><span><i>Idioma</i><b>Español, con oído andaluz</b></span><span><i>Estado</i><b>En desarrollo</b></span><small>Pide permiso antes de lo delicado.</small></span>
-    <span class="cara lado izq"><b>Alfred</b></span><span class="cara lado der"><b>Alfred</b></span><span class="cara tapa"></span>
-   </a></div>
-   <div class="precio"><b>Alfred</b><p>Un mayordomo para el PC y el móvil</p><div><a href="#alfred" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de Alfred">Girar</button></div></div>
-  </li>
-  <li class="hueco l">
-   <div class="fondo"><a class="caja" href="#lolbits" aria-label="Abrir LOLBITS: Te equipa en League of Legends" draggable="false">
-    <span class="cara frente"><b>LOLBITS</b><em>Te equipa en League of Legends</em><img src="img/lolbits.webp" alt="" draggable="false"><strong>173 campeones</strong></span>
-    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Windows</b></span><span><i>Hecho con</i><b>Python e interfaz web</b></span><span><i>Campeones</i><b>173</b></span><span><i>Nota por partida</i><b>0 a 10</b></span><span><i>Actualizar baja</i><b>1,6 MB</b></span><small>Runas y objetos puestos sin tocar nada.</small></span>
-    <span class="cara lado izq"><b>LOLBITS</b></span><span class="cara lado der"><b>LOLBITS</b></span><span class="cara tapa"></span>
-   </a></div>
-   <div class="precio"><b>LOLBITS</b><p>Te equipa en League of Legends</p><div><a href="#lolbits" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de LOLBITS">Girar</button></div></div>
-  </li>
-  <li class="hueco o">
-   <div class="fondo"><a class="caja" href="#onebase" aria-label="Abrir OneBase: Tus series, por donde las dejaste" draggable="false">
-    <span class="cara frente"><b>OneBase</b><em>Tus series, por donde las dejaste</em><img src="img/onebase.webp" alt="" draggable="false"><strong>Capítulos nuevos cada 6 h</strong></span>
-    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Web</b></span><span><i>Hecha con</i><b>JavaScript, Supabase, Vercel</b></span><span><i>Busca capítulos</i><b>Cada 6 horas</b></span><span><i>Cambios guardados</i><b>+600</b></span><span><i>Pruebas automáticas</i><b>74</b></span><small>Cada persona solo ve sus datos.</small></span>
-    <span class="cara lado izq"><b>OneBase</b></span><span class="cara lado der"><b>OneBase</b></span><span class="cara tapa"></span>
-   </a></div>
-   <div class="precio"><b>OneBase</b><p>Tus series, por donde las dejaste</p><div><a href="#onebase" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de OneBase">Girar</button></div></div>
-  </li>
-  </ul>
+ <div class="quien" id="quien">
+  <div><h2 tabindex="-1">Quién te la hace</h2><p class="lema">Soy Iván Ledesma. Vengo de Comercio y Marketing e hice las prácticas en un supermercado, de cara al público. Por eso me fijo en que se entienda a la primera qué vendes, a cuánto y cómo llegar.</p><p class="lema">También he hecho cuatro aplicaciones que puedes probar.</p><a class="btn sol" href="ivan">Ver mi porfolio</a></div>
+  <a class="cuatro" href="ivan" tabindex="-1" aria-hidden="true"><img src="img/kcal.webp" alt="" loading="lazy"><img src="img/alfred.webp" alt="" loading="lazy"><img src="img/lolbits.webp" alt="" loading="lazy"><img src="img/onebase.webp" alt="" loading="lazy"></a>
  </div>
 
- <div class="yo-soy" id="sobre-mi">
-  <div class="texto">
-   <h2 tabindex="-1">Vengo de la tienda</h2>
-   <p class="lema">Mi formación es de Comercio y Marketing. Programar vino después, para arreglar cosas que me hacían falta a mí.</p>
-   <p>En el supermercado trabajaba con una PDA como esta. Pasa las etiquetas y te cuento quién soy.</p>
-   <ul class="etiquetas">
-    <li><button type="button" data-t="Comercio y Marketing" data-d="Grado Medio, desde 2024. Por eso me fijo en que las cosas se entiendan a la primera."><b>Estudios</b></button></li>
-    <li><button type="button" data-t="Tres meses en un súper" data-d="Prácticas en 2025: reponer, revisar precios y ofertas, controlar caducidades y ayudar a los clientes."><b>Prácticas</b></button></li>
-    <li><button type="button" data-t="Con inteligencia artificial" data-d="Uso Claude Code y Codex. Yo decido qué se construye, cómo debe comportarse y cuándo está listo."><b>Cómo programo</b></button></li>
-    <li><button type="button" data-t="De lo que me falta" data-d="Parto de algo que necesito, lo uso a diario y corrijo lo que falla. Así han salido las cuatro."><b>De dónde salen las ideas</b></button></li>
-    <li><button type="button" data-t="Español e inglés" data-d="Español nativo, con acento andaluz. Inglés medio."><b>Idiomas</b></button></li>
-   </ul>
+ <div class="dudas" id="dudas">
+  <h2 tabindex="-1">Antes de que me preguntes</h2>
+  <div>
+   <details name="duda"><summary>¿Cuánto tardas?</summary><p>Tú eliges al pedirla: sin prisa, en un mes o en dos semanas, que son 25&nbsp;€ más. Cuanto antes me mandes las fotos y los precios, antes está.</p></details>
+   <details name="duda"><summary>¿Cuándo se paga?</summary><p>Ves la primera versión sin pagar nada. Si te gusta, pagas el 25&nbsp;%, y el 75&nbsp;% que queda cuando esté terminada.</p></details>
+   <details name="duda"><summary>¿Los 220&nbsp;€ son el precio final?</summary><p>Te doy por escrito el precio exacto, con los impuestos, antes de que pagues nada. Si añades algo, como un logo, se suma y lo ves en el tique.</p></details>
+   <details name="duda"><summary>¿Por qué hay que pagar 30&nbsp;€ al año?</summary><p>Porque un dominio vence cada año y hay que renovarlo. El primero va incluido; desde el segundo pagas el dominio y que yo mantenga la web en marcha. Si un año no quieres seguir, me lo dices: la web se quita, te doy una copia y el dominio sigue siendo tuyo.</p></details>
+   <details name="duda"><summary>¿De quién son la web y el dominio?</summary><p>Tuyos. El dominio se registra a tu nombre, y la web es tuya cuando está pagada.</p></details>
+   <details name="duda"><summary>¿Tengo que saber de ordenadores?</summary><p>No. Entras en tu panel con una contraseña, cambias el precio o la foto desde el móvil y le das a guardar.</p></details>
+   <details name="duda"><summary>¿Saldré en Google?</summary><p>La dejo preparada con tu horario, tu dirección y tu teléfono, y la doy de alta. En qué puesto sales lo decide Google, y nadie te lo puede prometer.</p></details>
+   <details name="duda"><summary>¿Y si me echo atrás?</summary><p>Antes de dar el visto bueno no debes nada. Después, el 25&nbsp;% cubre el trabajo hecho y no se devuelve. Si el que no puede terminarla soy yo, te lo devuelvo entero.</p></details>
   </div>
-  <div class="pda">
-   <div class="pantalla" aria-live="polite"><small>Preparada</small><b>Pasa una etiqueta</b><p>Pulsa cualquiera de las cinco.</p><span class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-   <button type="button" class="gatillo">Escanear la siguiente</button>
-   <button type="button" class="sonido" aria-pressed="false">Pitido: no</button>
-  </div>
-  <ol class="camino">
-   <li><time>2024</time><b>Comercio y Marketing</b><p>Empiezo el Grado Medio.</p></li>
-   <li><time>2025</time><b>Prácticas</b><p>Tres meses en un supermercado, con PDA y cara al público.</p></li>
-   <li><time>Septiembre de 2026</time><b>OneBase</b><p>Subo la primera versión. Hoy lleva más de 600 cambios.</p></li>
-   <li><time>Diciembre de 2026</time><b>Cuatro aplicaciones</b><p>Alfred y LOLBITS estrenan web, y KCALculator va por la 5.6.</p></li>
-  </ol>
- </div>
-
- <div class="taller" id="trabajo">
-  <h2 tabindex="-1">Si algo falla, lo rehago</h2>
-  <div class="caso o">
-   <div><h3>OneBase se veía apretada en el móvil</h3>
-    <p>Había siete botones en el menú y cada tarjeta llevaba seis datos. Dejé cinco botones y lo que de verdad se mira: portada, estado, título y capítulo.</p>
-    <p class="pista">Arrastra la línea para comparar.</p></div>
-   <div class="compara"><img src="img/onebase-ahora.webp" alt="La biblioteca de OneBase ahora, con tarjetas limpias" width="390" height="844" loading="lazy"><img class="antes" src="img/onebase-antes.webp" alt="La misma pantalla antes, más cargada" width="390" height="844" loading="lazy"><span>Antes</span><span>Ahora</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y ahora"></div>
-  </div>
-  <div class="caso k">
-   <div><h3>KCALculator fallaba demasiados platos</h3>
-    <p>Cada punto es una foto de móvil de mis pruebas. En amarillo, las que acierta con el plato completo.</p>
-    <div class="cambia"><button type="button" data-n="62" aria-pressed="true">Antes</button><button type="button" data-n="73" aria-pressed="false">Ahora</button></div></div>
-   <div class="platos"><div class="granos" aria-hidden="true"></div><p role="status"><b>62</b> de cada 100</p></div>
-  </div>
-  <div class="caso a">
-   <div><h3>Alfred no manda nada sin tu permiso</h3>
-    <p>Un asistente que se equivoca de mensaje es peor que no tener ninguno. Pruébalo: pídeselo.</p></div>
-   <div class="charla" aria-live="polite"><button type="button" class="btn" data-paso="pide">«Dile a Marta que llego tarde»</button></div>
-  </div>
+  <p><a href="condiciones.html">Leer las condiciones completas</a></p>
  </div>
 
  <div class="cobro" id="contacto">
@@ -202,7 +154,7 @@
      <label class="campo"><span id="mensaje-nombre">¿Algo más?</span><textarea name="mensaje" rows="2" maxlength="1000"></textarea></label>
      <label class="permiso"><input type="checkbox" name="permiso"><span>Te doy permiso para enseñar el trabajo, con el nombre y el logo de mi negocio, en tu porfolio y en tus redes. Nunca datos privados.</span></label>
      <input name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-     <p class="ayuda baja">Tus datos solo los uso para contestarte. Al enviar el tique me llega también una copia por correo, con FormSubmit. <a href="legal.html" target="_blank">Privacidad</a></p>
+     <p class="ayuda baja">Tus datos solo los uso para contestarte. Al enviar el tique me llega también una copia por correo, con FormSubmit. <a href="legal.html" target="_blank">Privacidad</a>. Mandarlo no te compromete a nada: <a href="condiciones.html" target="_blank">condiciones</a>.</p>
     </fieldset>
     <p id="fallo" role="alert"></p>
     <div class="botones"><button type="button" class="btn claro" id="atras" hidden>Atrás</button><button type="submit" class="btn" id="sigue">Siguiente</button></div>
@@ -226,85 +178,8 @@
    </div>
   </div>
   <div class="directo"><b>¿Prefieres hablarme directamente?</b>
-   <div class="correo"><a class="btn" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20tu%20web" target="_blank" rel="noopener">Escribirme por WhatsApp</a><a class="btn claro" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme un correo</a><button class="btn claro" id="copiar">Copiar mi correo</button><a class="btn claro" href="https://github.com/pan23o" target="_blank" rel="noopener">Ver mi GitHub</a></div></div>
-  <small>LOLBITS es un proyecto independiente, sin respaldo ni patrocinio de Riot Games. League of Legends y su arte pertenecen a Riot Games. Las fichas y portadas de anime de la muestra vienen de AniList y pertenecen a sus autores. OneBase usa la API de TMDB, pero no está avalado ni certificado por TMDB.</small>
-  <p class="legal"><a href="legal.html">Aviso legal y privacidad</a></p>
- </div>
-</section>
-
-<section class="vista app k" id="v-kcalculator" hidden>
- <div class="info">
-  <h2 tabindex="-1">KCALculator</h2>
-  <p class="lema">Haces una foto al plato y te dice qué hay, cuánto pesa y cuántas calorías tiene.</p>
-  <div class="fichas">
-   <div data-f="Cómo funciona"><ol><li>Haces una foto o escaneas el código de barras.</li><li>La app propone los ingredientes y los gramos.</li><li>Corriges lo que haga falta y queda en tu diario.</li></ol></div>
-   <div data-f="Para qué sirve"><ul><li><b>Llevar la cuenta sin pesadez</b>, sin buscar cada alimento a mano.</li><li><b>Escanear en el súper</b> sin conexión: más de 80.000 códigos de barras en el móvil.</li><li><b>Juntar comida y ejercicio</b> con Health Connect y Hevy.</li></ul></div>
-   <div data-f="Por dentro"><ul><li><b>73 de cada 100</b> fotos de móvil con el plato completo acertado en mis pruebas. Antes, 62.</li><li><b>La IA va dentro del móvil</b> y reconoce 63 grupos de alimentos.</li><li><b>Con qué:</b> Android, Java, JavaScript, Python y Supabase.</li></ul></div>
-  </div>
-  <p class="aviso">Es la app de Android con un diario de ejemplo. Entra en una comida, añade alimentos o cambia de día. La foto con IA solo funciona en el móvil.</p>
-  
- </div>
- <div class="marco solo-movil" data-src="kcalculator/" data-titulo="KCALculator">
-  <div class="util"><span>App de Android</span><button data-m="toda">Pantalla completa</button></div>
-  <div class="escena"><p role="status">Abriendo KCALculator…</p></div>
-  
- </div>
-</section>
-
-<section class="vista app a" id="v-alfred" hidden>
- <div class="info">
-  <h2 tabindex="-1">Alfred</h2>
-  <p class="lema">Le hablas y lo hace: abre programas, apunta, avisa y contesta de viva voz.</p>
-  <div class="fichas">
-   <div data-f="Cómo funciona"><ol><li>Dices «Alfred» y le pides algo, desde el PC o el móvil.</li><li>Convierte tu voz en texto y decide los pasos en tus propios aparatos.</li><li>Lo hace y te contesta. Si es delicado, antes te pide permiso.</li></ol></div>
-   <div data-f="Para qué sirve"><ul><li><b>Tener las manos libres</b> para abrir, buscar, apuntar o avisar.</li><li><b>Enviar mensajes sin sustos:</b> te enseña el texto y espera tu sí.</li><li><b>Aprovechar un móvil viejo</b>, que presta su memoria para pensar.</li></ul></div>
-   <div data-f="Por dentro"><ul><li><b>Entiende el andaluz:</b> el reconocimiento de voz está ajustado a ese acento.</li><li><b>672 pruebas automáticas</b> superadas en la versión 0.10.5. Sigue en desarrollo.</li><li><b>Con qué:</b> Python en Windows, Kotlin en Android y modelos de voz y texto locales.</li></ul></div>
-  </div>
-  <p class="aviso">Es la web de Alfred, en directo. Pulsa una de las frases y contesta con su voz.</p>
-  <a class="btn" href="https://pan23o.github.io/alfred/" target="_blank" rel="noopener">Abrir la web de Alfred</a>
- </div>
- <div class="marco" data-src="https://pan23o.github.io/alfred/" data-titulo="Alfred">
-  <div class="util"><span>pan23o.github.io/alfred</span><button data-m="web" aria-pressed="true">La web</button><button data-m="app" aria-pressed="false">La app</button><button data-m="pc" aria-pressed="true">Ordenador</button><button data-m="movil" aria-pressed="false">Móvil</button><button data-m="toda">Pantalla completa</button></div>
-  <div class="escena"><p role="status">Abriendo Alfred…</p></div>
-  <div class="caps" hidden><figure><img src="img/alfred.webp" alt="La ventana en Windows" loading="lazy"><figcaption>La ventana en Windows</figcaption></figure><figure><img src="img/alfred-permiso.webp" alt="Cuando pide permiso" loading="lazy"><figcaption>Cuando pide permiso</figcaption></figure><figure><img src="img/alfred-movil.webp" alt="En Android" loading="lazy"><figcaption>En Android</figcaption></figure></div>
- </div>
-</section>
-
-<section class="vista app l" id="v-lolbits" hidden>
- <div class="info">
-  <h2 tabindex="-1">LOLBITS</h2>
-  <p class="lema">Eliges campeón en League of Legends y te deja puestas las runas y los objetos.</p>
-  <div class="fichas">
-   <div data-f="Cómo funciona"><ol><li>Abres League of Legends y eliges campeón.</li><li>LOLBITS lo detecta y coloca runas y objetos.</li><li>Al acabar, te pone nota y te dice qué mejorar.</li></ol></div>
-   <div data-f="Para qué sirve"><ul><li><b>No buscar guías a contrarreloj</b> mientras empieza la partida.</li><li><b>Saber contra quién juegas:</b> rivales difíciles, buenos compañeros y a quién vetar.</li><li><b>Mejorar</b> con una nota del 0 al 10 en cada partida.</li></ul></div>
-   <div data-f="Por dentro"><ul><li><b>173 campeones</b> con el parche y la fuente de cada dato.</li><li><b>Se actualiza sola y con firma.</b> La 7.0.58 baja 1,6 MB en vez de 31.</li><li><b>Con qué:</b> Python en Windows y una interfaz web.</li></ul></div>
-  </div>
-  <p class="aviso">Es la web de LOLBITS, en directo. Elige un campeón y mira cómo lo equipa.</p>
-  <a class="btn" href="https://pan23o.github.io/lolbits/" target="_blank" rel="noopener">Abrir la web de LOLBITS</a>
- </div>
- <div class="marco" data-src="https://pan23o.github.io/lolbits/" data-titulo="LOLBITS">
-  <div class="util"><span>pan23o.github.io/lolbits</span><button data-m="web" aria-pressed="true">La web</button><button data-m="app" aria-pressed="false">La app</button><button data-m="pc" aria-pressed="true">Ordenador</button><button data-m="movil" aria-pressed="false">Móvil</button><button data-m="toda">Pantalla completa</button></div>
-  <div class="escena"><p role="status">Abriendo LOLBITS…</p></div>
-  <div class="caps" hidden><figure><img src="img/lolbits.webp" alt="Inicio, con el campeón equipado" loading="lazy"><figcaption>Inicio, con el campeón equipado</figcaption></figure><figure><img src="img/lolbits-nota.webp" alt="La nota de la partida" loading="lazy"><figcaption>La nota de la partida</figcaption></figure><figure><img src="img/lolbits-compra.webp" alt="Qué comprar y en qué orden" loading="lazy"><figcaption>Qué comprar y en qué orden</figcaption></figure><figure><img src="img/lolbits-duos.webp" alt="Con quién jugar y de quién huir" loading="lazy"><figcaption>Con quién jugar y de quién huir</figcaption></figure><figure><img src="img/lolbits-runas.webp" alt="Las runas" loading="lazy"><figcaption>Las runas</figcaption></figure></div>
- </div>
-</section>
-
-<section class="vista app o" id="v-onebase" hidden>
- <div class="info">
-  <h2 tabindex="-1">OneBase</h2>
-  <p class="lema">Guarda tus series y películas, por qué capítulo vas y te avisa cuando sale uno nuevo.</p>
-  <div class="fichas">
-   <div data-f="Cómo funciona"><ol><li>Buscas un título y lo añades a tu biblioteca.</li><li>Marcas los capítulos que vas viendo.</li><li>El servidor busca capítulos nuevos cada seis horas y te avisa.</li></ol></div>
-   <div data-f="Para qué sirve"><ul><li><b>No perder el hilo</b> de lo que tienes a medias.</li><li><b>Enterarte de los estrenos</b> aunque la web esté cerrada.</li><li><b>Conocer tus gustos</b> con notas, estadísticas y niveles.</li></ul></div>
-   <div data-f="Por dentro"><ul><li><b>Cuenta sincronizada:</b> cada persona solo puede ver sus datos.</li><li><b>Fichas de fuera:</b> AniList para anime y TMDB para cine y series.</li><li><b>Con qué:</b> JavaScript, Supabase y Vercel.</li></ul></div>
-  </div>
-  <p class="aviso">Es OneBase con una biblioteca de ejemplo. Abre una serie, marca capítulos o mira las estadísticas. Las búsquedas y las lootboxes solo van en la original.</p>
-  <a class="btn" href="https://onebase-six.vercel.app/" target="_blank" rel="noopener">Abrir la web de OneBase</a>
- </div>
- <div class="marco" data-src="onebase/" data-titulo="OneBase">
-  <div class="util"><span>OneBase, con datos de ejemplo</span><button data-m="pc" aria-pressed="true">Ordenador</button><button data-m="movil" aria-pressed="false">Móvil</button><button data-m="toda">Pantalla completa</button></div>
-  <div class="escena"><p role="status">Abriendo OneBase…</p></div>
-  
+   <div class="correo"><a class="btn" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20tu%20web" target="_blank" rel="noopener">Escribirme por WhatsApp</a><a class="btn claro" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme un correo</a><button class="btn claro" id="copiar">Copiar mi correo</button><a class="btn claro" href="ivan">Ver mi porfolio</a></div></div>
+  <p class="legal"><a href="legal.html">Aviso legal y privacidad</a> <a href="condiciones.html">Condiciones</a></p>
  </div>
 </section>
 
@@ -316,9 +191,9 @@
 const otra = () => { try { if (!sessionStorage.getItem('recargada')) { sessionStorage.setItem('recargada', 1); location.reload() } } catch { /* sin memoria: se queda como esté */ } }
 </script>
 <script src="comun.js" onerror="otra()"></script>
-<script src="tienda.js" onerror="otra()"></script>
 <script src="clientes.js" onerror="otra()"></script>
 <script src="tique.js" onerror="otra()"></script>
+<script src="prueba.js" onerror="otra()"></script>
 <script src="pedido.js" onerror="otra()"></script>
 </body>
 </html>

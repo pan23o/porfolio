@@ -53,17 +53,19 @@ const PROPIO = {
   restaurante: {
     menu: v => v === null || (!!v && precio(v.precio) && V.texto(80)(v.dias) && V.texto(120)(v.incluye) && V.mapa(V.lista(V.texto(90), 15), 4, 1)(v.platos)),
     destacados: V.lista(V.fila(V.texto(60), precio, V.foto), 6),
-    carta: V.mapa(V.lista(V.fila(V.texto(70), V.texto(140), precio, v => V.texto(3)(v) && /^[glv]*$/.test(v)), 60, 1), 15, 1),
+    carta: V.mapa(V.lista(V.fila(V.texto(70), V.texto(140), precio, v => V.texto(3)(v) && /^[glv]*$/.test(v), V.quizas(v => typeof v === 'string' && /^(-|[a-n]{0,14})$/.test(v))), 60, 1), 15, 1),
     zonas: V.lista(V.texto(40), 6, 1), maximo: V.numero(1, 60)
   },
   barberia: {
     servicios: V.lista(V.fila(V.texto(50), V.texto(120), V.numero(5, 480), precio), 40, 1), equipo: V.lista(V.texto(40), 12)
   },
   gimnasio: {
-    cuotas: V.lista(V.fila(V.texto(50), precio, V.texto(30), V.lista(V.texto(90), 10), V.quizas(v => typeof v === 'boolean')), 8, 1), aviso: V.texto(200),
+    cuotas: V.lista(V.fila(V.texto(50), precio, V.texto(30), V.lista(V.texto(90), 10), V.quizas(v => typeof v === 'boolean')), 8, 1), aviso: V.texto(200), matricula: V.texto(200), permanencia: V.texto(200), baja: V.texto(200),
     clases: V.lista(V.fila(V.texto(50), V.texto(140), V.texto(40), V.numero(5, 240), V.foto, V.lista(V.fila(V.uno([0, 1, 2, 3, 4, 5, 6]), V.hora), 30)), 25, 1)
   }
 }
+// Los 14 que hay que declarar. En cada plato se guardan sus letras; «-» es que no lleva ninguno, y vacío, que falta decirlo.
+const ALERGENOS = {a: 'Gluten', b: 'Crustáceos', c: 'Huevos', d: 'Pescado', e: 'Cacahuetes', f: 'Soja', g: 'Lácteos', h: 'Frutos secos', i: 'Apio', j: 'Mostaza', k: 'Sésamo', l: 'Sulfitos', m: 'Altramuces', n: 'Moluscos'}
 // Lo que sale en la pestaña y en Google
 const tituloDe = d => d.direccion && d.nombre.length + d.direccion.length < 68 ? `${d.nombre}, ${d.direccion}` : d.nombre
 // Separa lo que vale de lo que no

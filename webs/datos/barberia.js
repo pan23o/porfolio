@@ -17,5 +17,5 @@ const DATOS = {
   // Servicio, explicación, minutos y precio
   servicios: [['Corte de pelo', 'Clásico o a tijera', 30, 10], ['Degradado', 'Bajo, medio o alto', 40, 12], ['Corte y barba', 'Lo que más se pide', 50, 17], ['Barba', 'Perfilado con navaja y toalla caliente', 25, 8], ['Corte de niño', 'Hasta 12 años', 25, 8], ['Jubilados', 'De martes a jueves', 25, 7], ['Cejas', 'Con navaja o hilo', 10, 3]],
   // Títulos y botones
-  textos: {cita: 'Pedir cita', verprecios: 'Ver precios', precios: 'Precios', pide: 'Pide tu cita', pidetexto: 'Elige qué te haces, el día y la hora. Te lo confirmamos por WhatsApp.', galeria: 'Trabajos', donde: 'Dónde estamos'}
+  textos: {cita: 'Pedir cita', verprecios: 'Ver precios', precios: 'Precios', pide: 'Pide tu cita', pidetexto: 'Elige qué te haces, el día y la hora. Te lo confirmamos por WhatsApp.', cancela: 'Si no puedes venir, avísanos y te cambiamos la cita. No se cobra nada.', galeria: 'Trabajos', donde: 'Dónde estamos'}
 }
