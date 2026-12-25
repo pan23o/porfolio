@@ -126,11 +126,12 @@
   <h2 tabindex="-1">¿Qué te pongo?</h2>
   <p class="lema">Elige lo que necesitas y te sale el tique con el precio. Me lo mandas por WhatsApp y te contesto.</p>
   <ol class="proceso">
-   <li><b>Me lo cuentas</b><p>Eliges, me explicas cómo lo quieres y te sale un precio aproximado.</p></li>
-   <li><b>Lo hablamos</b><p>Te contesto por WhatsApp y cerramos juntos el precio y la fecha.</p></li>
-   <li><b>Te lo enseño</b><p>Ves una primera versión y me dices qué cambiarías.</p></li>
-   <li><b>Es tuyo</b><p>Te lo entrego funcionando y te explico cómo se usa.</p></li>
+   <li><b>Me lo cuentas</b><p>Me mandas el tique y cerramos el precio por WhatsApp.</p></li>
+   <li><b>Ves la primera versión</b><p>El diseño, todavía sin funcionar. Me dices qué cambiarías. Aún no pagas nada.</p></li>
+   <li><b>Me das el visto bueno</b><p>Pagas el 25&nbsp;% y la hago de verdad. Te voy enviando versiones y la retocamos.</p></li>
+   <li><b>Es tuyo</b><p>Cuando la versión final te guste, pagas el 75&nbsp;% que queda y te la entrego.</p></li>
   </ol>
+  <p class="gratis"><span>Las revisiones y los cambios que me pidas son gratis.</span></p>
   <div class="mostrador">
    <form id="pedido" novalidate>
     <div class="cabeza"><span class="avance" aria-live="polite">Paso 1 de 6</span><span class="barra-paso" aria-hidden="true"><i></i></span><span class="mini">Total <b>0 €</b></span></div>
@@ -149,13 +150,17 @@
       <div class="maqueta" aria-hidden="true"><div class="m-barra"><img class="m-logo" alt="" hidden><b class="m-nombre"></b><i></i><i></i></div><div class="m-portada"><b class="m-titulo"></b><span class="m-boton"></span></div><div class="m-fotos"><i></i><i></i><i></i></div></div></div>
      <p class="ayuda baja">Es una idea rápida para acertar con el aire. El diseño de verdad te lo hago a medida.</p></fieldset>
     <fieldset hidden><legend tabindex="-1">¿Le añadimos algo?</legend><p class="ayuda">Marca lo que quieras, o sigue sin nada.</p><div class="ops" data-op="extra"></div><p class="pregunta">¿Qué tienes ya?</p><div class="ops fino" data-op="tengo"></div></fieldset>
-    <fieldset hidden><legend tabindex="-1">¿Para cuándo?</legend><div class="ops" data-op="plazo"></div></fieldset>
+    <fieldset hidden><legend tabindex="-1">¿Para cuándo la quieres?</legend><div class="ops" data-op="plazo"></div>
+     <p class="pregunta">¿Cómo prefieres pagar?</p><div class="ops tres" data-op="pago"></div>
+     <ul class="pagos"><li><span>Ahora</span><strong>0 €</strong></li><li><span>Cuando apruebes la primera versión</span><b></b></li><li><span>Con la versión final</span><b></b></li></ul>
+     <p class="ayuda baja">Aquí no se paga nada. Los datos para pagar te los doy yo por WhatsApp.</p></fieldset>
     <fieldset hidden><legend tabindex="-1">¿Cómo te contesto?</legend>
      <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="name" maxlength="80"></label>
      <div class="dos"><label class="campo"><span>Tu correo</span><input name="correo" type="email" autocomplete="email" maxlength="120"></label><label class="campo"><span>Tu teléfono</span><input name="telefono" type="tel" autocomplete="tel" maxlength="24"></label></div>
      <p class="pregunta">Prefiero que me contestes por</p>
      <div class="vias" role="radiogroup" aria-label="Por dónde te contesto"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="Correo"><span>Correo</span></label><label><input type="radio" name="via" value="Llamada"><span>Llamada</span></label></div>
      <label class="campo"><span id="mensaje-nombre">¿Algo más?</span><textarea name="mensaje" rows="2" maxlength="1000"></textarea></label>
+     <label class="permiso"><input type="checkbox" name="permiso"><span>Te doy permiso para enseñar el trabajo, con el nombre y el logo de mi negocio, en tu porfolio y en tus redes. Nunca datos privados.</span></label>
      <input name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
      <p class="ayuda baja">Tus datos solo los uso para contestarte. Al enviar el tique me llega también una copia por correo, con FormSubmit.</p>
     </fieldset>

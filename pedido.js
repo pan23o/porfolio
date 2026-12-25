@@ -14,6 +14,7 @@
   $('[data-op=extra]').innerHTML = Object.entries(EXTRAS).map(([k, [t, p]]) => opcion('checkbox', 'extra', k, t, '', '+' + euros(p))).join('')
   $('[data-op=tengo]').innerHTML = TENGO.map(t => opcion('checkbox', 'tengo', t, t)).join('')
   $('[data-op=plazo]').innerHTML = Object.entries(PLAZOS).map(([k, [t, p]]) => opcion('radio', 'plazo', k, t, '', p ? `+${p} %` : 'sin recargo')).join('')
+  $('[data-op=pago]').innerHTML = PAGOS.map(t => opcion('radio', 'pago', t, t)).join('')
   $('[name=estilo]').checked = $('[name=color]').checked = true
 
   const hoy = new Date()
@@ -28,7 +29,7 @@
     const suma = base + extras.reduce((s, e) => s + EXTRAS[e][1], 0)
     const prisa = plazo ? Math.round(suma * PLAZOS[plazo][1] / 100) : 0
     return {
-      cosa, hablar, extras, plazo, base, prisa, total: suma + prisa,
+      cosa, hablar, extras, plazo, pago: hablar ? '' : v('pago'), primero: PRIMERO, permiso: !hablar && d.has('permiso'), base, prisa, total: suma + prisa,
       uso: hablar ? '' : v('uso'), negocio: hablar ? '' : v('negocio'), sector: hablar ? '' : v('sector'),
       detalle: [hablar ? '' : v('detalle'), v('mensaje')].filter(Boolean).join('\n'),
       estilo: hablar || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
@@ -68,6 +69,7 @@
     $('.t-detalle').textContent = p.detalle
     $('.t-total b').textContent = $('.mini b').textContent = p.cosa ? precio(p) : euros(0)
     $('.t-nota').textContent = p.hablar ? 'Hablar no cuesta nada' : 'Precio orientativo. No compromete a nada.'
+    $$('.pagos b').forEach((b, i) => b.textContent = reparto(p)[i])
     maqueta(p)
   }
 
@@ -81,6 +83,7 @@
     $('#atras').hidden = i === 0
     $('#sigue').textContent = i === r.length - 1 ? 'Enviar el tique' : 'Siguiente'
     $('#fallo').textContent = ''
+    $('.permiso').hidden = lee().hablar
     $('#mensaje-nombre').textContent = lee().hablar ? '¿Qué me quieres decir?' : '¿Algo más? (si quieres)'
     pinta()
     if (foco) {
@@ -97,12 +100,14 @@
     if (paso === 1 && !p.uso) return ['Dime para qué la quieres.']
     if (paso === 1 && p.detalle.length < 10) return ['Cuéntame en una frase qué necesitas.', campo('detalle')]
     if (paso === 4 && !p.plazo) return ['Dime para cuándo la quieres.']
+    if (paso === 4 && !p.pago) return ['Elige cómo prefieres pagar.']
     if (paso === pasos.length - 1) {
       if (!p.nombre) return ['Escribe tu nombre.', campo('nombre')]
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.correo)) return ['Revisa el correo: parece que falta algo.', campo('correo')]
       const cifras = p.telefono.replace(/\D/g, '').length
       if (p.via !== 'Correo' && !p.telefono) return [`Para contestarte por ${p.via === 'WhatsApp' ? 'WhatsApp' : 'teléfono'} necesito tu número.`, campo('telefono')]
       if (p.telefono && (cifras < 9 || cifras > 15)) return ['Revisa el teléfono: tiene que llevar al menos 9 cifras.', campo('telefono')]
+      if (!p.hablar && !p.permiso) return ['Marca la casilla del permiso para poder enseñar el trabajo.', campo('permiso')]
       if (p.hablar && !p.detalle) return ['Escríbeme al menos una frase.', campo('mensaje')]
     }
   }
@@ -122,6 +127,7 @@
     p.detalle,
     p.gusta && `Me gusta esta: ${p.gusta}`,
     `Mi contacto: ${[p.correo, p.telefono].filter(Boolean).join(', ')}. Mejor por ${p.via === 'Llamada' ? 'llamada' : p.via === 'Correo' ? 'correo' : 'WhatsApp'}.`,
+    p.permiso && 'Te doy permiso para enseñar el trabajo en tu porfolio y en tus redes.',
     `*Tiquet:* ${enlace}`
   ].filter(Boolean).join('\n\n')
 

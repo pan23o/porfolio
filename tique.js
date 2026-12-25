@@ -39,11 +39,18 @@ const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrev
 const COLORES = {'#0a7a4a': 'Verde', '#1457d9': 'Azul', '#d3222f': 'Rojo', '#ff7a3d': 'Naranja', '#ffd93b': 'Amarillo', '#e35d9b': 'Rosa', '#6b3fd4': 'Morado', '#17141c': 'Negro'}
 const TENGO = ['Fotos', 'Textos', 'Dominio', 'Una web antigua']
 
+const PAGOS = ['Bizum', 'Transferencia', 'Lo hablamos'], PRIMERO = 25 // % que se paga al aprobar la primera versión
 const LOGOS = ['Lo tiene, lo manda por WhatsApp', 'Que se lo haga yo', 'No necesita'], VIAS = ['WhatsApp', 'Correo', 'Llamada']
 const euros = n => n.toLocaleString('es-ES') + ' €'
 
 const precio = p => p.hablar ? 'Gratis' : p.cosa === 'otra' ? (p.total ? 'Desde ' + euros(p.total) : 'A medida') : euros(p.total)
 
+// Los dos pagos: uno al aprobar la primera versión y el resto con la final.
+const reparto = p => {
+  const uno = Math.round(p.total * p.primero / 100), fijo = p.total && p.cosa !== 'otra'
+  const parte = (dinero, tanto) => fijo ? `${euros(dinero)} (${tanto} %)`.replaceAll(' ', '\u00a0') : `${tanto}\u00a0%`
+  return [parte(uno, p.primero), parte(p.total - uno, 100 - p.primero)]
+}
 const lineas = p => [
   p.cosa && [COSAS[p.cosa][0], p.hablar ? '' : p.base ? euros(p.base) : 'a medida'],
   ...p.extras.map(e => [EXTRAS[e][0], euros(p.precios?.[e] ?? EXTRAS[e][1])]),
@@ -59,10 +66,14 @@ const datos = p => [
   p.gusta && ['Le gusta', p.gusta],
   p.tengo.length && ['Ya tiene', p.tengo.join(', ')],
   p.plazo && ['Plazo', PLAZOS[p.plazo][0]],
+  p.pago && ['Al aprobar la primera versión', reparto(p)[0]],
+  p.pago && ['Con la versión final', reparto(p)[1]],
+  p.pago && ['Forma de pago', p.pago],
+  p.permiso && ['Permiso para enseñar el trabajo', 'Sí'],
   p.nombre && ['Cliente', p.nombre],
   p.correo && ['Correo', p.correo],
   p.telefono && ['Teléfono', p.telefono],
-  p.via && ['Contestar por', p.via]
+  p.nombre && ['Contestar por', p.via]
 ].filter(Boolean)
 const resumen = (p, numero, fecha) => ({k: p.hablar ? 'Mensaje' : 'Pedido', n: numero, f: fecha, l: lineas(p), t: p.hablar ? '' : precio(p), o: 'Precio orientativo. No compromete a nada.', d: datos(p), x: p.detalle})
 
@@ -153,10 +164,10 @@ const codigo = (p, numero, hoy) => {
   const ex = Object.keys(EXTRAS), marcas = marca(ex, p.extras), b = [Object.keys(COSAS).indexOf(p.cosa), dia >> 8, dia & 255, n >> 8, n & 255, lugar(VIAS, p.via)]
   if (!p.hablar) {
     b.push(p.base / 5, lugar(USOS, p.uso), lugar(Object.values(ESTILOS), p.estilo), lugar(LOGOS, p.logotipo), marcas >> 8, marcas & 255, marca(TENGO, p.tengo),
-      lugar(Object.keys(PLAZOS), p.plazo), PLAZOS[p.plazo][1], ...trio(p.color), p.segundo ? 1 : 0, ...(p.segundo ? trio(p.segundo) : []), ...ex.filter(e => p.extras.includes(e)).map(e => EXTRAS[e][1] / 5))
+      lugar(Object.keys(PLAZOS), p.plazo), PLAZOS[p.plazo][1], lugar(PAGOS, p.pago), p.primero, p.permiso ? 1 : 0, ...trio(p.color), p.segundo ? 1 : 0, ...(p.segundo ? trio(p.segundo) : []), ...ex.filter(e => p.extras.includes(e)).map(e => EXTRAS[e][1] / 5))
   }
   b.push(...new TextEncoder().encode(`${p.nombre}\n${p.negocio}`))
-  return btoa(String.fromCharCode(...b)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '') + '.1'
+  return btoa(String.fromCharCode(...b)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '') + '.2'
 }
 const deCodigo = t => {
   const b = Uint8Array.from(atob(t.slice(0, -2).replaceAll('-', '+').replaceAll('_', '/')), l => l.charCodeAt(0))
@@ -171,6 +182,7 @@ const deCodigo = t => {
     const marcas = saca() * 256 + saca(), tengo = saca()
     p.plazo = Object.keys(PLAZOS)[saca() - 1]
     const recargo = saca()
+    if (t.endsWith('.2')) { p.pago = PAGOS[saca() - 1]; p.primero = saca(); p.permiso = !!saca() }
     p.color = color()
     if (saca()) p.segundo = color()
     p.extras = Object.keys(EXTRAS).filter((_, j) => marcas >> j & 1)
@@ -189,7 +201,7 @@ const deCodigo = t => {
 // Los primeros enlaces llevaban el tique entero comprimido; se siguen pudiendo abrir.
 const pasa = (datos, via) => new Response(new Blob([datos]).stream().pipeThrough(via)).arrayBuffer()
 const abreTique = async t => {
-  if (t.endsWith('.1')) return deCodigo(t)
+  if (/\.[12]$/.test(t)) return deCodigo(t)
   const b = Uint8Array.from(atob(t.replaceAll('-', '+').replaceAll('_', '/')), l => l.charCodeAt(0))
   return JSON.parse(new TextDecoder().decode(await pasa(b, new DecompressionStream('deflate-raw'))))
 }
