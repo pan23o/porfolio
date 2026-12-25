@@ -13,7 +13,7 @@ const COSAS = {
   ia: ['Asistente o automatismo', 'Que haga tareas solo', 350],
   otra: ['Otra cosa', 'Me la cuentas y te digo', 0],
   hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null],
-  lista: ['Web ya hecha', 'Bar, peluquería o gimnasio, completa y con tu marca', 200]
+  lista: ['Web ya hecha', 'Restaurante, barbería o gimnasio, completa y con tu marca', 200]
 }
 // Las que se venden (A_LA_VENTA) están en webs/<clave>.html, con su foto en img/web-<clave>.webp. Las demás solo siguen aquí por los tiques ya enviados.
 const PLANTILLAS = {
@@ -21,13 +21,15 @@ const PLANTILLAS = {
   restaurante: ['Restaurante', 'De toda la vida'],
   cafeteria: ['Cafetería o panadería', 'Dulce'],
   fruteria: ['Frutería o tienda de barrio', 'De mercado'],
-  barberia: ['Peluquería o barbería', 'Atrevida'],
+  barberia: ['Barbería', 'Atrevida'],
   ropa: ['Tienda de ropa', 'Limpia'],
   estetica: ['Estética y masaje', 'Elegante'],
   gimnasio: ['Gimnasio', 'Oscura y con fuerza'],
   peluqueria: ['Peluquería', 'Con probador']
 }
-const A_LA_VENTA = ['bar', 'peluqueria', 'gimnasio']
+const A_LA_VENTA = ['restaurante', 'barberia', 'gimnasio']
+// Lo que ya no se ofrece. Sigue en las listas para que se abran los tiques de antes.
+const YA_NO = ['ia']
 const EXTRAS = {
   cuentas: ['Cuentas de usuario', 90],
   panel: ['Panel para cambiarlo tú', 120],
@@ -48,6 +50,22 @@ const PLAZOS = {
   quincena: ['En dos semanas', 25],
   ya: ['Lo antes posible', 40]
 }
+// Lo que se recomienda según el presupuesto: [cosa, extras, para quién]. El precio sale solo de las listas.
+const PACKS = [
+  ['web', [], 'Una página con quién eres, qué haces y cómo llamarte.'],
+  ['web', ['whatsapp', 'mapa'], 'Una página con tu horario, el mapa y un botón a tu WhatsApp.'],
+  ['web', ['whatsapp', 'mapa', 'carta'], 'Una página con tu carta o catálogo, el mapa y tu WhatsApp.'],
+  ['lista', [], 'Si tienes un restaurante, una barbería o un gimnasio: es lo que más te da por ese dinero.'],
+  ['lista', ['reservas'], 'La web hecha, y las horas cogidas se bloquean solas.'],
+  ['lista', ['reservas', 'panel'], 'La web hecha con agenda, y cambias tú los precios y el horario.'],
+  ['completa', [], 'Para cualquier negocio que necesite varias páginas, diseñada desde cero.'],
+  ['completa', ['reservas'], 'Diseñada desde cero y con agenda de citas.'],
+  ['completa', ['reservas', 'panel'], 'Diseñada desde cero, con agenda y cambiándola tú.'],
+  ['tienda', [], 'Para vender por internet y cobrar con tarjeta.'],
+  ['tienda', ['panel'], 'Para vender por internet, y cambias tú los productos y los precios.'],
+  ['movil', [], 'Una app sencilla para Android.'],
+  ['movil', ['cuentas', 'avisos'], 'Una app para Android donde cada cliente entra con su cuenta y recibe avisos.']
+]
 const USOS = ['Conseguir clientes', 'Vender', 'Dar citas o reservas', 'Enseñar mi trabajo', 'Organizarme por dentro', 'Otra cosa']
 const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido', retro: 'Retro', natural: 'Natural'}
 const COLORES = {'#0a7a4a': 'Verde', '#1457d9': 'Azul', '#d3222f': 'Rojo', '#ff7a3d': 'Naranja', '#ffd93b': 'Amarillo', '#e35d9b': 'Rosa', '#6b3fd4': 'Morado', '#17141c': 'Negro'}

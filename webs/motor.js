@@ -55,6 +55,8 @@ const abierto = (cuando = new Date()) => {
     return f > i ? !DATOS.cerrado.includes(hoy) && m >= i && m < f : (!DATOS.cerrado.includes(hoy) && m >= i) || (!DATOS.cerrado.includes(ayer) && m < f)
   })
 }
+// «13:00 a 16:30 y 20:00 a 23:30», o que hoy cierra
+const hoyAbre = () => DATOS.cerrado.includes(new Date().getDay()) ? 'Hoy cerramos' : 'Hoy, de ' + DATOS.tramos.map(t => t.join(' a ')).join(' y de ')
 const cargadas = new Set()
 const cargaLetra = k => {
   if (cargadas.has(k)) return
@@ -74,6 +76,7 @@ const aplica = () => {
   for (const [k, v] of Object.entries({c: DATOS.c, c2: DATOS.c2, p: DATOS.p, s: sobre(DATOS.c), s2: sobre(DATOS.c2), t: sobre(DATOS.p), ft: `"${t}"`, fx: `"${x}"`, fw: w, fl: l})) e.setProperty('--' + k, v)
   $$('[data-d]').forEach(n => n.textContent = DATOS[n.dataset.d])
   document.title = DATOS.nombre
+  $$('.hoy-abre').forEach(n => n.textContent = hoyAbre())
   $$('.logo').forEach(caja => {
     if (logo) { const i = new Image(); i.src = logo; i.alt = DATOS.nombre; caja.replaceChildren(i) }
     else if (DATOS.demo) { const b = crea('button', 'Tu logo aquí'); b.onclick = () => abrePanel('logo'); caja.replaceChildren(b) }
@@ -109,7 +112,7 @@ const ajustaNombre = () => {
   const h = $('h1'), e = document.documentElement.style
   h.classList.remove('parte')
   let n = Math.max(.4, Math.min(1, 9 / (DATOS.nombre.length || 1)))
-  for (e.setProperty('--n', n); h.scrollWidth > h.clientWidth + 1 && n > .25; e.setProperty('--n', n)) n *= .94
+  for (e.setProperty('--n', n); h.scrollWidth > h.clientWidth + 1 && n > .1; e.setProperty('--n', n)) n *= .94
   if (h.scrollWidth > h.clientWidth + 1) h.classList.add('parte')
 }
 addEventListener('resize', ajustaNombre)
@@ -146,7 +149,7 @@ const citas = (caja, cada = 45, antes = 45) => {
   let dia, sel, rejilla, puesta = ''
   const pintaHoras = () => {
     sel = null
-    const horas = DATOS.tramos.flatMap(([a, b]) => { const f = (minutos(b) || 1440) + (minutos(b) && minutos(b) <= minutos(a) ? 1440 : 0), l = []; for (let m = minutos(a); m <= f - antes && m < 1440; m += cada) l.push(m); return l })
+    const horas = DATOS.tramos.flatMap(([a, b]) => { const f = (minutos(b) || 1440) + (minutos(b) && minutos(b) <= minutos(a) ? 1440 : 0), l = []; for (let m = minutos(a); m <= f - antes && m < 1440; m += cada) l.push(m); return l }).filter(m => { const d = new Date(dia); d.setHours(0, m); return d > Date.now() + 18e5 })
     elige(rejilla, horas.map(m => [m, `${Math.floor(m / 60)}:${String(m % 60).padStart(2, 0)}`]), null, m => { sel = new Date(dia); sel.setHours(Math.floor(m / 60), m % 60) })
   }
   const pinta = () => {
@@ -155,7 +158,7 @@ const citas = (caja, cada = 45, antes = 45) => {
     puesta = firma
     const dias = crea('div', '', 'fila dias'), hoy = new Date(), l = []
     rejilla = crea('div', '', 'fila horas')
-    for (let i = 1; l.length < 6 && i < 15; i++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i); if (!DATOS.cerrado.includes(d.getDay())) l.push(d) }
+    for (let i = 0; l.length < 7 && i < 15; i++) { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i); if (!DATOS.cerrado.includes(d.getDay()) && (i || DATOS.tramos.some(t => (minutos(t[1]) || 1440) - antes > hoy.getHours() * 60 + hoy.getMinutes() + 30 + cada))) l.push(d) }
     dias.setAttribute('role', 'group'); dias.setAttribute('aria-label', 'Día'); rejilla.setAttribute('role', 'group'); rejilla.setAttribute('aria-label', 'Hora')
     dias.append(...l.map((d, i) => {
       const b = crea('button', '', 'chip')
@@ -172,25 +175,19 @@ const citas = (caja, cada = 45, antes = 45) => {
   return () => sel && {fecha: sel, texto: `${sel.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'})}, a las ${sel.toLocaleTimeString('es-ES', {hour: 'numeric', minute: '2-digit'})}`}
 }
 
-// Fotos: las de la tienda, o huecos para probar con las suyas
+// Foto de portada y galería. En la muestra, tocando una foto se prueba con la tuya.
+const portada = src => $$('.portada').forEach(i => { i.hidden = !src; if (src) i.src = src })
 const fotos = caja => {
   const l = DATOS.fotos || []
-  if (!l.length && !DATOS.demo) { caja.closest('section').hidden = true; return }
-  caja.replaceChildren(...(l.length ? l : ['Aquí, tu mejor foto', 'Tu foto', 'Tu foto', 'Tu foto', 'Tu foto']).map((f, n) => {
-    const caso = crea(l.length ? 'div' : 'label', l.length ? '' : f)
-    const muestra = (src, alt) => { const i = new Image(); i.src = src; i.alt = alt; i.loading = 'lazy'; i.style.cssText = 'position:absolute;inset:0;pointer-events:none'; caso.append(i) }
-    if (l.length) muestra(f, `Foto de ${DATOS.nombre}`)
-    else { caso.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${DIBUJOS[ID][n]}</svg>`); const x = document.createElement('input'); x.type = 'file'; x.accept = 'image/*'; x.setAttribute('aria-label', 'Probar con una foto tuya'); x.onchange = () => { if (x.files[0]) { $('img', caso)?.remove(); muestra(URL.createObjectURL(x.files[0]), 'Tu foto') } }; caso.append(x) }
+  if (!l.length) { caja.closest('section').hidden = true; return }
+  caja.replaceChildren(...l.map(f => {
+    const caso = crea(DATOS.demo ? 'label' : 'div'), i = new Image()
+    i.src = f; i.alt = ''; i.loading = 'lazy'; caso.append(i)
+    if (DATOS.demo) { const x = document.createElement('input'); x.type = 'file'; x.accept = 'image/*'; x.setAttribute('aria-label', 'Probar con una foto tuya'); x.onchange = () => { if (x.files[0]) i.src = URL.createObjectURL(x.files[0]) }; caso.append(crea('span', 'Probar con la mía'), x) }
     return caso
   }))
 }
 
-// Dibujos de muestra para los huecos de las fotos
-const DIBUJOS = {
-  bar: ['<path d="M8 50Q30 22 62 42L88 26Q82 50 88 74L62 58Q30 78 8 50Z"/><circle cx="26" cy="47" r="4" fill="var(--x)"/>', '<path d="M24 30H66V88H24ZM66 40H80Q86 40 86 48V66Q86 74 78 74H66V66H76V48H66Z"/><path d="M20 30Q18 16 32 18 40 6 52 14 70 10 70 30Z" opacity=".55"/>', '<path d="M8 46Q50 2 92 46 81 38 71 46 60 38 50 46 40 38 29 46 19 38 8 46Z"/><path d="M47 40H53V92H47Z" opacity=".55"/>', '<path d="M30 10H70Q74 50 53 54V82H68V90H32V82H47V54Q26 50 30 10Z"/><path d="M34 24H66L65 32H35Z" fill="var(--x)"/>', '<path d="M70 24Q30 16 26 50 24 76 54 78" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><path d="M58 70L88 62 82 94ZM70 16Q90 10 94 30L88 32Q84 20 72 24Z"/><circle cx="66" cy="22" r="4" fill="var(--x)"/>'],
-  peluqueria: ['<g fill="none" stroke="currentColor" stroke-width="8"><circle cx="28" cy="78" r="12"/><circle cx="72" cy="78" r="12"/></g><path d="M34 68L64 8 70 12 42 72ZM66 68L36 8 30 12 58 72Z"/>', '<path d="M10 22H62Q84 22 84 42T62 62H10ZM46 62H64L58 92H44Z"/><circle cx="62" cy="42" r="9" fill="var(--x)"/>', '<path d="M34 34H66Q72 38 72 46V90H28V46Q28 38 34 34ZM42 14H58V30H42Z"/><path d="M36 54H64V74H36Z" fill="var(--x)"/>', '<path d="M10 28H90V46H10ZM12 46h6v28h-6zM24 46h6v28h-6zM36 46h6v28h-6zM48 46h6v28h-6zM60 46h6v28h-6zM72 46h6v28h-6zM84 46h6v28h-6z"/>', '<circle cx="50" cy="36" r="29"/><circle cx="50" cy="36" r="20" fill="var(--x)"/><path d="M45 62H55V94H45Z"/>'],
-  gimnasio: ['<path d="M34 40Q22 8 50 8T66 40Q84 52 80 72 74 92 50 92T20 72Q16 52 34 40ZM42 36H58Q64 18 50 18T42 36Z" fill-rule="evenodd"/>', '<path d="M24 56Q14 14 48 14 82 12 82 44 82 56 72 64V70H30Q28 64 24 56ZM30 76H72V90H30Z"/>', '<path d="M38 8H62V22H38ZM30 26H70V92H30Z"/><path d="M30 46H70V60H30Z" fill="var(--x)"/>', '<path d="M4 40H12V60H4ZM14 28H28V72H14ZM28 45H72V55H28ZM72 28H86V72H72ZM88 40H96V60H88Z"/>', '<path d="M44 4H56V20H44Z"/><circle cx="50" cy="56" r="36"/><path d="M50 56V34M50 56L66 64" stroke="var(--x)" stroke-width="7" stroke-linecap="round"/>']
-}
 let abrePanel = () => {}
 const panel = () => {
   document.body.classList.add('demo')
@@ -230,6 +227,9 @@ const panel = () => {
     fuera.onclick = () => { logo = ''; archivo.value = ''; sube.firstChild.textContent = 'Elegir mi logo'; fuera.hidden = true; guarda() }
     sube.append(archivo)
     grupo('logo', 'Logo', sube, fuera, crea('small', 'Se queda en tu navegador. Con fondo transparente queda mejor.'))
+    const cara = crea('label', 'Elegir la foto de portada', 'sube'), fp = document.createElement('input')
+    fp.type = 'file'; fp.accept = 'image/*'; fp.onchange = () => { if (fp.files[0]) portada(URL.createObjectURL(fp.files[0])) }; cara.append(fp)
+    grupo('fotos', 'Fotos', cara, crea('small', 'Es solo para que veas cómo queda. En la galería, toca cualquier foto para cambiarla por una tuya.'))
     const pal = crea('div', '', 'pal'), tres = crea('div', '', 'tres'), pone = v => ['c', 'c2', 'p'].forEach((k, i) => { cambia(k, v[i]); $$('input', tres)[i].value = v[i] })
     pal.append(...ORIGEN.paletas.map((v, i) => { const b = crea('button'); b.setAttribute('aria-label', `Colores ${i + 1}`); b.setAttribute('aria-pressed', [DATOS.c, DATOS.c2, DATOS.p].join() === v.join()); v.forEach(x => { const s = crea('i'); s.style.background = x; b.append(s) }); b.onclick = () => { pone(v); pulsa(pal, b) }; return b }))
     ;[['c', 'Marca'], ['c2', 'Segundo'], ['p', 'Fondo']].forEach(([k, t]) => { const l = crea('label', t), i = document.createElement('input'); i.type = 'color'; i.value = DATOS[k]; i.oninput = () => { cambia(k, i.value); pulsa(pal) }; l.append(i); tres.append(l) })
@@ -260,6 +260,7 @@ const panel = () => {
 
 // Cada web llama a arranca() cuando ya ha montado lo suyo
 const arranca = async () => {
+  portada(DATOS.portada)
   $$('.fotos').forEach(fotos)
   if (DATOS.demo) {
     ajustes = limpia(lee('ajustes-' + ID))

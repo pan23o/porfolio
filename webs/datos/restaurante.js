@@ -1,0 +1,28 @@
+// Todo lo que cambia de un restaurante a otro está aquí.
+const FOTO = 'https://cdn.stocksnap.io/img-thumbs/960w/' // fotos de muestra, de dominio público (CC0)
+const DATOS = {
+  id: 'restaurante', demo: true,
+  nombre: 'Casa Merche', lema: 'Pescado del día, guisos de cuchara y menú casero a mediodía.',
+  c: '#9b1c31', c2: '#f4d58d', p: '#ffffff', letra: 'clasica', logo: '',
+  paletas: [['#9b1c31', '#f4d58d', '#ffffff'], ['#1d4e89', '#ffd166', '#ffffff'], ['#2f5d3a', '#f2e3bc', '#ffffff'], ['#17191c', '#e0a43a', '#ffffff'], ['#e0a43a', '#7d2a2a', '#1b1a19'], ['#c4501b', '#ffe0b8', '#ffffff']],
+  // Conexiones: lo que se deje vacío no sale en la web
+  whatsapp: '600 000 000', direccion: 'Calle Real, 28, La Línea de la Concepción',
+  instagram: 'casamerche', facebook: 'casamerche', tiktok: '', resenas: 'https://www.google.com/maps',
+  // Horario: uno o dos tramos, y los días que cierra (0 es domingo)
+  tramos: [['13:00', '16:30'], ['20:00', '23:30']], cerrado: [1],
+  portada: FOTO + 'wine-beer_C2988083A4.jpg',
+  fotos: [FOTO + 'restaurant-food_47E77904CB.jpg', FOTO + 'platter-food_DQ8XPSSTCB.jpg', FOTO + 'seafood-octopus_43523WB3KI.jpg', FOTO + 'table-restaurant_Y1ER9G6WJJ.jpg', FOTO + 'bread-food_16661D4C1C.jpg'],
+  // Lo que más se pide: plato, precio y foto
+  destacados: [['Merluza a la plancha', 13, FOTO + 'gourmet-food_AW3QDDIGZP.jpg'], ['Solomillo con salsa de la casa', 17, FOTO + 'steak-asparagus_JMJZKYXUWD.jpg'], ['Tarta de queso', 4.5, FOTO + 'cheesecake-cake_BTS87FY8YX.jpg']],
+  // Menú del día. Sin menú: menu: null
+  menu: {precio: 12, dias: 'De martes a viernes, a mediodía', incluye: 'Pan, bebida y postre o café', platos: {'De primero': ['Potaje de garbanzos con espinacas', 'Ensaladilla rusa', 'Gazpacho'], 'De segundo': ['Boquerones fritos', 'Carrillada en salsa', 'Pollo a la plancha con papas']}},
+  // Plato, explicación, precio y marcas: g sin gluten, l sin lactosa, v vegetariano
+  carta: {
+    'Para picar': [['Ensaladilla de gambas', 'Con regañás', 6, 'l'], ['Croquetas de puchero', '8 unidades', 8, ''], ['Papas aliñás', 'Con melva', 6.5, 'gl'], ['Queso curado', 'Con picos', 10, 'v'], ['Ensalada de tomate y queso', 'Tomate de temporada', 8, 'gv']],
+    Pescado: [['Fritura variada', 'Para dos', 18, 'l'], ['Merluza a la plancha', 'Con verduras', 13, 'gl'], ['Pulpo a la brasa', 'Con puré de papas', 17, 'g'], ['Chocos fritos', 'Ración', 11, 'l'], ['Atún encebollado', 'Ración', 15, 'gl']],
+    Carne: [['Solomillo con salsa de la casa', 'Con verduras a la plancha', 17, 'g'], ['Carrillada en salsa', 'Con papas fritas', 13, 'l'], ['Secreto ibérico', 'Con papas y pimientos', 15, 'gl'], ['Pollo empanado', 'Plato para niños', 7, 'l']],
+    Postres: [['Tarta de queso', 'Hecha en casa', 4.5, 'v'], ['Flan de huevo', 'Hecho en casa', 3.5, 'gv'], ['Arroz con leche', 'Con canela', 3.5, 'gv'], ['Fruta del tiempo', '', 3, 'glv']],
+    Bebidas: [['Cerveza', 'Caña', 1.6, 'lv'], ['Tinto de verano', '', 2.5, 'glv'], ['Copa de vino', 'Rioja, Ribera o blanco de Cádiz', 2.8, 'glv'], ['Refresco', '', 2, 'glv'], ['Agua', '', 1.3, 'glv']]
+  },
+  zonas: ['Me da igual', 'Dentro', 'Terraza'], maximo: 12
+}

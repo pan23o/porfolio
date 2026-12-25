@@ -8,7 +8,8 @@ Una estantería con cuatro aplicaciones: KCALculator, Alfred, LOLBITS y OneBase.
 - `comun.js`: cambio de pantalla, pestañas y marcos con las webs.
 - `tienda.js`: cajas, PDA y comparaciones de la portada.
 - `pedido.js`: pedidos por pasos, vista previa, tique en PNG y envío por WhatsApp (con copia al correo por FormSubmit). Los precios están arriba de `tique.js`.
-- `webs/`: tres webs de muestra (bar, peluquería y gimnasio). `motor.js` y `motor.css` son lo común: panel de ajustes, conexiones, citas y horario. Lo propio de cada negocio está en `webs/datos/`.
+- `webs/`: tres webs de muestra (restaurante, barbería y gimnasio). `motor.js` y `motor.css` son lo común: panel de ajustes, conexiones, citas y horario. Lo propio de cada negocio está en `webs/datos/`.
+  Las fotos son de StockSnap, de dominio público (CC0).
 - `herramientas/preparar.mjs`: saca la web de un cliente con el enlace que manda en el pedido: `node herramientas/preparar.mjs "<enlace>" <carpeta> [logo]`.
 - `clientes.js`: trabajos entregados con sus estrellas. Cada cliente opina en `opinion.html#Nombre%20del%20negocio`.
 - `kcalculator/` y `onebase/`: copias con datos de ejemplo, sin cuenta ni servidor.

@@ -6,13 +6,13 @@
   const opcion = (tipo, nombre, valor, titulo, nota, precio) =>
     `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span><b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
 
-  $('[data-op=cosa]').innerHTML = ['lista', ...Object.keys(COSAS).filter(k => k !== 'lista')].map(k => [k, COSAS[k]]).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
+  $('[data-op=cosa]').innerHTML = ['lista', ...Object.keys(COSAS).filter(k => k !== 'lista' && !YA_NO.includes(k))].map(k => [k, COSAS[k]]).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
   $('[data-op=plantilla]').innerHTML = A_LA_VENTA.map(k => [k, PLANTILLAS[k]]).map(([k, [t]]) => `<label class="op foto"><input type="radio" name="plantilla" value="${k}"><span><img src="img/web-${k}.webp" alt="" width="720" height="450" loading="lazy"><b>${t}</b></span></label>`).join('')
   $('[data-op=uso]').innerHTML = USOS.map(u => opcion('radio', 'uso', u, u)).join('')
   $('[data-op=estilo]').innerHTML = Object.entries(ESTILOS).map(([k, t]) => opcion('radio', 'estilo', k, t)).join('')
   $('[data-op=color]').innerHTML = Object.entries(COLORES).map(([c, t]) => `<label class="bote" style="--b:${c}"><input type="radio" name="color" value="${c}" aria-label="${t}"><span></span></label>`).join('') +
     '<label class="bote otro"><input type="color" id="otro-color" value="#00a3a3" aria-label="Elegir otro color"><span>Otro</span></label>'
-  $('[data-op=extra]').innerHTML = Object.entries(EXTRAS).map(([k, [t, p]]) => opcion('checkbox', 'extra', k, t, '', '+' + euros(p))).join('')
+  $('[data-op=extra]').innerHTML = Object.entries(EXTRAS).filter(([k]) => !YA_NO.includes(k)).map(([k, [t, p]]) => opcion('checkbox', 'extra', k, t, '', '+' + euros(p))).join('')
   $('[data-op=tengo]').innerHTML = TENGO.map(t => opcion('checkbox', 'tengo', t, t)).join('')
   $('[data-op=plazo]').innerHTML = Object.entries(PLAZOS).map(([k, [t, p]]) => opcion('radio', 'plazo', k, t, '', p ? `+${p} %` : 'sin recargo')).join('')
   $('[data-op=pago]').innerHTML = PAGOS.map(t => opcion('radio', 'pago', t, t)).join('')
@@ -21,7 +21,7 @@
   const hoy = new Date()
   const numero = `${String(hoy.getFullYear()).slice(2)}${String(hoy.getMonth() + 1).padStart(2, 0)}${String(hoy.getDate()).padStart(2, 0)}-${Math.floor(1000 + Math.random() * 9000)}`
   const fecha = hoy.toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'})
-  let paso = 0, vistos = 0, colorSuelto = '', segundo = '', logo = null, foto, enlace = ''
+  let paso = 0, vistos = 0, colorSuelto = '', segundo = '', logo = null, foto, enlace = '', presupuesto = 0
 
   const lee = () => {
     const d = new FormData(forma), v = n => (d.get(n) || '').trim()
@@ -131,6 +131,7 @@
     `Hola Iván, soy ${p.nombre}${p.negocio ? `, de ${p.negocio}` : ''}${p.sector ? ` (${p.sector})` : ''}.`,
     p.plantilla && `Quiero la web de ${PLANTILLAS[p.plantilla][0].toLowerCase()} que tienes hecha, con mi marca.`,
     p.plantilla && miVersion(p.plantilla),
+    presupuesto && `Mi presupuesto: hasta ${euros(presupuesto)}.`,
     p.detalle,
     p.gusta && `Me gusta esta: ${p.gusta}`,
     `Mi contacto: ${[p.correo, p.telefono].filter(Boolean).join(', ')}. Mejor por ${p.via === 'Llamada' ? 'llamada' : p.via === 'Correo' ? 'correo' : 'WhatsApp'}.`,
@@ -258,6 +259,7 @@
   $('#segundo').oninput = e => { segundo = e.target.value; $('#segundo').parentElement.classList.add('puesto'); $('#segundo').parentElement.style.setProperty('--b', segundo) }
 
   forma.addEventListener('input', e => {
+    if (e.target.id === 'presupuesto') return
     if (e.target.id === 'otro-color') ponColor(e.target.value)
     if (e.target.name === 'logotipo') $('[name=extra][value=logo]').checked = e.target.value.startsWith('Que se lo')
     if (e.target.name === 'extra' && e.target.value === 'logo') $('[name=logotipo]:checked').checked = false, $(`[name=logotipo][value^="${e.target.checked ? 'Que se lo' : 'No necesita'}"]`).checked = true
@@ -267,7 +269,7 @@
   })
   // Lo que ya va incluido no se ofrece como añadido, y una web ya hecha trae su propio estilo.
   const ajusta = () => {
-    const {cosa} = lee(), incluido = {tienda: ['pagos'], ia: ['ia'], lista: ['carta', 'whatsapp', 'mapa', 'galeria']}[cosa] || []
+    const {cosa} = lee(), incluido = {tienda: ['pagos'], lista: ['carta', 'whatsapp', 'mapa', 'galeria']}[cosa] || []
     $$('[name=extra]', forma).forEach(x => {
       x.closest('.op').hidden = incluido.includes(x.value)
       if (x.closest('.op').hidden) x.checked = false
@@ -307,6 +309,37 @@
     ve(0, false)
     if (/^data:image\//.test(m.logo)) try { const c = await ponLogo(m.logo); if (c && !m.color) ponColor(c); pinta() } catch { /* se lo pide luego */ }
   }
+  // Barra de presupuesto: de cada tipo de trabajo, lo más completo que cabe
+  const barra = $('#presupuesto')
+  const vale = ([cosa, extras]) => COSAS[cosa][2] + extras.reduce((s, e) => s + EXTRAS[e][1], 0)
+  const recomienda = () => {
+    const tope = +barra.value, mejor = {}
+    $('#tope').textContent = euros(tope) + (tope >= +barra.max ? ' o más' : '')
+    PACKS.filter(k => vale(k) <= tope).forEach(k => { if (!mejor[k[0]] || vale(k) > vale(mejor[k[0]])) mejor[k[0]] = k })
+    const l = Object.values(mejor).sort((a, b) => vale(b) - vale(a)).slice(0, 3)
+    $('.consejos').replaceChildren(...l.map(k => {
+      const [cosa, extras, para] = k, li = document.createElement('li'), b = document.createElement('button'), pon = (t, x) => { const e = document.createElement(t); e.textContent = x; b.append(e) }
+      b.type = 'button'
+      pon('b', COSAS[cosa][0]); pon('span', para); pon('em', euros(vale(k)))
+      b.onclick = () => {
+        presupuesto = tope
+        $(`[name=cosa][value=${cosa}]`).checked = true
+        ajusta()
+        $$('[name=extra]', forma).forEach(x => x.checked = extras.includes(x.value))
+        $('[name=logotipo][value^="No necesita"]').checked = $('[name=logotipo]:checked')?.value.startsWith('Que se lo') || !$('[name=logotipo]:checked') || $('[name=logotipo][value^="No necesita"]').checked
+        $$('.consejos button').forEach(o => o.setAttribute('aria-pressed', o === b))
+        pinta()
+        $(cosa === 'lista' ? '.solo-lista' : '[data-op=cosa]').scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'})
+      }
+      b.setAttribute('aria-pressed', false)
+      li.append(b)
+      return li
+    }))
+    if (!l.length) { const li = document.createElement('li'); li.textContent = `Lo más barato que hago son ${euros(COSAS.web[2])}. Elige «Solo hablar» y vemos qué se puede hacer.`; $('.consejos').append(li) }
+  }
+  barra.oninput = () => { presupuesto = +barra.value; recomienda() }
+  recomienda()
+
   $$('[data-quiero]').forEach(a => a.addEventListener('click', () => quiere(a.dataset.quiero)))
 
   ajusta()

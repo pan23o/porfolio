@@ -1,21 +1,25 @@
 // Todo lo que cambia de un gimnasio a otro está aquí.
+const FOTO = 'https://cdn.stocksnap.io/img-thumbs/960w/' // fotos de muestra, de dominio público (CC0)
 const DATOS = {
   id: 'gimnasio', demo: true,
-  nombre: 'Hierro', lema: 'Pesas de verdad, clases con nombre y gente que te saluda al entrar.',
-  c: '#ffce1f', c2: '#d8332a', p: '#2a3038', letra: 'cartel', logo: '',
-  paletas: [['#ffce1f', '#d8332a', '#2a3038'], ['#36b37e', '#f4f1ea', '#16302a'], ['#ff7a3d', '#2f6fd0', '#1f2430'], ['#2f6fd0', '#ffce1f', '#ffffff'], ['#d8332a', '#17141c', '#f4f5f6'], ['#c06bf0', '#ffb84d', '#241d33']],
+  nombre: 'Gimnasio Poniente', lema: 'El gimnasio de tu barrio: sala de pesas, clases todos los días y monitores que te conocen.',
+  c: '#d9202e', c2: '#1b1e24', p: '#ffffff', letra: 'ancha', logo: '',
+  paletas: [['#d9202e', '#1b1e24', '#ffffff'], ['#1450d2', '#0e1a33', '#ffffff'], ['#0c8a5b', '#14231d', '#ffffff'], ['#ff7a1a', '#1d1d1f', '#ffffff'], ['#ffd400', '#2b2b2b', '#141414'], ['#7a35c9', '#1f1630', '#ffffff']],
   // Conexiones: lo que se deje vacío no sale en la web
   whatsapp: '600 000 000', direccion: 'Avenida de España, 40, La Línea de la Concepción',
-  instagram: 'hierro.gym', facebook: '', tiktok: 'hierro.gym', resenas: 'https://www.google.com/maps',
-  tramos: [['06:30', '23:00']], cerrado: [0],
-  fotos: [],
-  // Clase, tipo, quién la da, minutos y sus horas: día (1 es lunes) y hora
-  clases: [['Fuerza', 'Fuerza', 'Marta', 60, [[1, '07:00'], [3, '07:00'], [5, '07:00'], [2, '19:00'], [4, '19:00']]], ['Ciclo Levante', 'Cardio', 'Sara', 45, [[1, '18:00'], [3, '18:00'], [5, '18:00'], [6, '10:00']]], ['Boxeo', 'Cardio', 'Dani', 60, [[1, '20:15'], [2, '20:15'], [4, '20:15']]], ['Espalda sana', 'Suave', 'Luis', 45, [[1, '10:00'], [2, '10:00'], [4, '10:00']]], ['Estirar', 'Suave', 'Luis', 30, [[3, '20:15'], [5, '20:15'], [6, '11:30']]]],
-  // Cuota, qué entra, precio al mes
-  cuotas: [['Mañanas', ['Sala hasta las 15:00', 'Plan de inicio'], 24], ['Todo', ['Sala a cualquier hora', 'Todas las clases', 'Plan cada dos meses'], 36], ['Dos al mes', ['Dos personas', 'Sala y clases'], 60]],
-  rutinas: {
-    Fuerza: [['Sentadilla', '4 × 5'], ['Press de banca', '4 × 5'], ['Peso muerto', '3 × 5'], ['Remo con barra', '4 × 8'], ['Dominadas', '3 al límite'], ['Press militar', '3 × 8'], ['Plancha', '3 × 45 s']],
-    'Coger fondo': [['Remo', '8 min'], ['Zancadas', '3 × 12'], ['Bici', '10 min'], ['Kettlebell', '4 × 15'], ['Cinta con cuesta', '10 min'], ['Comba', '5 × 1 min'], ['Escaladores', '3 × 30 s']],
-    Empezar: [['Prensa', '3 × 12'], ['Jalón al pecho', '3 × 12'], ['Press con mancuernas', '3 × 10'], ['Curl de pierna', '3 × 12'], ['Remo en polea', '3 × 12'], ['Bici suave', '8 min'], ['Plancha', '3 × 20 s']]
-  }
+  instagram: 'gimnasioponiente', facebook: 'gimnasioponiente', tiktok: '', resenas: 'https://www.google.com/maps',
+  tramos: [['07:30', '22:30']], cerrado: [0],
+  portada: FOTO + 'gym-interior_LNCLN1NE6K.jpg',
+  fotos: [FOTO + 'weights-dumbbells_QP7WI19WFG.jpg', FOTO + 'girl-gym_00RNNUWGLM.jpg', FOTO + 'gym-weights_SRWV8BAHE6.jpg', FOTO + 'girl-kickboxing_CBZ63WHPRO.jpg', FOTO + 'girl-woman_XBU0JECP7E.jpg'],
+  // Cuota, precio, cada cuánto y qué entra. La marcada con true sale destacada.
+  cuotas: [['Mañanas', 22, 'al mes', ['Sala de pesas hasta las 15:00', 'Una clase a la semana']], ['Completa', 30, 'al mes', ['Sala de pesas a cualquier hora', 'Todas las clases', 'Tabla hecha por un monitor'], true], ['Bono de 10 días', 35, 'sin cuota', ['Entras 10 días cuando quieras', 'Caduca a los 3 meses']]],
+  aviso: 'Sin permanencia. La matrícula cuesta 15 € y se paga una vez.',
+  // Clase: qué es, quién la da, minutos, foto y sus horas (1 es lunes)
+  clases: [
+    ['Fuerza', 'Pesas en grupo, para empezar o para apretar', 'Marta', 60, FOTO + 'weights-fitness_3H89EH3WIJ.jpg', [[1, '19:00'], [3, '19:00'], [5, '19:00']]],
+    ['Boxeo', 'Técnica, saco y mucho sudor. Sin golpes si no quieres', 'Dani', 60, FOTO + 'people-men_M5791YB6J9.jpg', [[2, '20:15'], [4, '20:15']]],
+    ['Espalda y estiramientos', 'Suave, para quitar dolores', 'Luis', 45, FOTO + 'woman-stretch_SA9AYQ75FW.jpg', [[1, '10:00'], [3, '10:00'], [5, '10:00']]],
+    ['Mayores activos', 'Moverse sin prisa y en compañía', 'Luis', 45, FOTO + 'male-fitness_MB4AFLSZDT.jpg', [[2, '11:00'], [4, '11:00']]],
+    ['Entrenamiento funcional', 'Circuito con cuerdas, gomas y peso', 'Sara', 45, FOTO + 'man-workout_KZROPA98J8.jpg', [[1, '20:15'], [2, '18:00'], [4, '18:00'], [6, '10:30']]]
+  ]
 }
