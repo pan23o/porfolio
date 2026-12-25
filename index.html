@@ -37,7 +37,7 @@
  <div class="tienda" id="proyectos">
   <div class="hola">
    <h1 tabindex="-1">Soy Iván. Esta estantería la he llenado yo.</h1>
-   <p>En mis prácticas reponía un supermercado. Ahora hago aplicaciones. Coge una caja, gírala y ábrela.</p>
+   <p>En mis prácticas reponía un supermercado. Ahora hago aplicaciones. Coge una caja, gírala y ábrela. <a href="#contacto">O pídeme la tuya</a></p>
   </div>
   <ul class="estante">
   <li class="hueco k">
@@ -123,18 +123,43 @@
  </div>
 
  <div class="cobro" id="contacto">
-  <div>
-   <h2 tabindex="-1">¿Te lo pongo para llevar?</h2>
-   <p class="lema">Escríbeme y te enseño cualquiera de las cuatro funcionando en mi ordenador y en mi móvil.</p>
-   <div class="correo"><a class="btn" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme</a><button class="btn claro" id="copiar">Copiar correo</button><a class="btn claro" href="https://github.com/pan23o" target="_blank" rel="noopener">Ver mi GitHub</a></div>
+  <h2 tabindex="-1">¿Qué te pongo?</h2>
+  <p class="lema">Elige lo que necesitas y te sale el tique con el precio. Me llega a mí y te contesto.</p>
+  <div class="mostrador">
+   <form id="pedido" novalidate>
+    <div class="cabeza"><span class="avance" aria-live="polite">Paso 1 de 5</span><span class="barra-paso" aria-hidden="true"><i></i></span><span class="mini">Total <b>0 €</b></span></div>
+    <fieldset><legend tabindex="-1">¿Qué quieres?</legend><div class="ops" data-op="cosa"></div></fieldset>
+    <fieldset hidden><legend tabindex="-1">¿Para qué es?</legend><div class="ops tres" data-op="uso"></div>
+     <label class="campo"><span>Cuéntamelo un poco (si quieres)</span><textarea name="detalle" rows="3" maxlength="1200" placeholder="Tengo una peluquería y quiero que me pidan cita por la web"></textarea></label></fieldset>
+    <fieldset hidden><legend tabindex="-1">¿Le añadimos algo?</legend><p class="ayuda">Marca lo que quieras, o sigue sin nada.</p><div class="ops" data-op="extra"></div></fieldset>
+    <fieldset hidden><legend tabindex="-1">¿Para cuándo?</legend><div class="ops" data-op="plazo"></div></fieldset>
+    <fieldset hidden><legend tabindex="-1">¿Cómo te contesto?</legend>
+     <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="name" maxlength="80"></label>
+     <div class="vias" role="radiogroup" aria-label="Por dónde te contesto"><label><input type="radio" name="via" value="Correo" checked><span>Correo</span></label><label><input type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label><label><input type="radio" name="via" value="Teléfono"><span>Llamada</span></label></div>
+     <label class="campo"><span id="contacto-nombre">Tu correo</span><input id="contacto-dato" name="contacto" type="email" autocomplete="email" maxlength="120"></label>
+     <label class="campo"><span>¿Algo más?</span><textarea id="detalle2" rows="2" maxlength="1200"></textarea></label>
+     <input name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <label class="vale"><input type="checkbox" id="vale"><span>Vale, envíame estos datos. Me llegan por correo a través de FormSubmit y solo los uso para contestarte.</span></label>
+    </fieldset>
+    <p id="fallo" role="alert"></p>
+    <div class="botones"><button type="button" class="btn claro" id="atras" hidden>Atrás</button><button type="submit" class="btn" id="sigue">Siguiente</button></div>
+   </form>
+   <div id="hecho" hidden>
+    <h3 tabindex="-1">Recibido</h3><p role="status"></p>
+    <div class="correo"><a class="btn" id="escribe" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme</a><button type="button" class="btn claro" id="guarda">Guardar el tique</button><button type="button" class="btn claro" id="otro">Hacer otro pedido</button></div>
+   </div>
+   <div class="tique" id="tique" role="region" aria-label="Tu tique">
+    <b class="cab">Iván Ledesma</b><p class="t-num"></p><p class="t-fecha"></p>
+    <ul class="t-lineas"></ul>
+    <p class="total t-total"><span>Total</span><b>0 €</b></p>
+    <p class="t-nota"></p>
+    <ul class="t-datos"></ul>
+    <p class="dire"><b>Mi contacto</b><br>ivanledesmamartinez2007@gmail.com</p>
+    <i class="barras" aria-hidden="true"></i><p>Gracias por su visita</p>
+   </div>
   </div>
-  <div class="tique" aria-label="Resumen de tu visita">
-   <b class="cab">Iván Ledesma</b><p>Aplicaciones hechas en casa</p>
-   <ul></ul>
-   <p class="total"><span>Has abierto</span><b>0 de 4</b></p>
-   <p class="dire">ivanledesmamartinez2007@gmail.com</p>
-   <i class="barras" aria-hidden="true"></i><p>Gracias por su visita</p>
-  </div>
+  <div class="directo"><b>¿Prefieres hablarme directamente?</b>
+   <div class="correo"><a class="btn" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme un correo</a><button class="btn claro" id="copiar">Copiar mi correo</button><a class="btn claro" href="https://github.com/pan23o" target="_blank" rel="noopener">Ver mi GitHub</a></div></div>
   <small>LOLBITS es un proyecto independiente, sin respaldo ni patrocinio de Riot Games. League of Legends y su arte pertenecen a Riot Games. Las fichas y portadas de anime de la muestra vienen de AniList y pertenecen a sus autores. OneBase usa la API de TMDB, pero no está avalado ni certificado por TMDB.</small>
  </div>
 </section>
@@ -220,5 +245,6 @@
 <noscript><p style="padding:20px">Esta web necesita JavaScript.</p></noscript>
 <script src="comun.js"></script>
 <script src="tienda.js"></script>
+<script src="pedido.js"></script>
 </body>
 </html>

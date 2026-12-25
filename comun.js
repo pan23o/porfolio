@@ -110,7 +110,7 @@ const alEntrar = {}
     const b = e.target
     try { await navigator.clipboard.writeText('ivanledesmamartinez2007@gmail.com'); b.textContent = 'Correo copiado' }
     catch { b.textContent = 'No se ha podido copiar' }
-    setTimeout(() => b.textContent = 'Copiar correo', 2500)
+    setTimeout(() => b.textContent = 'Copiar mi correo', 2500)
   }
 
   // En la portada, el menú marca la sección que se está viendo.

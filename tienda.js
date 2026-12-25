@@ -145,25 +145,6 @@
     }
   }
 
-  // Tique: apunta las aplicaciones que se han abierto en esta visita
-  {
-    const apps = $$('.apps a[class]:not(.vuelta)').map(a => [a.hash.slice(1), a.textContent.slice(1)])
-    let abiertas = []
-    try { abiertas = JSON.parse(sessionStorage.abiertas || '[]') } catch { /* sin memoria */ }
-    const pinta = () => {
-      $('.tique ul').innerHTML = apps.map(([id, n]) => `<li class="${abiertas.includes(id) ? 'si' : ''}"><a href="#${id}"><span>${n}</span><b>${abiertas.includes(id) ? 'Vista' : 'Sin abrir'}</b></a></li>`).join('')
-      $('.total b').textContent = `${apps.filter(([id]) => abiertas.includes(id)).length} de ${apps.length}`
-    }
-    const apunta = () => {
-      const id = location.hash.slice(1)
-      if (apps.some(a => a[0] === id) && !abiertas.includes(id)) {
-        abiertas.push(id)
-        try { sessionStorage.abiertas = JSON.stringify(abiertas) } catch { /* sin memoria */ }
-      }
-      pinta()
-    }
-    addEventListener('hashchange', apunta)
-    apunta()
-    new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { l[0].target.classList.add('sale'); o.disconnect() } }, {threshold: .35}).observe($('.tique'))
-  }
+  // El tique sale de la caja la primera vez que se ve
+  new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { l[0].target.classList.add('sale'); o.disconnect() } }, {threshold: .35}).observe($('#tique'))
 }
