@@ -4,24 +4,24 @@
 
   // PRECIOS en euros. Para cambiarlos, toca solo estos números.
   const COSAS = {
-    web: ['Web sencilla', 'Una página para presentarte', 180],
-    completa: ['Web completa', 'Varias páginas y formulario', 380],
-    tienda: ['Tienda online', 'Catálogo, carrito y pagos', 650],
-    movil: ['App de Android', 'Para el móvil', 750],
-    pc: ['Programa de Windows', 'Para el ordenador', 550],
-    ia: ['Asistente o automatismo', 'Que haga tareas solo', 450],
+    web: ['Web sencilla', 'Una página para presentarte', 140],
+    completa: ['Web completa', 'Varias páginas y formulario', 290],
+    tienda: ['Tienda online', 'Catálogo, carrito y pagos', 490],
+    movil: ['App de Android', 'Para el móvil', 590],
+    pc: ['Programa de Windows', 'Para el ordenador', 420],
+    ia: ['Asistente o automatismo', 'Que haga tareas solo', 350],
     otra: ['Otra cosa', 'Me la cuentas y te digo', 0],
     hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null]
   }
   const EXTRAS = {
-    cuentas: ['Cuentas de usuario', 120],
-    panel: ['Panel para cambiarlo tú', 150],
-    pagos: ['Cobros con tarjeta', 150],
-    ia: ['Inteligencia artificial', 200],
-    avisos: ['Avisos o correos automáticos', 60],
-    reservas: ['Reservas o citas', 120],
-    idiomas: ['Otro idioma', 60],
-    logo: ['Logo y colores', 80]
+    cuentas: ['Cuentas de usuario', 90],
+    panel: ['Panel para cambiarlo tú', 120],
+    pagos: ['Cobros con tarjeta', 120],
+    ia: ['Inteligencia artificial', 150],
+    avisos: ['Avisos o correos automáticos', 45],
+    reservas: ['Reservas o citas', 90],
+    idiomas: ['Otro idioma', 45],
+    logo: ['Logo y colores', 60]
   }
   const PLAZOS = {
     calma: ['Sin prisa', 0],
