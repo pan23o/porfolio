@@ -13,9 +13,9 @@ const COSAS = {
   ia: ['Asistente o automatismo', 'Que haga tareas solo', 350],
   otra: ['Otra cosa', 'Me la cuentas y te digo', 0],
   hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null],
-  lista: ['Web ya hecha', 'Eliges una de las ocho y la pongo con tu marca', 90]
+  lista: ['Web ya hecha', 'Bar, peluquería o gimnasio, completa y con tu marca', 200]
 }
-// Las webs de muestra están en webs/<clave>.html y su foto en img/web-<clave>.webp
+// Las que se venden (A_LA_VENTA) están en webs/<clave>.html, con su foto en img/web-<clave>.webp. Las demás solo siguen aquí por los tiques ya enviados.
 const PLANTILLAS = {
   bar: ['Bar de tapas', 'Alegre'],
   restaurante: ['Restaurante', 'De toda la vida'],
@@ -24,15 +24,17 @@ const PLANTILLAS = {
   barberia: ['Peluquería o barbería', 'Atrevida'],
   ropa: ['Tienda de ropa', 'Limpia'],
   estetica: ['Estética y masaje', 'Elegante'],
-  gimnasio: ['Gimnasio', 'Oscura y con fuerza']
+  gimnasio: ['Gimnasio', 'Oscura y con fuerza'],
+  peluqueria: ['Peluquería', 'Con probador']
 }
+const A_LA_VENTA = ['bar', 'peluqueria', 'gimnasio']
 const EXTRAS = {
   cuentas: ['Cuentas de usuario', 90],
   panel: ['Panel para cambiarlo tú', 120],
   pagos: ['Cobros con tarjeta', 120],
   ia: ['Inteligencia artificial', 150],
   avisos: ['Avisos o correos automáticos', 45],
-  reservas: ['Reservas o citas', 90],
+  reservas: ['Agenda que bloquea las horas cogidas', 90],
   carta: ['Carta o catálogo', 45],
   galeria: ['Galería de fotos', 30],
   mapa: ['Mapa y horario', 20],

@@ -7,7 +7,7 @@
     `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span><b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
 
   $('[data-op=cosa]').innerHTML = ['lista', ...Object.keys(COSAS).filter(k => k !== 'lista')].map(k => [k, COSAS[k]]).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
-  $('[data-op=plantilla]').innerHTML = Object.entries(PLANTILLAS).map(([k, [t]]) => `<label class="op foto"><input type="radio" name="plantilla" value="${k}"><span><img src="img/web-${k}.webp" alt="" width="720" height="450" loading="lazy"><b>${t}</b></span></label>`).join('')
+  $('[data-op=plantilla]').innerHTML = A_LA_VENTA.map(k => [k, PLANTILLAS[k]]).map(([k, [t]]) => `<label class="op foto"><input type="radio" name="plantilla" value="${k}"><span><img src="img/web-${k}.webp" alt="" width="720" height="450" loading="lazy"><b>${t}</b></span></label>`).join('')
   $('[data-op=uso]').innerHTML = USOS.map(u => opcion('radio', 'uso', u, u)).join('')
   $('[data-op=estilo]').innerHTML = Object.entries(ESTILOS).map(([k, t]) => opcion('radio', 'estilo', k, t)).join('')
   $('[data-op=color]').innerHTML = Object.entries(COLORES).map(([c, t]) => `<label class="bote" style="--b:${c}"><input type="radio" name="color" value="${c}" aria-label="${t}"><span></span></label>`).join('') +
@@ -98,7 +98,7 @@
   const falta = () => {
     const p = lee(), campo = n => $(`[name=${n}]`, forma)
     if (paso === 0 && !p.cosa) return ['Elige una de las opciones.']
-    if (paso === 0 && p.cosa === 'lista' && !p.plantilla) return ['Elige cuál de las ocho te gusta.']
+    if (paso === 0 && p.cosa === 'lista' && !p.plantilla) return ['Elige cuál de las tres te gusta.']
     if (paso === 1 && !p.uso) return ['Dime para qué la quieres.']
     if (paso === 1 && p.cosa !== 'lista' && p.detalle.length < 10) return ['Cuéntame en una frase qué necesitas.', campo('detalle')]
     if (paso === 4 && !p.plazo) return ['Dime para cuándo la quieres.']
@@ -123,10 +123,14 @@
   ].join('\n').replace(/\n{3,}/g, '\n\n').trim()
 
 
+  // El enlace a la web tal como la ha dejado con «Ajustar»: con él se prepara la suya
+  const miVersion = id => { try { const {url} = JSON.parse(localStorage.getItem('enlace-' + id)); return /^https?:\/\//.test(url) && 'Así la he dejado: ' + url } catch { return '' } }
+
   // Lo que me llega al chat: corto y como si me lo escribiera el cliente. Lo demás va en el tique.
   const mensaje = p => [
     `Hola Iván, soy ${p.nombre}${p.negocio ? `, de ${p.negocio}` : ''}${p.sector ? ` (${p.sector})` : ''}.`,
     p.plantilla && `Quiero la web de ${PLANTILLAS[p.plantilla][0].toLowerCase()} que tienes hecha, con mi marca.`,
+    p.plantilla && miVersion(p.plantilla),
     p.detalle,
     p.gusta && `Me gusta esta: ${p.gusta}`,
     `Mi contacto: ${[p.correo, p.telefono].filter(Boolean).join(', ')}. Mejor por ${p.via === 'Llamada' ? 'llamada' : p.via === 'Correo' ? 'correo' : 'WhatsApp'}.`,
@@ -263,7 +267,7 @@
   })
   // Lo que ya va incluido no se ofrece como añadido, y una web ya hecha trae su propio estilo.
   const ajusta = () => {
-    const {cosa} = lee(), incluido = {tienda: ['pagos'], ia: ['ia'], lista: ['carta', 'whatsapp']}[cosa] || []
+    const {cosa} = lee(), incluido = {tienda: ['pagos'], ia: ['ia'], lista: ['carta', 'whatsapp', 'mapa', 'galeria']}[cosa] || []
     $$('[name=extra]', forma).forEach(x => {
       x.closest('.op').hidden = incluido.includes(x.value)
       if (x.closest('.op').hidden) x.checked = false
@@ -291,7 +295,7 @@
 
   // «La quiero»: llega con la web elegida y con el nombre, el color y el logo que haya probado en ella.
   const quiere = async id => {
-    if (!PLANTILLAS[id]) return
+    if (!A_LA_VENTA.includes(id)) return
     fin.hidden = true
     forma.hidden = false
     $('[name=cosa][value=lista]').checked = $(`[name=plantilla][value=${id}]`).checked = true
