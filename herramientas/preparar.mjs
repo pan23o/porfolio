@@ -1,8 +1,9 @@
-// Saca la web de un cliente, lista para subir, a partir del enlace que manda en su pedido («Así la he dejado: …»).
+// Saca la web de un cliente con su panel de administración, lista para subir, a partir del enlace que manda en su pedido («Así la he dejado: …»).
 //   node herramientas/preparar.mjs "<enlace>" <carpeta nueva> [logo.png]
 // Lo que el cliente no haya puesto se queda vacío (no se cuela ningún dato de la muestra) y sale avisado al final.
 import fs from 'node:fs'
 import path from 'node:path'
+import {randomInt} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {inflateRawSync} from 'node:zlib'
 
@@ -14,28 +15,54 @@ if (!id) sale('Ese enlace no es de una de las webs hechas.')
 if (fs.existsSync(destino) && fs.readdirSync(destino).length) sale(`La carpeta ${destino} ya tiene cosas. Elige otra.`)
 if (logo && !/\.(png|jpe?g|webp|svg)$/i.test(logo)) sale('El logo tiene que ser PNG, JPG, WebP o SVG.')
 
+const aqui = path.dirname(fileURLToPath(import.meta.url)), webs = path.join(aqui, '..', 'webs'), lee = (...f) => fs.readFileSync(path.join(...f), 'utf8')
+const base = lee(webs, 'base.js'), {revisa} = new Function(base + '\nreturn {revisa}')()
+const muestra = new Function(lee(webs, 'datos', id + '.js') + '\nreturn DATOS')()
 let suyo = {}
 const codigo = enlace.split('#a=')[1]
-if (codigo) try { suyo = JSON.parse(inflateRawSync(Buffer.from(codigo, 'base64url'), {maxOutputLength: 20000})) } catch { sale('El enlace está cortado. Pídele que lo copie entero.') }
-const DEJA = ['nombre', 'lema', 'c', 'c2', 'p', 'letra', 'whatsapp', 'direccion', 'instagram', 'facebook', 'tiktok', 'resenas', 'tramos', 'cerrado']
-const VACIO = {nombre: '', lema: '', whatsapp: '', direccion: '', instagram: '', facebook: '', tiktok: '', resenas: ''}
+if (codigo) try { suyo = revisa(id, JSON.parse(inflateRawSync(Buffer.from(codigo, 'base64url'), {maxOutputLength: 200000}))).bien } catch { sale('El enlace está cortado. Pídele que lo copie entero.') }
 // Las fotos de la muestra no son del cliente: fuera
-const SIN_FOTOS = {portada: '', fotos: [], ...(id === 'restaurante' && {destacados: []})}
-const datos = {demo: false, ...VACIO, ...SIN_FOTOS, ...Object.fromEntries(Object.entries(suyo).filter(([k]) => DEJA.includes(k)))}
+const sinFotos = v => typeof v === 'string' ? (/^https:\/\/cdn\.stocksnap/.test(v) ? '' : v) : Array.isArray(v) ? v.map(sinFotos) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sinFotos(x)])) : v
+const VACIO = {nombre: '', lema: '', telefono: '', whatsapp: '', correo: '', direccion: '', instagram: '', facebook: '', tiktok: '', resenas: ''}
+const datos = sinFotos({...muestra, ...VACIO, ...suyo, demo: false, logo: ''})
+datos.fotos = datos.fotos.filter(Boolean)
 
-const webs = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'webs')
-fs.mkdirSync(destino, {recursive: true})
-if (logo) { datos.logo = 'logo' + path.extname(logo).toLowerCase(); fs.copyFileSync(logo, path.join(destino, datos.logo)) }
-for (const f of ['motor.css', 'motor.js']) fs.copyFileSync(path.join(webs, f), path.join(destino, f))
-fs.writeFileSync(path.join(destino, 'datos.js'), fs.readFileSync(path.join(webs, 'datos', id + '.js'), 'utf8') + `\n// Lo de esta tienda, que manda sobre lo de arriba\nObject.assign(DATOS, ${JSON.stringify(datos, null, 2)})\n${id === 'gimnasio' ? 'DATOS.clases.forEach(c => c[4] = \'\') // foto de cada clase\n' : ''}`)
+const web = path.join(destino, 'web'), pon = (f, t) => fs.writeFileSync(path.join(web, f), t)
+fs.mkdirSync(web, {recursive: true})
+if (logo) { datos.logo = 'logo' + path.extname(logo).toLowerCase(); fs.copyFileSync(logo, path.join(web, datos.logo)) }
+for (const f of ['motor.css', 'motor.js', 'base.js', 'panel.html', 'panel.css', 'panel.js']) fs.copyFileSync(path.join(webs, f), path.join(web, f))
+pon('datos.js', `// Con esto empieza la web. Lo que se cambie desde el panel manda sobre esto.\nconst DATOS = ${JSON.stringify(datos, null, 2)}\n`)
+pon('_worker.js', `${base}\nconst CUAL = '${id}'\n${lee(aqui, 'servidor.js')}`)
+pon('_routes.json', JSON.stringify({version: 1, include: ['/datos.js', '/api/*'], exclude: []}))
+pon('_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors \'self\'\n')
 const limpio = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
-fs.writeFileSync(path.join(destino, 'index.html'), fs.readFileSync(path.join(webs, id + '.html'), 'utf8')
+pon('index.html', lee(webs, id + '.html')
   .replace('<meta name="robots" content="noindex">', () => datos.lema ? `<meta name="description" content="${limpio(datos.lema)}">` : '')
   .replace(/<title>.*?<\/title>/, () => `<title>${limpio(datos.nombre)}</title>`)
   .replace('<link rel="icon" href="../img/icono.svg">', () => datos.logo ? `<link rel="icon" href="${datos.logo}">` : '')
   .replace(`datos/${id}.js`, 'datos.js'))
 
-console.log(`Lista en ${path.resolve(destino)}`)
-const falta = [['nombre', 'el nombre'], ['lema', 'la frase de la portada'], ['whatsapp', 'el WhatsApp: sin él no funcionan las citas ni los pedidos'], ['direccion', 'la dirección'], ['tramos', 'el horario: sale el de la muestra']].filter(([k]) => !datos[k]?.length)
+const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789', clave = Array.from({length: 4}, () => Array.from({length: 4}, () => LETRAS[randomInt(LETRAS.length)]).join('')).join('-')
+fs.writeFileSync(path.join(destino, 'LEEME.txt'), `CÓMO SUBIR LA WEB DE ${datos.nombre || 'ESTE CLIENTE'}
+
+Contraseña del panel: ${clave}
+No subas este archivo: solo se sube la carpeta «web».
+
+1. Entra en dash.cloudflare.com con tu cuenta.
+2. En Storage & Databases, KV: crea un almacén nuevo con el nombre del negocio. Uno por cliente.
+3. En Workers & Pages, crea una aplicación de Pages con «Drag and drop your files» y suelta la carpeta «web».
+4. En el proyecto, Settings, Bindings: añade el almacén KV con el nombre TIENDA.
+5. En Settings, Variables and Secrets: añade CLAVE, de tipo secreto, con la contraseña de arriba.
+6. Vuelve a subir la carpeta «web» (Create deployment) para que coja los dos ajustes.
+7. Dominio: regístralo a nombre del cliente. En Cloudflare, añade el dominio y pon en el registrador los servidores DNS que te dé. Luego, en el proyecto, Custom domains, añádelo.
+8. Dale al cliente su dirección, la del panel (tudominio.es/panel) y la contraseña.
+
+Para cambiar la contraseña, cambia CLAVE y vuelve a subir la carpeta. Se cierran todas las sesiones.
+Si vuelves a subir la carpeta no se pierde lo que haya cambiado el cliente: eso está en el almacén.
+`)
+
+console.log(`Lista en ${path.resolve(destino)}. Los pasos y la contraseña están en LEEME.txt.`)
+const falta = [['nombre', 'el nombre'], ['lema', 'la frase de la portada'], ['telefono', 'el teléfono'], ['whatsapp', 'el WhatsApp: sin él las reservas llegan al correo'], ['correo', 'el correo'], ['direccion', 'la dirección']].filter(([k]) => !datos[k])
+if (!suyo.tramos) falta.push(['', 'el horario: sale el de la muestra'])
 if (falta.length) console.log('Falta:\n' + falta.map(f => '- ' + f[1]).join('\n'))
-console.log(`Repasa en datos.js: ${({restaurante: 'menú del día, carta, precios y alérgenos', barberia: 'servicios, precios y equipo', gimnasio: 'cuotas, clases y su horario'})[id]}, y pon las fotos: portada y fotos${id === 'restaurante' ? ', y los platos en destacados' : ''}.`)
+console.log(`Repasa ${({restaurante: 'el menú del día, la carta, los precios y los alérgenos', barberia: 'los servicios, los precios y el equipo', gimnasio: 'las cuotas, las clases y su horario'})[id]}, y pon las fotos. Todo se cambia desde el panel.`)

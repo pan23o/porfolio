@@ -6,7 +6,7 @@ const DATOS = {
   c: '#d9202e', c2: '#1b1e24', p: '#ffffff', letra: 'ancha', logo: '',
   paletas: [['#d9202e', '#1b1e24', '#ffffff'], ['#1450d2', '#0e1a33', '#ffffff'], ['#0c8a5b', '#14231d', '#ffffff'], ['#ff7a1a', '#1d1d1f', '#ffffff'], ['#ffd400', '#2b2b2b', '#141414'], ['#7a35c9', '#1f1630', '#ffffff']],
   // Conexiones: lo que se deje vacío no sale en la web
-  whatsapp: '600 000 000', direccion: 'Avenida de España, 40, La Línea de la Concepción',
+  telefono: '956 00 00 00', whatsapp: '600 000 000', correo: 'hola@gimnasioponiente.es', direccion: 'Avenida de España, 40, La Línea de la Concepción',
   instagram: 'gimnasioponiente', facebook: 'gimnasioponiente', tiktok: '', resenas: 'https://www.google.com/maps',
   tramos: [['07:30', '22:30']], cerrado: [0],
   portada: FOTO + 'gym-interior_LNCLN1NE6K.jpg',
@@ -21,5 +21,7 @@ const DATOS = {
     ['Espalda y estiramientos', 'Suave, para quitar dolores', 'Luis', 45, FOTO + 'woman-stretch_SA9AYQ75FW.jpg', [[1, '10:00'], [3, '10:00'], [5, '10:00']]],
     ['Mayores activos', 'Moverse sin prisa y en compañía', 'Luis', 45, FOTO + 'male-fitness_MB4AFLSZDT.jpg', [[2, '11:00'], [4, '11:00']]],
     ['Entrenamiento funcional', 'Circuito con cuerdas, gomas y peso', 'Sara', 45, FOTO + 'man-workout_KZROPA98J8.jpg', [[1, '20:15'], [2, '18:00'], [4, '18:00'], [6, '10:30']]]
-  ]
+  ],
+  // Títulos y botones
+  textos: {alta: 'Apuntarme', verprecios: 'Ver precios', verhorario: 'Ver horario de clases', precios: 'Precios', clases: 'Clases', horario: 'Horario de clases', horariotexto: 'Toca la que quieras y te guardamos plaza. La primera es gratis.', galeria: 'El gimnasio', donde: 'Dónde estamos'}
 }

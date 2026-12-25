@@ -1,9 +1,5 @@
 // Motor común de las webs hechas. Lee DATOS (datos/<web>.js), aplica los ajustes y conecta WhatsApp, teléfono, mapa y redes.
-// En la muestra (DATOS.demo) hay panel de ajustes y los envíos se enseñan; en la web del cliente se abren de verdad.
-const $ = (s, d = document) => d.querySelector(s)
-const $$ = (s, d = document) => [...d.querySelectorAll(s)]
-const euros = n => n.toLocaleString('es-ES', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}) + '\u00a0€'
-const crea = (tipo, texto = '', clase = '') => { const e = document.createElement(tipo); e.textContent = texto; if (clase) e.className = clase; if (tipo === 'button') e.type = 'button'; return e }
+// En la muestra (DATOS.demo) los envíos se enseñan; en la web del cliente se abren de verdad. Se cambia todo desde panel.html.
 const pulsa = (grupo, b) => $$('[aria-pressed]', grupo).forEach(x => x.setAttribute('aria-pressed', x === b))
 // Grupo de botones donde solo hay uno elegido
 const elige = (caja, lista, puesto, hace, clase = 'chip') => {
@@ -15,36 +11,15 @@ const elige = (caja, lista, puesto, hace, clase = 'chip') => {
   }))
 }
 
-const LETRAS = {
-  rotulo: ['Lilita One', 'Nunito Sans', 400, 0, 'Lilita+One', 'Nunito+Sans:wght@400..900'],
-  fuerza: ['Anton', 'Barlow', 400, 0, 'Anton', 'Barlow:wght@500;600;700;800'],
-  ancha: ['Archivo Black', 'Archivo', 400, '-.03em', 'Archivo+Black', 'Archivo:wght@400..900'],
-  cartel: ['Big Shoulders', 'Hanken Grotesk', 900, 0, 'Big+Shoulders:wght@900', 'Hanken+Grotesk:wght@400..800'],
-  clasica: ['Young Serif', 'Figtree', 400, '-.02em', 'Young+Serif', 'Figtree:wght@400..800'],
-  elegante: ['Marcellus', 'Mulish', 400, '-.02em', 'Marcellus', 'Mulish:wght@400..800'],
-  curvas: ['Shrikhand', 'Outfit', 400, 0, 'Shrikhand', 'Outfit:wght@400..800'],
-  moderna: ['Familjen Grotesk', 'Familjen Grotesk', 700, '-.05em', 'Familjen+Grotesk:wght@400..700', '']
+// Con ?marco es la vista previa del panel; con ?ver, la versión que ha mandado alguien en un enlace.
+const ID = DATOS.id, DONDE = new URLSearchParams(location.search), MARCO = DONDE.has('marco')
+if (MARCO) Object.assign(DATOS, revisa(ID, lee('borrador-' + ID, sessionStorage)).bien)
+else if (DATOS.demo) {
+  if (location.hash.startsWith('#a=')) {
+    descomprime(location.hash.slice(3)).then(d => { pon('ver-' + ID, revisa(ID, d).bien, sessionStorage); return '?ver' }, () => '').then(q => location.replace(location.pathname + q))
+  }
+  Object.assign(DATOS, DONDE.has('ver') ? revisa(ID, lee('ver-' + ID, sessionStorage)).bien : borrador(ID))
 }
-const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
-const ID = DATOS.id, ORIGEN = structuredClone(DATOS)
-// Lo que se puede cambiar desde el panel o desde un enlace, y cómo se comprueba
-const color = v => /^#[\da-f]{6}$/i.test(v), corto = n => v => typeof v === 'string' && v.length <= n, hora = v => v === '' || /^\d\d:\d\d$/.test(v)
-const VALE = {
-  nombre: corto(40), lema: corto(140), c: color, c2: color, p: color, letra: v => Object.hasOwn(LETRAS, v), whatsapp: corto(20), direccion: corto(90),
-  instagram: corto(40), facebook: corto(60), tiktok: corto(40), resenas: v => corto(200)(v) && (!v || /^https:\/\//.test(v)),
-  tramos: v => Array.isArray(v) && v.length < 3 && v.every(t => Array.isArray(t) && t.length === 2 && t.every(h => hora(h) && h)), cerrado: v => Array.isArray(v) && v.every(d => d >= 0 && d < 7)
-}
-const limpia = a => Object.fromEntries(Object.entries(a || {}).filter(([k, v]) => VALE[k]?.(v)))
-const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || {} } catch { return {} } }
-const pon = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* sin sitio: vale solo en esta visita */ } }
-let ajustes = {}, logo = DATOS.logo || ''
-
-const pasa = (d, via) => new Response(new Blob([d]).stream().pipeThrough(via)).arrayBuffer()
-const enlace = async () => {
-  const b = new Uint8Array(await pasa(JSON.stringify(ajustes), new CompressionStream('deflate-raw')))
-  return location.href.split(/[?#]/)[0].replace(/\.html$/, '') + '#a=' + btoa(String.fromCharCode(...b)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
-}
-const deEnlace = async t => limpia(JSON.parse(new TextDecoder().decode(await pasa(Uint8Array.from(atob(t.replaceAll('-', '+').replaceAll('_', '/')), l => l.charCodeAt(0)), new DecompressionStream('deflate-raw')))))
 
 const sobre = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return r * .299 + g * .587 + b * .114 > 145 ? '#17141c' : '#ffffff' }
 const minutos = h => h.split(':').reduce((a, x) => a * 60 + +x, 0)
@@ -57,29 +32,22 @@ const abierto = (cuando = new Date()) => {
 }
 // «13:00 a 16:30 y 20:00 a 23:30», o que hoy cierra
 const hoyAbre = () => DATOS.cerrado.includes(new Date().getDay()) ? 'Hoy cerramos' : 'Hoy, de ' + DATOS.tramos.map(t => t.join(' a ')).join(' y de ')
-const cargadas = new Set()
-const cargaLetra = k => {
-  if (cargadas.has(k)) return
-  cargadas.add(k)
-  const l = document.createElement('link'), [, , , , a, b] = LETRAS[k]
-  l.rel = 'stylesheet'
-  l.href = `https://fonts.googleapis.com/css2?family=${a}${b ? '&family=' + b : ''}&display=swap`
-  document.head.append(l)
-}
-const numero = () => { const n = DATOS.whatsapp.replace(/\D/g, ''); return n.length === 9 ? '34' + n : n }
+// Sin prefijo se entiende que es de España
+const numero = t => { const n = t.replace(/\D/g, '').replace(/^00/, ''); return n.length === 9 ? '34' + n : n }
+const telefono = () => DATOS.telefono || DATOS.whatsapp
 
 const alPintar = []
 const aplica = () => {
-  Object.assign(DATOS, structuredClone(ORIGEN), ajustes)
   const e = document.documentElement.style, [t, x, w, l] = LETRAS[DATOS.letra]
   cargaLetra(DATOS.letra)
   for (const [k, v] of Object.entries({c: DATOS.c, c2: DATOS.c2, p: DATOS.p, s: sobre(DATOS.c), s2: sobre(DATOS.c2), t: sobre(DATOS.p), ft: `"${t}"`, fx: `"${x}"`, fw: w, fl: l})) e.setProperty('--' + k, v)
   $$('[data-d]').forEach(n => n.textContent = DATOS[n.dataset.d])
+  $$('[data-t]').forEach(n => { if (DATOS.textos?.[n.dataset.t] !== undefined) n.textContent = DATOS.textos[n.dataset.t] })
   document.title = DATOS.nombre
   $$('.hoy-abre').forEach(n => n.textContent = hoyAbre())
   $$('.logo').forEach(caja => {
-    if (logo) { const i = new Image(); i.src = logo; i.alt = DATOS.nombre; caja.replaceChildren(i) }
-    else if (DATOS.demo) { const b = crea('button', 'Tu logo aquí'); b.onclick = () => abrePanel('logo'); caja.replaceChildren(b) }
+    if (DATOS.logo) { const i = new Image(); i.src = DATOS.logo; i.alt = DATOS.nombre; caja.replaceChildren(i) }
+    else if (DATOS.demo) { const a = crea('a', 'Tu logo aquí'); a.href = `panel.html?web=${ID}`; caja.replaceChildren(a) }
     else caja.replaceChildren()
   })
   const si = abierto()
@@ -92,7 +60,7 @@ const aplica = () => {
   // Las conexiones: solo salen las que tienen dato
   const quita = s => s.replace(/^@/, '').trim(), red = (u, s) => u + encodeURIComponent(quita(s))
   const lazos = [
-    ['WhatsApp', DATOS.whatsapp, DATOS.whatsapp && `https://wa.me/${numero()}`, 'tu WhatsApp'], ['Llamar', DATOS.whatsapp, DATOS.whatsapp && `tel:+${numero()}`, 'una llamada a tu teléfono'],
+    ['WhatsApp', DATOS.whatsapp, DATOS.whatsapp && `https://wa.me/${numero(DATOS.whatsapp)}`, 'tu WhatsApp'], ['Llamar', telefono(), telefono() && `tel:+${numero(telefono())}`, 'una llamada a tu teléfono'], ['Correo', DATOS.correo, DATOS.correo && 'mailto:' + DATOS.correo, 'un correo para ti'],
     ['Cómo llegar', DATOS.direccion, DATOS.direccion && 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(DATOS.direccion), 'el mapa con el camino hasta tu puerta'],
     ['Instagram', DATOS.instagram && '@' + quita(DATOS.instagram), DATOS.instagram && red('https://www.instagram.com/', DATOS.instagram), 'tu Instagram'], ['Facebook', DATOS.facebook, DATOS.facebook && red('https://www.facebook.com/', DATOS.facebook), 'tu Facebook'],
     ['TikTok', DATOS.tiktok && '@' + quita(DATOS.tiktok), DATOS.tiktok && red('https://www.tiktok.com/@', DATOS.tiktok), 'tu TikTok'], ['Opiniones en Google', DATOS.resenas && 'Léelas', DATOS.resenas, 'tus opiniones de Google']
@@ -103,6 +71,13 @@ const aplica = () => {
     if (DATOS.demo) a.onclick = e => { e.preventDefault(); avisa('Aquí se abre ' + que, 'En tu web, este botón va conectado con tus datos.') }
     return a
   })))
+  // Botones de llamar que hay repartidos por la página
+  $$('.llama').forEach(a => {
+    a.hidden = !telefono()
+    if (!telefono()) return
+    a.href = `tel:+${numero(telefono())}`; a.textContent = (a.dataset.antes || '') + telefono()
+    if (DATOS.demo) a.onclick = e => { e.preventDefault(); avisa('Aquí te llaman', `En el móvil, este botón marca el ${telefono()}.`) }
+  })
   alPintar.forEach(f => f())
   ajustaNombre()
   document.fonts.load(`${w} 40px "${t}"`, DATOS.nombre).then(ajustaNombre, () => {})
@@ -140,8 +115,11 @@ const avisa = (titulo, texto, chat, fecha) => {
 // Todo lo que reserva, pide o pregunta un cliente pasa por aquí
 const manda = (lineas, fecha) => {
   const t = lineas.filter(Boolean).join('\n')
-  if (!DATOS.demo) window.open(`https://wa.me/${numero()}?text=${encodeURIComponent(t)}`, '_blank', 'noopener')
-  avisa(DATOS.demo ? 'Así te llega a tu WhatsApp' : 'Dale a enviar en WhatsApp', DATOS.demo ? t : 'Te confirmamos por ahí mismo.', DATOS.demo, fecha)
+  if (DATOS.demo) return avisa('Así te llega a tu WhatsApp', t, true, fecha)
+  // Sin WhatsApp va por correo; sin correo, se pide que llamen
+  if (DATOS.whatsapp) { window.open(`https://wa.me/${numero(DATOS.whatsapp)}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); avisa('Dale a enviar en WhatsApp', 'Te confirmamos por ahí mismo.', false, fecha) }
+  else if (DATOS.correo) { location.href = `mailto:${DATOS.correo}?subject=${encodeURIComponent('Reserva')}&body=${encodeURIComponent(t)}`; avisa('Dale a enviar en tu correo', 'Te contestamos por ahí mismo.', false, fecha) }
+  else avisa('Llámanos y te lo apuntamos', telefono() || 'Pásate por aquí y lo vemos.', false, fecha)
 }
 
 // Días y horas según el horario de la tienda. Devuelve lo elegido: {texto, fecha}
@@ -175,100 +153,26 @@ const citas = (caja, cada = 45, antes = 45) => {
   return () => sel && {fecha: sel, texto: `${sel.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'})}, a las ${sel.toLocaleTimeString('es-ES', {hour: 'numeric', minute: '2-digit'})}`}
 }
 
-// Foto de portada y galería. En la muestra, tocando una foto se prueba con la tuya.
+// Foto de portada y galería
 const portada = src => $$('.portada').forEach(i => { i.hidden = !src; if (src) i.src = src })
 const fotos = caja => {
-  const l = DATOS.fotos || []
+  const l = (DATOS.fotos || []).filter(Boolean)
   if (!l.length) { caja.closest('section').hidden = true; return }
-  caja.replaceChildren(...l.map(f => {
-    const caso = crea(DATOS.demo ? 'label' : 'div'), i = new Image()
-    i.src = f; i.alt = ''; i.loading = 'lazy'; caso.append(i)
-    if (DATOS.demo) { const x = document.createElement('input'); x.type = 'file'; x.accept = 'image/*'; x.setAttribute('aria-label', 'Probar con una foto tuya'); x.onchange = () => { if (x.files[0]) i.src = URL.createObjectURL(x.files[0]) }; caso.append(crea('span', 'Probar con la mía'), x) }
-    return caso
-  }))
+  caja.replaceChildren(...l.map(f => { const caso = crea('div'), i = new Image(); i.src = f; i.alt = ''; i.loading = 'lazy'; caso.append(i); return caso }))
 }
 
-let abrePanel = () => {}
-const panel = () => {
+const barra = () => {
   document.body.classList.add('demo')
-  const barra = crea('div', '', 'mu'), p = crea('aside', '', 'pan'), f = crea('form')
-  p.hidden = true
-  p.setAttribute('aria-label', 'Ajustes')
-  barra.setAttribute('role', 'region'); barra.setAttribute('aria-label', 'Muestra')
-  barra.innerHTML = `<a href="../#webs">Volver</a><button type="button" class="aj" aria-expanded="false">Ajustar<span>&nbsp;a mi gusto</span></button><a class="si" href="../?plantilla=${ID}#contacto">La quiero<span>,&nbsp;200&nbsp;€</span></a>`
-  p.innerHTML = '<header><h2>Ponla a tu gusto</h2><button type="button">Cerrar</button></header>'
-  p.append(f)
-  document.body.append(barra, p)
-  const abre = $('.aj', barra)
-  const guarda = async () => {
-    aplica()
-    pon('ajustes-' + ID, {...ajustes})
-    pon('muestra', {...lee('muestra'), nombre: ajustes.nombre || '', color: ajustes.c || '', logo: logo.startsWith('data:') ? logo : ''})
-    pon('enlace-' + ID, {url: Object.keys(ajustes).length ? await enlace() : ''})
-  }
-  const cambia = (k, v) => { if (VALE[k](v) && v !== '' && JSON.stringify(v) !== JSON.stringify(ORIGEN[k])) ajustes[k] = v; else delete ajustes[k]; guarda() }
-  const grupo = (id, titulo, ...cosas) => { const d = crea('details'), c = crea('div'); d.dataset.g = id; d.name = 'ajustes'; d.append(crea('summary', titulo), c); c.append(...cosas); f.append(d) }
-  const texto = (k, etiqueta, tipo = 'text', max = 40) => { const l = crea('label', etiqueta), i = document.createElement('input'); i.type = tipo; i.maxLength = max; i.value = ajustes[k] || ''; i.placeholder = ORIGEN[k] || ''; i.oninput = () => cambia(k, i.value.trim()); l.append(i); return l }
-
-  const pinta = () => {
-    f.replaceChildren()
-    grupo('negocio', 'Tu negocio', texto('nombre', 'Nombre'), texto('lema', 'Una frase tuya', 'text', 140))
-    const sube = crea('label', logo ? 'Cambiar el logo' : 'Elegir mi logo', 'sube'), archivo = document.createElement('input'), fuera = crea('button', 'Quitar el logo', 'li')
-    archivo.type = 'file'; archivo.accept = 'image/*'; fuera.hidden = !logo
-    archivo.onchange = async () => {
-      if (!archivo.files[0]) return
-      const img = new Image(); img.src = URL.createObjectURL(archivo.files[0])
-      try { await img.decode() } catch { sube.firstChild.textContent = 'Prueba con un JPG o un PNG'; return }
-      const c = document.createElement('canvas'), e = Math.min(1, 300 / Math.max(img.naturalWidth, img.naturalHeight))
-      c.width = Math.max(1, img.naturalWidth * e); c.height = Math.max(1, img.naturalHeight * e)
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-      logo = c.toDataURL('image/png'); sube.firstChild.textContent = 'Cambiar el logo'; fuera.hidden = false; guarda()
-    }
-    fuera.onclick = () => { logo = ''; archivo.value = ''; sube.firstChild.textContent = 'Elegir mi logo'; fuera.hidden = true; guarda() }
-    sube.append(archivo)
-    grupo('logo', 'Logo', sube, fuera, crea('small', 'Se queda en tu navegador. Con fondo transparente queda mejor.'))
-    const cara = crea('label', 'Elegir la foto de portada', 'sube'), fp = document.createElement('input')
-    fp.type = 'file'; fp.accept = 'image/*'; fp.onchange = () => { if (fp.files[0]) portada(URL.createObjectURL(fp.files[0])) }; cara.append(fp)
-    grupo('fotos', 'Fotos', cara, crea('small', 'Es solo para que veas cómo queda. En la galería, toca cualquier foto para cambiarla por una tuya.'))
-    const pal = crea('div', '', 'pal'), tres = crea('div', '', 'tres'), pone = v => ['c', 'c2', 'p'].forEach((k, i) => { cambia(k, v[i]); $$('input', tres)[i].value = v[i] })
-    pal.append(...ORIGEN.paletas.map((v, i) => { const b = crea('button'); b.setAttribute('aria-label', `Colores ${i + 1}`); b.setAttribute('aria-pressed', [DATOS.c, DATOS.c2, DATOS.p].join() === v.join()); v.forEach(x => { const s = crea('i'); s.style.background = x; b.append(s) }); b.onclick = () => { pone(v); pulsa(pal, b) }; return b }))
-    ;[['c', 'Marca'], ['c2', 'Segundo'], ['p', 'Fondo']].forEach(([k, t]) => { const l = crea('label', t), i = document.createElement('input'); i.type = 'color'; i.value = DATOS[k]; i.oninput = () => { cambia(k, i.value); pulsa(pal) }; l.append(i); tres.append(l) })
-    grupo('colores', 'Colores', pal, tres, crea('small', 'El texto se pone claro u oscuro solo, para que siempre se lea.'))
-    const letras = crea('div', '', 'letras')
-    elige(letras, Object.entries(LETRAS).map(([k, l]) => [k, 'Mi negocio']), DATOS.letra, v => cambia('letra', v), '')
-    ;[...letras.children].forEach((b, i) => { const [k, l] = Object.entries(LETRAS)[i]; b.style.fontFamily = `"${l[0]}"`; b.style.fontWeight = l[2]; b.setAttribute('aria-label', `Letra ${l[0]}`) })
-    grupo('letra', 'Tipo de letra', letras)
-    $('[data-g=letra]', f).addEventListener('toggle', e => { if (e.target.open) Object.keys(LETRAS).forEach(cargaLetra) })
-    grupo('conexiones', 'Conexiones', texto('whatsapp', 'WhatsApp y teléfono', 'tel', 20), texto('direccion', 'Dirección, para el mapa', 'text', 90), texto('instagram', 'Instagram'), texto('facebook', 'Facebook', 'text', 60), texto('tiktok', 'TikTok'), texto('resenas', 'Enlace a tus opiniones de Google', 'url', 200))
-    const horas = crea('div', '', 'dos'), v = [DATOS.tramos[0]?.[0], DATOS.tramos[0]?.[1], DATOS.tramos[1]?.[0] || '', DATOS.tramos[1]?.[1] || '']
-    ;['Abre', 'Cierra', 'Abre por la tarde', 'Cierra por la noche'].forEach((t, i) => { const l = crea('label', t), x = document.createElement('input'); x.type = 'time'; x.value = v[i]; x.onchange = () => { v[i] = x.value; cambia('tramos', [[v[0], v[1]], [v[2], v[3]]].filter(t => t[0] && t[1])) }; l.append(x); horas.append(l) })
-    const cierra = crea('div', '', 'cierra')
-    cierra.append(...[1, 2, 3, 4, 5, 6, 0].map(d => { const b = crea('button', 'DLMXJVS'[d]); b.setAttribute('aria-label', DIAS[d]); b.setAttribute('aria-pressed', DATOS.cerrado.includes(d)); b.onclick = () => { const l = DATOS.cerrado.includes(d) ? DATOS.cerrado.filter(x => x !== d) : [...DATOS.cerrado, d]; if (l.length < 7) { b.setAttribute('aria-pressed', l.includes(d)); cambia('cerrado', l) } }; return b }))
-    grupo('horario', 'Horario', horas, crea('small', 'Días que cierras:'), cierra)
-    const copia = crea('button', 'Copiar el enlace de mi versión', 'li'), cero = crea('button', 'Dejarla como estaba', 'li')
-    copia.onclick = async () => { try { await navigator.clipboard.writeText(await enlace()); copia.textContent = 'Copiado' } catch { copia.textContent = 'No se ha podido copiar' } setTimeout(() => copia.textContent = 'Copiar el enlace de mi versión', 2200) }
-    cero.onclick = () => { ajustes = {}; logo = ''; guarda(); pinta() }
-    const fin = crea('div'); fin.style.cssText = 'display:grid;gap:8px;margin-top:16px'; fin.append(copia, cero); f.append(fin)
-  }
-  const mueve = si => { p.hidden = !si; abre.setAttribute('aria-expanded', si) }
-  abrePanel = g => { if (p.hidden) pinta(); mueve(true); const d = $(`[data-g=${g}]`, f); d.open = true; $('summary', d).focus() }
-  abre.onclick = () => p.hidden ? abrePanel('negocio') : mueve(false)
-  $('header button', p).onclick = () => { mueve(false); abre.focus() }
-  p.onkeydown = e => { if (e.key === 'Escape') { mueve(false); abre.focus() } }
-  f.onsubmit = e => e.preventDefault()
+  const b = crea('div', '', 'mu')
+  b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Muestra')
+  b.innerHTML = `<a href="../#webs">Volver</a><a class="aj" href="panel.html?web=${ID}">Editarla<span>&nbsp;a mi gusto</span></a><a class="si" href="../?plantilla=${ID}#contacto">La quiero<span>,&nbsp;220&nbsp;€</span></a>`
+  document.body.append(b)
 }
 
 // Cada web llama a arranca() cuando ya ha montado lo suyo
-const arranca = async () => {
+const arranca = () => {
   portada(DATOS.portada)
   $$('.fotos').forEach(fotos)
-  if (DATOS.demo) {
-    ajustes = limpia(lee('ajustes-' + ID))
-    const m = lee('muestra')
-    if (!ajustes.nombre && VALE.nombre(m.nombre) && m.nombre) ajustes.nombre = m.nombre
-    if (/^data:image\//.test(m.logo)) logo = m.logo
-    if (location.hash.startsWith('#a=')) try { ajustes = await deEnlace(location.hash.slice(3)); logo = '' } catch { /* enlace cortado: sale la muestra */ }
-    panel()
-  }
+  if (DATOS.demo && !MARCO) barra()
   aplica()
 }

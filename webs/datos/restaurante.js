@@ -6,7 +6,7 @@ const DATOS = {
   c: '#9b1c31', c2: '#f4d58d', p: '#ffffff', letra: 'clasica', logo: '',
   paletas: [['#9b1c31', '#f4d58d', '#ffffff'], ['#1d4e89', '#ffd166', '#ffffff'], ['#2f5d3a', '#f2e3bc', '#ffffff'], ['#17191c', '#e0a43a', '#ffffff'], ['#e0a43a', '#7d2a2a', '#1b1a19'], ['#c4501b', '#ffe0b8', '#ffffff']],
   // Conexiones: lo que se deje vacío no sale en la web
-  whatsapp: '600 000 000', direccion: 'Calle Real, 28, La Línea de la Concepción',
+  telefono: '956 00 00 00', whatsapp: '600 000 000', correo: 'hola@casamerche.es', direccion: 'Calle Real, 28, La Línea de la Concepción',
   instagram: 'casamerche', facebook: 'casamerche', tiktok: '', resenas: 'https://www.google.com/maps',
   // Horario: uno o dos tramos, y los días que cierra (0 es domingo)
   tramos: [['13:00', '16:30'], ['20:00', '23:30']], cerrado: [1],
@@ -24,5 +24,7 @@ const DATOS = {
     Postres: [['Tarta de queso', 'Hecha en casa', 4.5, 'v'], ['Flan de huevo', 'Hecho en casa', 3.5, 'gv'], ['Arroz con leche', 'Con canela', 3.5, 'gv'], ['Fruta del tiempo', '', 3, 'glv']],
     Bebidas: [['Cerveza', 'Caña', 1.6, 'lv'], ['Tinto de verano', '', 2.5, 'glv'], ['Copa de vino', 'Rioja, Ribera o blanco de Cádiz', 2.8, 'glv'], ['Refresco', '', 2, 'glv'], ['Agua', '', 1.3, 'glv']]
   },
-  zonas: ['Me da igual', 'Dentro', 'Terraza'], maximo: 12
+  zonas: ['Me da igual', 'Dentro', 'Terraza'], maximo: 12,
+  // Títulos y botones
+  textos: {mesa: 'Pedir mesa', vercarta: 'Ver la carta', menu: 'Menú del día', carta: 'La carta', alergia: '¿Tienes alergia o intolerancia? Dínoslo al pedir mesa y te decimos qué puedes tomar. IVA incluido.', pide: 'Pide tu mesa', pidetexto: 'Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.', galeria: 'La casa', donde: 'Dónde estamos'}
 }

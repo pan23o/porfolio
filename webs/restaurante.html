@@ -20,32 +20,33 @@
 </style>
 </head>
 <body>
-<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#menu">Menú del día</a><a href="#carta">Carta</a><a href="#donde">Dónde estamos</a><a class="b" href="#mesa">Pedir mesa</a></nav></header>
+<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#menu" data-t="menu">Menú del día</a><a href="#carta">Carta</a><a href="#donde" data-t="donde">Dónde estamos</a><a class="b" href="#mesa" data-t="mesa">Pedir mesa</a></nav></header>
 <main>
-<section class="entrada"><img class="portada" alt="" hidden><div class="in"><h1 data-d="nombre"></h1><p data-d="lema"></p><div class="fila"><a class="b" href="#mesa">Pedir mesa</a><a class="b dos" href="#carta">Ver la carta</a></div></div></section>
-<div class="tira"><div class="in"><span class="hoy-abre"></span><span data-d="direccion"></span><span data-d="whatsapp"></span></div></div>
-<section class="z c2" id="menu"><div class="in menu"><div><h2>Menú del día</h2><strong></strong><p></p><p></p></div><div class="hoja"></div></div></section>
-<section class="z" id="carta"><div class="in"><h2>La carta</h2><div class="estrella"></div><div class="carta"></div><p>¿Tienes alergia o intolerancia? Dínoslo al pedir mesa y te decimos qué puedes tomar. IVA incluido.</p></div></section>
-<section class="z c" id="mesa"><div class="in mesa"><div><h2>Pide tu mesa</h2><p>Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.</p></div>
+<section class="entrada"><img class="portada" alt="" hidden><div class="in"><h1 data-d="nombre"></h1><p data-d="lema"></p><div class="fila"><a class="b" href="#mesa" data-t="mesa">Pedir mesa</a><a class="b dos" href="#carta" data-t="vercarta">Ver la carta</a></div></div></section>
+<div class="tira"><div class="in"><span class="hoy-abre"></span><span data-d="direccion"></span><a class="llama"></a></div></div>
+<section class="z c2" id="menu"><div class="in menu"><div><h2 data-t="menu">Menú del día</h2><strong></strong><p></p><p></p></div><div class="hoja"></div></div></section>
+<section class="z" id="carta"><div class="in"><h2 data-t="carta">La carta</h2><div class="estrella"></div><div class="carta"></div><p data-t="alergia">¿Tienes alergia o intolerancia? Dínoslo al pedir mesa y te decimos qué puedes tomar. IVA incluido.</p></div></section>
+<section class="z c" id="mesa"><div class="in mesa"><div><h2 data-t="pide">Pide tu mesa</h2><p data-t="pidetexto">Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.</p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p></div>
  <div class="reserva"><div><h3>¿Cuántos sois?</h3><div class="gente"><button type="button" aria-label="Uno menos">−</button><output></output><button type="button" aria-label="Uno más">+</button></div></div>
  <div><h3>¿Qué día y a qué hora?</h3><div class="cuando"></div></div><div><h3>¿Dónde os ponemos?</h3><div class="fila zona" role="group" aria-label="Zona"></div></div>
  <div class="par"><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label><label class="dato">Algo que debamos saber (si quieres)<input id="nota" maxlength="140" placeholder="Una trona, una alergia…"></label></div>
  <p class="falta" role="alert"></p><button type="button" class="b" id="ok">Pedir mesa por WhatsApp</button></div></div></section>
-<section class="z"><div class="in"><h2>La casa</h2><div class="fotos"></div></div></section>
-<section class="z c2" id="donde"><div class="in donde"><div><h2>Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
+<section class="z"><div class="in"><h2 data-t="galeria">La casa</h2><div class="fotos"></div></div></section>
+<section class="z c2" id="donde"><div class="in donde"><div><h2 data-t="donde">Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
 </main>
 <footer class="pie"><b data-d="nombre"></b></footer>
 <script src="datos/restaurante.js"></script>
+<script src="base.js"></script>
 <script src="motor.js"></script>
 <script>
 const M = DATOS.menu
 if (M) {
   $('.menu strong').textContent = euros(M.precio)
-  ;[M.dias, M.incluye].forEach((t, i) => $$('.menu p')[i].textContent = t + '.')
+  ;[M.dias, M.incluye].forEach((t, i) => $$('.menu p')[i].textContent = t && t + '.')
   $('.menu .hoja').append(...Object.entries(M.platos).map(([t, l]) => { const d = crea('div'), u = crea('ul'); u.append(...l.map(p => crea('li', p))); d.append(crea('h3', t), u); return d }))
 } else { $('#menu').hidden = true; $('nav [href="#menu"]').hidden = true }
 $('.estrella').hidden = !DATOS.destacados.length
-$('.estrella').append(...DATOS.destacados.map(([n, p, f]) => { const d = crea('div'), i = new Image(), t = crea('p'); i.src = f; i.alt = n; i.loading = 'lazy'; t.append(crea('span', n), crea('span', euros(p))); d.append(i, t); return d }))
+$('.estrella').append(...DATOS.destacados.map(([n, p, f]) => { const d = crea('div'), i = new Image(), t = crea('p'); if (f) i.src = f; i.alt = n; i.loading = 'lazy'; t.append(crea('span', n), crea('span', euros(p))); d.append(...(f ? [i] : []), t); return d }))
 const MARCAS = {g: 'Sin gluten', l: 'Sin lactosa', v: 'Vegetariano'}
 $('.carta').append(...Object.entries(DATOS.carta).map(([t, l]) => {
   const s = crea('section'), u = crea('ul')

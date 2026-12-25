@@ -13,7 +13,7 @@ const COSAS = {
   ia: ['Asistente o automatismo', 'Que haga tareas solo', 350],
   otra: ['Otra cosa', 'Me la cuentas y te digo', 0],
   hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null],
-  lista: ['Web ya hecha', 'Restaurante, barbería o gimnasio, completa y con tu marca', 200]
+  lista: ['Web ya hecha', 'Restaurante, barbería o gimnasio, con tu marca, dominio y panel para cambiarla tú', 220]
 }
 // Las que se venden (A_LA_VENTA) están en webs/<clave>.html, con su foto en img/web-<clave>.webp. Las demás solo siguen aquí por los tiques ya enviados.
 const PLANTILLAS = {
@@ -42,8 +42,11 @@ const EXTRAS = {
   mapa: ['Mapa y horario', 20],
   whatsapp: ['Botón de WhatsApp', 15],
   idiomas: ['Otro idioma', 45],
-  logo: ['Logo sencillo', 60]
+  logo: ['Logo sencillo', 60],
+  dominio: ['Dominio y alojamiento, primer año', 20]
 }
+// Lo que paga el cliente cada año, desde el segundo, por seguir con su dominio y la web en marcha
+const CUOTA = 30
 const PLAZOS = {
   calma: ['Sin prisa', 0],
   mes: ['En un mes', 0],
@@ -52,17 +55,19 @@ const PLAZOS = {
 }
 // Lo que se recomienda según el presupuesto: [cosa, extras, para quién]. El precio sale solo de las listas.
 const PACKS = [
-  ['web', [], 'Una página con quién eres, qué haces y cómo llamarte.'],
-  ['web', ['whatsapp', 'mapa'], 'Una página con tu horario, el mapa y un botón a tu WhatsApp.'],
-  ['web', ['whatsapp', 'mapa', 'carta'], 'Una página con tu carta o catálogo, el mapa y tu WhatsApp.'],
-  ['lista', [], 'Si tienes un restaurante, una barbería o un gimnasio: es lo que más te da por ese dinero.'],
-  ['lista', ['reservas'], 'La web hecha, y las horas cogidas se bloquean solas.'],
-  ['lista', ['reservas', 'panel'], 'La web hecha con agenda, y cambias tú los precios y el horario.'],
-  ['completa', [], 'Para cualquier negocio que necesite varias páginas, diseñada desde cero.'],
-  ['completa', ['reservas'], 'Diseñada desde cero y con agenda de citas.'],
-  ['completa', ['reservas', 'panel'], 'Diseñada desde cero, con agenda y cambiándola tú.'],
-  ['tienda', [], 'Para vender por internet y cobrar con tarjeta.'],
-  ['tienda', ['panel'], 'Para vender por internet, y cambias tú los productos y los precios.'],
+  ['web', [], 'Una página con quién eres, qué haces y cómo llamarte. El dominio va aparte.'],
+  ['web', ['dominio'], 'Una página con quién eres y cómo llamarte, con tu propio dominio.'],
+  ['web', ['dominio', 'whatsapp', 'mapa'], 'Una página con tu dominio, tu horario, el mapa y tu WhatsApp.'],
+  ['web', ['dominio', 'whatsapp', 'mapa', 'carta'], 'Una página con tu dominio, tu carta o catálogo, el mapa y tu WhatsApp.'],
+  ['lista', [], 'Restaurante, barbería o gimnasio. Con dominio, y la cambias tú desde tu panel.'],
+  ['lista', ['reservas'], 'Con dominio y panel para cambiarla tú, y las horas cogidas se bloquean solas.'],
+  ['completa', [], 'Varias páginas, diseñada desde cero. El dominio va aparte.'],
+  ['completa', ['dominio'], 'Varias páginas, diseñada desde cero y con tu dominio.'],
+  ['completa', ['dominio', 'reservas'], 'Diseñada desde cero, con tu dominio y agenda de citas.'],
+  ['completa', ['dominio', 'reservas', 'panel'], 'Diseñada desde cero, con tu dominio y agenda, y la cambias tú.'],
+  ['tienda', [], 'Para vender por internet y cobrar con tarjeta. El dominio va aparte.'],
+  ['tienda', ['dominio'], 'Para vender por internet y cobrar con tarjeta, con tu dominio.'],
+  ['tienda', ['dominio', 'panel'], 'Para vender por internet, y cambias tú los productos y los precios.'],
   ['movil', [], 'Una app sencilla para Android.'],
   ['movil', ['cuentas', 'avisos'], 'Una app para Android donde cada cliente entra con su cuenta y recibe avisos.']
 ]
@@ -88,6 +93,8 @@ const lineas = p => [
   ...p.extras.map(e => [EXTRAS[e][0], euros(p.precios?.[e] ?? EXTRAS[e][1])]),
   p.prisa && [`Prisa (${PLAZOS[p.plazo][0].toLowerCase()})`, euros(p.prisa)]
 ].filter(Boolean)
+// Las webs hechas llevan dominio desde que cuestan 220 €; en los tiques de antes no iba
+const conCuota = p => p.extras.includes('dominio') || p.cosa === 'lista' && p.base >= 220
 const datos = p => [
   p.negocio && ['Negocio', p.negocio],
   p.sector && ['A qué se dedica', p.sector],
@@ -97,6 +104,7 @@ const datos = p => [
   p.logotipo && ['Logo', p.logotipo],
   p.gusta && ['Le gusta', p.gusta],
   p.tengo.length && ['Ya tiene', p.tengo.join(', ')],
+  conCuota(p) && ['Dominio y alojamiento', `Primer año incluido. Después, ${euros(CUOTA)} al año`],
   p.plazo && ['Plazo', PLAZOS[p.plazo][0]],
   p.pago && ['Al aprobar la primera versión', reparto(p)[0]],
   p.pago && ['Con la versión final', reparto(p)[1]],

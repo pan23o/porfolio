@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Mi web</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<form id="entra" hidden><h1>Entra para editar tu web</h1><label class="campo">Contraseña<input type="password" autocomplete="current-password" required></label><p class="mal" role="alert"></p><button class="b">Entrar</button></form>
+<div id="todo" hidden>
+ <header><b id="quien"></b><p id="estado" role="status"></p><a id="sal"></a><button type="button" id="mira">Ver cómo queda</button><button type="button" class="b" id="guarda">Guardar</button><a class="b" id="quiero" hidden>La quiero</a></header>
+ <nav aria-label="Partes de la web"></nav>
+ <main></main>
+ <aside aria-label="Vista previa"><div class="modos" role="group" aria-label="Tamaño"><button type="button" aria-pressed="true">Móvil</button><button type="button" aria-pressed="false">Ordenador</button></div><div class="hueco"><iframe title="Así queda tu web"></iframe></div></aside>
+ <div id="deshace" role="status" hidden><span>Quitado.</span><button type="button">Deshacer</button></div>
+</div>
+<script src="base.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

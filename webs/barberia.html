@@ -19,20 +19,21 @@
 </style>
 </head>
 <body>
-<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios">Precios</a><a href="#trabajos">Trabajos</a><a href="#donde">Dónde estamos</a><a class="b" href="#cita">Pedir cita</a></nav></header>
+<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios" data-t="precios">Precios</a><a href="#trabajos" data-t="galeria">Trabajos</a><a href="#donde" data-t="donde">Dónde estamos</a><a class="b" href="#cita" data-t="cita">Pedir cita</a></nav></header>
 <main>
-<section class="entrada"><div><h1 data-d="nombre"></h1><p data-d="lema"></p><div class="fila"><a class="b" href="#cita">Pedir cita</a><a class="b dos" href="#precios">Ver precios</a></div><p style="margin:26px 0 0;font-size:1.05rem"><b class="hoy-abre"></b><br><span data-d="direccion"></span></p></div><img class="portada" alt="" hidden></section>
+<section class="entrada"><div><h1 data-d="nombre"></h1><p data-d="lema"></p><div class="fila"><a class="b" href="#cita" data-t="cita">Pedir cita</a><a class="b dos" href="#precios" data-t="verprecios">Ver precios</a></div><p style="margin:26px 0 0;font-size:1.05rem"><b class="hoy-abre"></b><br><span data-d="direccion"></span><br><a class="llama" data-antes="Llámanos: "></a></p></div><img class="portada" alt="" hidden></section>
 <div class="poste" aria-hidden="true"></div>
-<section class="z" id="precios"><div class="in"><h2>Precios</h2><ul class="precios"></ul></div></section>
-<section class="z c" id="cita"><div class="in pide"><div><h2>Pide tu cita</h2><p>Elige qué te haces, el día y la hora. Te lo confirmamos por WhatsApp.</p></div>
+<section class="z" id="precios"><div class="in"><h2 data-t="precios">Precios</h2><ul class="precios"></ul></div></section>
+<section class="z c" id="cita"><div class="in pide"><div><h2 data-t="pide">Pide tu cita</h2><p data-t="pidetexto">Elige qué te haces, el día y la hora. Te lo confirmamos por WhatsApp.</p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p></div>
  <div class="reserva"><div><h3>¿Qué te haces?</h3><div class="fila que" role="group" aria-label="Servicio"></div></div><div><h3>¿Con quién?</h3><div class="fila quien" role="group" aria-label="Barbero"></div></div>
  <div><h3>¿Qué día y a qué hora?</h3><div class="cuando"></div></div><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label>
  <p class="resumen" role="status"></p><p class="falta" role="alert"></p><button type="button" class="b" id="ok">Pedir cita por WhatsApp</button></div></div></section>
-<section class="z" id="trabajos"><div class="in"><h2>Trabajos</h2><div class="fotos"></div></div></section>
-<section class="z c2" id="donde"><div class="in donde"><div><h2>Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
+<section class="z" id="trabajos"><div class="in"><h2 data-t="galeria">Trabajos</h2><div class="fotos"></div></div></section>
+<section class="z c2" id="donde"><div class="in donde"><div><h2 data-t="donde">Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
 </main>
 <footer class="pie"><b data-d="nombre"></b></footer>
 <script src="datos/barberia.js"></script>
+<script src="base.js"></script>
 <script src="motor.js"></script>
 <script>
 const IGUAL = 'Me da igual'

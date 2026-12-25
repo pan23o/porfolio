@@ -34,7 +34,7 @@
       uso: hablar ? '' : v('uso'), negocio: hablar ? '' : v('negocio'), sector: hablar ? '' : v('sector'),
       detalle: [hablar ? '' : v('detalle'), v('mensaje')].filter(Boolean).join('\n'),
       estilo: hablar || cosa === 'lista' || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
-      segundo, nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
+      dominio: hablar ? '' : v('dominio'), segundo, nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
     }
   }
   // Para hablar basta con el primer paso y el último.
@@ -70,6 +70,7 @@
     $('.t-detalle').textContent = p.detalle
     $('.t-total b').textContent = $('.mini b').textContent = p.cosa ? precio(p) : euros(0)
     $('.t-nota').textContent = p.hablar ? 'Hablar no cuesta nada' : 'Precio orientativo. No compromete a nada.'
+    $('.dominio').hidden = !conCuota(p)
     $$('.pagos b').forEach((b, i) => b.textContent = reparto(p)[i])
     maqueta(p)
   }
@@ -133,6 +134,7 @@
     p.plantilla && miVersion(p.plantilla),
     presupuesto && `Mi presupuesto: hasta ${euros(presupuesto)}.`,
     p.detalle,
+    p.dominio && conCuota(p) && `El dominio que me gustaría: ${p.dominio}`,
     p.gusta && `Me gusta esta: ${p.gusta}`,
     `Mi contacto: ${[p.correo, p.telefono].filter(Boolean).join(', ')}. Mejor por ${p.via === 'Llamada' ? 'llamada' : p.via === 'Correo' ? 'correo' : 'WhatsApp'}.`,
     p.permiso && 'Te doy permiso para enseñar el trabajo en tu porfolio y en tus redes.',
@@ -269,7 +271,7 @@
   })
   // Lo que ya va incluido no se ofrece como añadido, y una web ya hecha trae su propio estilo.
   const ajusta = () => {
-    const {cosa} = lee(), incluido = {tienda: ['pagos'], lista: ['carta', 'whatsapp', 'mapa', 'galeria']}[cosa] || []
+    const {cosa} = lee(), incluido = {tienda: ['pagos'], lista: ['carta', 'whatsapp', 'mapa', 'galeria', 'panel', 'dominio'], movil: ['dominio'], pc: ['dominio']}[cosa] || []
     $$('[name=extra]', forma).forEach(x => {
       x.closest('.op').hidden = incluido.includes(x.value)
       if (x.closest('.op').hidden) x.checked = false

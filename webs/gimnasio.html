@@ -18,17 +18,18 @@
 </style>
 </head>
 <body>
-<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios">Precios</a><a href="#clases">Clases</a><a href="#horario">Horario</a><a href="#donde">Dónde estamos</a><a class="b" href="#precios">Apuntarme</a></nav></header>
+<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios" data-t="precios">Precios</a><a href="#clases" data-t="clases">Clases</a><a href="#horario">Horario</a><a href="#donde" data-t="donde">Dónde estamos</a><a class="b" href="#precios" data-t="alta">Apuntarme</a></nav></header>
 <main>
-<section class="entrada"><div><h1 data-d="nombre"></h1><p data-d="lema"></p><p class="desde"></p><div class="fila"><a class="b" href="#precios">Ver precios</a><a class="b dos" href="#horario">Ver horario de clases</a></div><p style="margin:24px 0 0;font-size:1.05rem"><b class="hoy-abre"></b><br><span data-d="direccion"></span></p></div><img class="portada" alt="" hidden></section>
-<section class="z" id="precios"><div class="in"><h2>Precios</h2><ul class="cuotas"></ul><p class="nota"></p></div></section>
-<section class="z" id="clases" style="padding-top:0"><div class="in"><h2>Clases</h2><div class="tipos"></div><h2 id="horario" style="font-size:clamp(2rem,4.4vw,3.4rem)">Horario de clases</h2><p style="margin-top:12px;font-size:1.12rem">Toca la que quieras y te guardamos plaza. La primera es gratis.</p><div class="fila dias-m" role="group" aria-label="Día"></div><div class="semana"></div></div></section>
-<section class="z" style="padding-top:0"><div class="in"><h2>El gimnasio</h2><div class="fotos"></div></div></section>
-<section class="z c2" id="donde"><div class="in donde"><div><h2>Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
+<section class="entrada"><div><h1 data-d="nombre"></h1><p data-d="lema"></p><p class="desde"></p><div class="fila"><a class="b" href="#precios" data-t="verprecios">Ver precios</a><a class="b dos" href="#horario" data-t="verhorario">Ver horario de clases</a></div><p style="margin:24px 0 0;font-size:1.05rem"><b class="hoy-abre"></b><br><span data-d="direccion"></span><br><a class="llama" data-antes="Llámanos: "></a></p></div><img class="portada" alt="" hidden></section>
+<section class="z" id="precios"><div class="in"><h2 data-t="precios">Precios</h2><ul class="cuotas"></ul><p class="nota"></p></div></section>
+<section class="z" id="clases" style="padding-top:0"><div class="in"><h2 data-t="clases">Clases</h2><div class="tipos"></div><h2 id="horario" style="font-size:clamp(2rem,4.4vw,3.4rem)" data-t="horario">Horario de clases</h2><p style="margin-top:12px;font-size:1.12rem" data-t="horariotexto">Toca la que quieras y te guardamos plaza. La primera es gratis.</p><div class="fila dias-m" role="group" aria-label="Día"></div><div class="semana"></div></div></section>
+<section class="z" style="padding-top:0"><div class="in"><h2 data-t="galeria">El gimnasio</h2><div class="fotos"></div></div></section>
+<section class="z c2" id="donde"><div class="in donde"><div><h2 data-t="donde">Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
 </main>
 <footer class="pie"><b data-d="nombre"></b></footer>
 <dialog class="alta" aria-labelledby="alta-t"><form novalidate><h2 id="alta-t"></h2><p class="alta-d"></p><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label><div class="soy"><p class="dato" style="margin-bottom:8px">¿Ya vienes al gimnasio?</p><div class="fila socio" role="group" aria-label="Socio"></div></div><p class="falta" role="alert"></p><button class="b">Enviar por WhatsApp</button><button type="button" class="fuera">Ahora no</button></form></dialog>
 <script src="datos/gimnasio.js"></script>
+<script src="base.js"></script>
 <script src="motor.js"></script>
 <script>
 const alta = $('.alta')
@@ -57,25 +58,26 @@ $('.cuotas').append(...DATOS.cuotas.map(([n, p, cada, que, top]) => {
   li.append(crea('h3', n), t, u, b)
   return li
 }))
-$('.tipos').append(...DATOS.clases.map(([n, d, q, m, f]) => { const e = crea('div'); if (f) { const i = new Image(); i.src = f; i.alt = ''; i.loading = 'lazy'; e.append(i) } e.append(crea('b', n), crea('p', d + '.')); return e }))
+$('.tipos').append(...DATOS.clases.map(([n, d, q, m, f]) => { const e = crea('div'); if (f) { const i = new Image(); i.src = f; i.alt = ''; i.loading = 'lazy'; e.append(i) } e.append(crea('b', n), crea('p', d && d + '.')); return e }))
 const semana = $('.semana'), dias = [1, 2, 3, 4, 5, 6, 0].filter(d => DATOS.clases.some(c => c[5].some(h => h[0] === d)))
 semana.append(...dias.map(d => {
   const col = crea('div')
   col.append(crea('h4', DIAS[d]), ...DATOS.clases.flatMap(([n, , q, m, , hs]) => hs.filter(h => h[0] === d).map(h => [h[1], n, q, m])).sort((a, b) => a[0].localeCompare(b[0])).map(([h, n, q, m]) => {
     const b = crea('button'), hora = h.replace(/^0/, '')
-    b.append(crea('time', hora), crea('span', n), crea('small', `Con ${q}, ${m} min`), crea('u', 'Apuntarme'))
+    b.append(crea('time', hora), crea('span', n), crea('small', `${q ? `Con ${q}, ` : ''}${m} min`), crea('u', 'Apuntarme'))
     b.onclick = () => {
       const f = new Date(), [hh, mm] = h.split(':')
       f.setDate(f.getDate() + (d - f.getDay() + 7) % 7); f.setHours(hh, mm, 0, 0)
       if (f < Date.now()) f.setDate(f.getDate() + 7)
       const cuando = `${f.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'})}, a las ${hora}`
-      apunta(n, `El ${cuando}, con ${q}. Dura ${m} minutos.`, true, yo => manda(['Hola, quiero apuntarme a una clase.', `${n}, el ${cuando}.`, `Soy ${yo}. ${socio}`], f))
+      apunta(n, `El ${cuando}${q ? `, con ${q}` : ''}. Dura ${m} minutos.`, true, yo => manda(['Hola, quiero apuntarme a una clase.', `${n}, el ${cuando}.`, `Soy ${yo}. ${socio}`], f))
     }
     return b
   }))
   return col
 }))
 semana.style.gridTemplateColumns = innerWidth > 820 ? `repeat(${dias.length},minmax(0,1fr))` : ''
+if (!dias.length) $$('#horario, #horario ~ *').forEach(e => e.hidden = true)
 const ve = d => [...semana.children].forEach((c, i) => c.classList.toggle('ve', dias[i] === d))
 const primero = dias.includes(new Date().getDay()) ? new Date().getDay() : dias[0]
 elige($('.dias-m'), dias.map(d => [d, DIAS[d].slice(0, 3)]), primero, ve); ve(primero)
