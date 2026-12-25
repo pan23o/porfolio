@@ -31,7 +31,8 @@ const guardaMuestra = async () => {
   const suyo = Object.fromEntries(claves().filter(k => JSON.stringify(d[k]) !== JSON.stringify(ORIGEN[k])).map(k => [k, d[k]]))
   const cabe = pon('tienda-' + ID, suyo)
   pon('muestra', {nombre: suyo.nombre || '', color: suyo.c || '', logo: d.logo.startsWith('data:') ? d.logo : ''})
-  const {logo, ...resto} = sinFotos(suyo)
+  // El NIF no viaja en el enlace del pedido: se pone luego en el panel de verdad
+  const {logo, nif, ...resto} = sinFotos(suyo)
   pon('enlace-' + ID, {url: Object.keys(resto).length ? new URL(ID, location.href).href + '#a=' + await comprime(resto) : ''})
   estado(cabe ? 'Guardado en tu navegador' : 'En la muestra no caben más fotos. En tu web sí cabrán.', !cabe)
 }
@@ -236,6 +237,9 @@ const monta = () => {
     return l
   }))], 'Títulos y botones. Si dejas uno vacío, vuelve el de antes.')
   P('Redes', ['instagram', 'facebook', 'tiktok', 'resenas'], () => [grupo(campo(d, 'instagram', 'Instagram'), campo(d, 'facebook', 'Facebook'), campo(d, 'tiktok', 'TikTok'), campo(d, 'resenas', 'Enlace a tus opiniones de Google', {tipo: 'url', max: 300, ayuda: 'Tiene que empezar por https://'}))], 'Pon solo el nombre de usuario. Lo que dejes vacío no sale.')
+  P('Datos legales', ['titular', 'nif', 'domicilio', 'registro'], () => [grupo(
+    campo(d, 'titular', 'Quién lleva el negocio', {max: 90, ayuda: 'Tu nombre y apellidos, o el de la empresa.'}), campo(d, 'nif', 'NIF', {max: 20}),
+    campo(d, 'domicilio', 'Domicilio, si no es el del local', {max: 110}), campo(d, 'registro', 'Registro mercantil, solo si es una empresa', {max: 160}))], 'La ley pide que se vea en la web. Sale en «Aviso legal y privacidad», al final de la página.')
   $('nav').append(...Object.keys(PARTES).map(p => { const b = crea('button', p); b.onclick = () => abre(p); return b }))
 }
 

@@ -45,6 +45,7 @@ const COMUN = {
   nombre: v => V.texto(40)(v) && !!v.trim(), lema: V.texto(160), c: V.color, c2: V.color, p: V.color, letra: V.uno(Object.keys(LETRAS)), logo: V.foto,
   telefono: V.texto(20), whatsapp: V.texto(20), correo: v => v === '' || (V.texto(100)(v) && /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]{2,}$/.test(v)), direccion: V.texto(110),
   instagram: V.texto(60), facebook: V.texto(60), tiktok: V.texto(60), resenas: v => v === '' || (V.texto(300)(v) && /^https:\/\/\S+$/.test(v)),
+  titular: V.texto(90), nif: V.texto(20), domicilio: V.texto(110), registro: V.texto(160),
   tramos: V.lista(V.fila(V.hora, V.hora), 2, 1), cerrado: v => V.lista(V.uno([0, 1, 2, 3, 4, 5, 6]), 6)(v),
   portada: V.foto, fotos: V.lista(V.foto, 12), textos: V.mapa(V.texto(300), 30)
 }
@@ -63,6 +64,8 @@ const PROPIO = {
     clases: V.lista(V.fila(V.texto(50), V.texto(140), V.texto(40), V.numero(5, 240), V.foto, V.lista(V.fila(V.uno([0, 1, 2, 3, 4, 5, 6]), V.hora), 30)), 25, 1)
   }
 }
+// Lo que sale en la pestaña y en Google
+const tituloDe = d => d.direccion && d.nombre.length + d.direccion.length < 68 ? `${d.nombre}, ${d.direccion}` : d.nombre
 // Separa lo que vale de lo que no
 const revisa = (id, datos) => {
   const reglas = {...COMUN, ...PROPIO[id]}, bien = {}, mal = []

@@ -8,6 +8,8 @@ const DATOS = {
   // Conexiones: lo que se deje vacío no sale en la web
   telefono: '956 00 00 00', whatsapp: '600 000 000', correo: 'hola@barberialevante.es', direccion: 'Calle Clavel, 15, La Línea de la Concepción',
   instagram: 'barberialevante', facebook: '', tiktok: 'barberialevante', resenas: 'https://www.google.com/maps',
+  // Quién lleva el negocio: sale en el aviso legal
+  titular: '', nif: '', domicilio: '', registro: '',
   tramos: [['10:00', '14:00'], ['17:00', '21:00']], cerrado: [0, 1],
   portada: FOTO + 'barber-cutting_O6KYUCUFY4.jpg',
   fotos: [FOTO + 'barber-razor_06HGN8LMUX.jpg', FOTO + 'people-man_W5T564U6YN.jpg', FOTO + 'barbershop-brush_GZP9ZEQPFL.jpg', FOTO + 'man-guy_JNNTXSXGOO.jpg', FOTO + 'hairdresser-cut_S7UEWWIRTD.jpg'],

@@ -9,6 +9,8 @@ const DATOS = {
   telefono: '956 00 00 00', whatsapp: '600 000 000', correo: 'hola@casamerche.es', direccion: 'Calle Real, 28, La Línea de la Concepción',
   instagram: 'casamerche', facebook: 'casamerche', tiktok: '', resenas: 'https://www.google.com/maps',
   // Horario: uno o dos tramos, y los días que cierra (0 es domingo)
+  // Quién lleva el negocio: sale en el aviso legal
+  titular: '', nif: '', domicilio: '', registro: '',
   tramos: [['13:00', '16:30'], ['20:00', '23:30']], cerrado: [1],
   portada: FOTO + 'wine-beer_C2988083A4.jpg',
   fotos: [FOTO + 'restaurant-food_47E77904CB.jpg', FOTO + 'platter-food_DQ8XPSSTCB.jpg', FOTO + 'seafood-octopus_43523WB3KI.jpg', FOTO + 'table-restaurant_Y1ER9G6WJJ.jpg', FOTO + 'bread-food_16661D4C1C.jpg'],

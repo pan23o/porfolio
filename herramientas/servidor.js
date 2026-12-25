@@ -25,8 +25,50 @@ const barre = async (kv, datos) => {
   await Promise.all(keys.filter(k => !datos.includes(k.name) && k.metadata?.f < Date.now() - 864e5).slice(0, 20).map(k => kv.delete(k.name)))
 }
 
+// La ficha del negocio para Google y lo que se ve al compartir la web. Se hace aquí para que lleve siempre lo último que puso el dueño.
+const TIPO = {restaurante: 'Restaurant', barberia: 'HairSalon', gimnasio: 'ExerciseGym'}
+const SEMANA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const seguro = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
+const cabecera = (d, origen) => {
+  const web = origen + '/', entera = f => f && !f.startsWith('data:') ? new URL(f, web).href : '', foto = entera(d.portada) || entera(d.logo), quita = s => encodeURIComponent(s.replace(/^@/, '').trim())
+  const tel = (d.telefono || d.whatsapp).replace(/\D/g, '').replace(/^00/, ''), precios = CUAL === 'restaurante' ? Object.values(d.carta).flat().map(p => p[2]) : CUAL === 'barberia' ? d.servicios.map(s => s[3]) : d.cuotas.map(c => c[1])
+  const redes = [d.instagram && 'https://www.instagram.com/' + quita(d.instagram), d.facebook && 'https://www.facebook.com/' + quita(d.facebook), d.tiktok && 'https://www.tiktok.com/@' + quita(d.tiktok)].filter(Boolean)
+  const abren = [1, 2, 3, 4, 5, 6, 0].filter(n => !d.cerrado.includes(n)).map(n => SEMANA[n])
+  const ficha = {
+    '@context': 'https://schema.org', '@type': TIPO[CUAL], '@id': web, url: web, name: d.nombre, description: d.lema || undefined,
+    image: [entera(d.portada), ...(d.fotos || []).map(entera)].filter(Boolean).slice(0, 6), logo: entera(d.logo) || undefined,
+    telephone: tel ? '+' + (tel.length === 9 ? '34' + tel : tel) : undefined, email: d.correo || undefined,
+    address: d.direccion ? {'@type': 'PostalAddress', streetAddress: d.direccion, addressCountry: 'ES'} : undefined,
+    openingHoursSpecification: d.tramos.map(([a, b]) => ({'@type': 'OpeningHoursSpecification', dayOfWeek: abren, opens: a, closes: b === '00:00' ? '23:59' : b})),
+    priceRange: `${Math.min(...precios)}-${Math.max(...precios)} €`.replaceAll('.', ','), sameAs: redes.length ? redes : undefined,
+    ...(CUAL === 'restaurante' && {menu: web + '#carta', acceptsReservations: true})
+  }
+  if (!ficha.image.length) delete ficha.image
+  return [
+    `<title>${seguro(tituloDe(d))}</title>`, d.lema && `<meta name="description" content="${seguro(d.lema)}">`, `<link rel="canonical" href="${seguro(web)}">`,
+    '<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">', `<meta property="og:url" content="${seguro(web)}"><meta property="og:title" content="${seguro(d.nombre)}">`,
+    d.lema && `<meta property="og:description" content="${seguro(d.lema)}">`, foto && `<meta property="og:image" content="${seguro(foto)}"><meta name="twitter:card" content="summary_large_image">`,
+    `<script type="application/ld+json">${JSON.stringify(ficha).replace(/</g, '\\u003c')}</script>`
+  ].filter(Boolean).join('\n')
+}
+const portadaWeb = async (pide, env, url) => {
+  const r = await env.ASSETS.fetch(new Request(new URL('/', url)))
+  if (!r.ok) return r
+  let html = await r.text()
+  try {
+    const g = await env.TIENDA?.get('datos', 'json').catch(() => null), d = {...BASE, ...g?.datos}
+    if (d.nombre) { const c = cabecera(d, url.origin); html = html.replace(/<title>.*?<\/title>/, '').replace('<!--ficha-->', () => c) }
+  } catch { /* sin ficha, pero la web se ve igual */ }
+  return new Response(html, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Content-Security-Policy': "frame-ancestors 'self'",
+    // La dirección de pruebas de Cloudflare no debe salir en Google: solo el dominio del cliente
+    ...(url.hostname.endsWith('.pages.dev') && {'X-Robots-Tag': 'noindex'})}})
+}
+
 const atiende = async (pide, env, luego) => {
   const url = new URL(pide.url), ruta = url.pathname, kv = env.TIENDA, clave = env.CLAVE || ''
+  if (ruta === '/') return portadaWeb(pide, env, url)
+  if (ruta === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`, {headers: {'Content-Type': 'text/plain; charset=utf-8'}})
+  if (ruta === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url></urlset>\n`, {headers: {'Content-Type': 'application/xml; charset=utf-8'}})
   if (ruta === '/datos.js') {
     const base = await (await env.ASSETS.fetch(new Request(new URL('/datos.js', url)))).text()
     const g = await kv?.get('datos', 'json').catch(() => null)

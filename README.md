@@ -2,7 +2,7 @@
 
 https://pan23o.github.io/porfolio/
 
-Una estantería con cuatro aplicaciones: KCALculator, Alfred, LOLBITS y OneBase. Las cajas se giran y, al abrirlas, se usa la web real de cada una.
+Webs para negocios locales y una estantería con cuatro aplicaciones: KCALculator, Alfred, LOLBITS y OneBase. Las cajas se giran y, al abrirlas, se usa la web real de cada una.
 
 - `index.html`, `estilo.css`: la página.
 - `comun.js`: cambio de pantalla, pestañas y marcos con las webs.
@@ -11,6 +11,8 @@ Una estantería con cuatro aplicaciones: KCALculator, Alfred, LOLBITS y OneBase.
 - `webs/`: tres webs de muestra (restaurante, barbería y gimnasio). `motor.js` y `motor.css` son lo común: conexiones, citas y horario. `panel.html` es la administración que tendrá cada cliente; en la muestra guarda en el navegador. `base.js` lo comparten la web, el panel y el servidor. Lo propio de cada negocio está en `webs/datos/`.
   Las fotos son de StockSnap, de dominio público (CC0).
 - `herramientas/preparar.mjs`: saca la web de un cliente con el enlace que manda en el pedido: `node herramientas/preparar.mjs "<enlace>" <carpeta> [logo]`.
-- `clientes.js`: trabajos entregados con sus estrellas. Cada cliente opina en `opinion.html#Nombre%20del%20negocio`.
+- `legal.html` y `webs/legal.html`: aviso legal y privacidad, el mío y el de cada cliente (con lo que ponga en «Datos legales» de su panel).
+- La portada de cada cliente la completa `herramientas/servidor.js` con su ficha para Google y lo que se ve al compartirla.
+- `clientes.js`: el cartel de la portada y trabajos entregados con sus estrellas. Cada cliente opina en `opinion.html#Nombre%20del%20negocio`.
 - `kcalculator/` y `onebase/`: copias con datos de ejemplo, sin cuenta ni servidor.
 - `herramientas/copia-onebase.py`: refresca la copia de OneBase a partir de su carpeta `dist`.

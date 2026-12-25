@@ -30,7 +30,7 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;c
 /* Dónde estamos */
 .donde{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px)}.horario{margin-top:20px}.horario li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 25%,#0000)}.horario .hoy{font-weight:800}
 .lazos{display:grid;gap:8px;margin-top:20px}.lazos a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:8px 18px;border-radius:var(--r,14px);background:#fff;color:#17141c;font-weight:700;text-decoration:none;transition:transform .15s}.lazos a:hover{transform:translateX(5px)}.lazos span{font-weight:500;text-align:right;overflow-wrap:anywhere}
-.pie{padding:30px 18px;text-align:center}.demo .pie{padding-bottom:112px}
+.pie{padding:30px 18px;text-align:center}.pie p{margin-top:10px;font-size:16px}.priva{font-size:15px;line-height:1.4}.demo .pie{padding-bottom:112px}
 @media(max-width:820px){.cab{gap:9px}.cab .b{padding:8px 15px;min-height:48px}.logo a{display:grid;place-items:center;text-decoration:none;padding:0 10px}.donde{grid-template-columns:minmax(0,1fr)}.cab nav a:not(.b){display:none}.par{grid-template-columns:minmax(0,1fr)}.fotos{grid-template-columns:1fr 1fr}.fotos>:first-child{grid-column:1/-1;grid-row:auto}}
 
 /* Panel de la muestra. En la web del cliente no aparece. */

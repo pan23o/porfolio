@@ -23,7 +23,7 @@ const codigo = enlace.split('#a=')[1]
 if (codigo) try { suyo = revisa(id, JSON.parse(inflateRawSync(Buffer.from(codigo, 'base64url'), {maxOutputLength: 200000}))).bien } catch { sale('El enlace está cortado. Pídele que lo copie entero.') }
 // Las fotos de la muestra no son del cliente: fuera
 const sinFotos = v => typeof v === 'string' ? (/^https:\/\/cdn\.stocksnap/.test(v) ? '' : v) : Array.isArray(v) ? v.map(sinFotos) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sinFotos(x)])) : v
-const VACIO = {nombre: '', lema: '', telefono: '', whatsapp: '', correo: '', direccion: '', instagram: '', facebook: '', tiktok: '', resenas: ''}
+const VACIO = {nombre: '', lema: '', telefono: '', whatsapp: '', correo: '', direccion: '', instagram: '', facebook: '', tiktok: '', resenas: '', titular: '', nif: '', domicilio: '', registro: ''}
 const datos = sinFotos({...muestra, ...VACIO, ...suyo, demo: false, logo: ''})
 datos.fotos = datos.fotos.filter(Boolean)
 
@@ -31,13 +31,15 @@ const web = path.join(destino, 'web'), pon = (f, t) => fs.writeFileSync(path.joi
 fs.mkdirSync(web, {recursive: true})
 if (logo) { datos.logo = 'logo' + path.extname(logo).toLowerCase(); fs.copyFileSync(logo, path.join(web, datos.logo)) }
 for (const f of ['motor.css', 'motor.js', 'base.js', 'panel.html', 'panel.css', 'panel.js']) fs.copyFileSync(path.join(webs, f), path.join(web, f))
+const sinMuestra = t => t.replaceAll(`legal.html?web=${id}`, 'legal')
+pon('legal.html', lee(webs, 'legal.html'))
 pon('datos.js', `// Con esto empieza la web. Lo que se cambie desde el panel manda sobre esto.\nconst DATOS = ${JSON.stringify(datos, null, 2)}\n`)
-pon('_worker.js', `${base}\nconst CUAL = '${id}'\n${lee(aqui, 'servidor.js')}`)
-pon('_routes.json', JSON.stringify({version: 1, include: ['/datos.js', '/api/*'], exclude: []}))
+pon('_worker.js', `${base}\nconst CUAL = '${id}', BASE = ${JSON.stringify(datos)}\n${lee(aqui, 'servidor.js')}`)
+pon('_routes.json', JSON.stringify({version: 1, include: ['/', '/datos.js', '/robots.txt', '/sitemap.xml', '/api/*'], exclude: []}))
 pon('_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors \'self\'\n')
 const limpio = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
-pon('index.html', lee(webs, id + '.html')
-  .replace('<meta name="robots" content="noindex">', () => datos.lema ? `<meta name="description" content="${limpio(datos.lema)}">` : '')
+pon('index.html', sinMuestra(lee(webs, id + '.html'))
+  .replace('<meta name="robots" content="noindex">', '<!--ficha-->') // la pone el servidor
   .replace(/<title>.*?<\/title>/, () => `<title>${limpio(datos.nombre)}</title>`)
   .replace('<link rel="icon" href="../img/icono.svg">', () => datos.logo ? `<link rel="icon" href="${datos.logo}">` : '')
   .replace(`datos/${id}.js`, 'datos.js'))
@@ -56,13 +58,21 @@ No subas este archivo: solo se sube la carpeta «web».
 6. Vuelve a subir la carpeta «web» (Create deployment) para que coja los dos ajustes.
 7. Dominio: regístralo a nombre del cliente. En Cloudflare, añade el dominio y pon en el registrador los servidores DNS que te dé. Luego, en el proyecto, Custom domains, añádelo.
 8. Dale al cliente su dirección, la del panel (tudominio.es/panel) y la contraseña.
+9. Que rellene «Datos legales» en su panel: nombre o empresa, NIF y domicilio. La ley pide que se vean.
 
 Para cambiar la contraseña, cambia CLAVE y vuelve a subir la carpeta. Se cierran todas las sesiones.
 Si vuelves a subir la carpeta no se pierde lo que haya cambiado el cliente: eso está en el almacén.
+
+PARA QUE SALGA EN GOOGLE
+
+1. Entra en search.google.com/search-console, añade el dominio y, en Sitemaps, envía sitemap.xml.
+2. Comprueba la ficha en search.google.com/test/rich-results con la dirección de la web. Lleva el horario, el teléfono y la dirección que haya en el panel, y se actualiza sola.
+3. Ayúdale con su ficha de Google Maps en business.google.com: la abre él con su cuenta, con el mismo nombre, teléfono, dirección y horario que la web, y el enlace a la web. En un negocio de barrio es lo que más se ve.
+Google tarda de unos días a unas semanas, y nadie puede prometer en qué puesto sale.
 `)
 
 console.log(`Lista en ${path.resolve(destino)}. Los pasos y la contraseña están en LEEME.txt.`)
-const falta = [['nombre', 'el nombre'], ['lema', 'la frase de la portada'], ['telefono', 'el teléfono'], ['whatsapp', 'el WhatsApp: sin él las reservas llegan al correo'], ['correo', 'el correo'], ['direccion', 'la dirección']].filter(([k]) => !datos[k])
+const falta = [['nombre', 'el nombre'], ['lema', 'la frase de la portada'], ['telefono', 'el teléfono'], ['whatsapp', 'el WhatsApp: sin él las reservas llegan al correo'], ['correo', 'el correo'], ['direccion', 'la dirección'], ['titular', 'quién lleva el negocio, para el aviso legal'], ['nif', 'el NIF: lo pone el cliente en su panel, en «Datos legales»']].filter(([k]) => !datos[k])
 if (!suyo.tramos) falta.push(['', 'el horario: sale el de la muestra'])
 if (falta.length) console.log('Falta:\n' + falta.map(f => '- ' + f[1]).join('\n'))
 console.log(`Repasa ${({restaurante: 'el menú del día, la carta, los precios y los alérgenos', barberia: 'los servicios, los precios y el equipo', gimnasio: 'las cuotas, las clases y su horario'})[id]}, y pon las fotos. Todo se cambia desde el panel.`)

@@ -8,6 +8,8 @@ const DATOS = {
   // Conexiones: lo que se deje vacío no sale en la web
   telefono: '956 00 00 00', whatsapp: '600 000 000', correo: 'hola@gimnasioponiente.es', direccion: 'Avenida de España, 40, La Línea de la Concepción',
   instagram: 'gimnasioponiente', facebook: 'gimnasioponiente', tiktok: '', resenas: 'https://www.google.com/maps',
+  // Quién lleva el negocio: sale en el aviso legal
+  titular: '', nif: '', domicilio: '', registro: '',
   tramos: [['07:30', '22:30']], cerrado: [0],
   portada: FOTO + 'gym-interior_LNCLN1NE6K.jpg',
   fotos: [FOTO + 'weights-dumbbells_QP7WI19WFG.jpg', FOTO + 'girl-gym_00RNNUWGLM.jpg', FOTO + 'gym-weights_SRWV8BAHE6.jpg', FOTO + 'girl-kickboxing_CBZ63WHPRO.jpg', FOTO + 'girl-woman_XBU0JECP7E.jpg'],

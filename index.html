@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iván Ledesma, porfolio</title>
-<meta name="description" content="Iván Ledesma hace aplicaciones. Gira las cajas, ábrelas y usa KCALculator, Alfred, LOLBITS y OneBase en la misma web.">
-<meta property="og:title" content="Iván Ledesma, porfolio">
-<meta property="og:description" content="Cuatro aplicaciones propias que puedes ver y usar en la misma web.">
+<title>Webs para negocios de barrio, 220 €. Iván Ledesma</title>
+<meta name="description" content="Hago webs para restaurantes, barberías y gimnasios por 220 €, con tu dominio y un panel para cambiar tú los precios y las fotos. Ábrelas y pruébalas.">
+<link rel="canonical" href="https://pan23o.github.io/porfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Webs para negocios de barrio, 220 €">
+<meta property="og:description" content="Con tu dominio y un panel para cambiar tú los precios y las fotos. Ábrelas y pruébalas con el nombre de tu negocio.">
 <meta property="og:url" content="https://pan23o.github.io/porfolio/">
-<meta property="og:image" content="https://pan23o.github.io/porfolio/img/portada.jpg">
+<meta property="og:image" content="https://pan23o.github.io/porfolio/img/portada-webs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#064e2f">
 <link rel="icon" href="img/icono.svg">
@@ -20,7 +24,7 @@
 
 <header class="barra">
  <a class="yo" href="#inicio">Iván Ledesma</a>
- <nav class="partes" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#trabajo">Cómo trabajo</a><a href="#webs">Webs hechas</a></nav>
+ <nav class="partes" aria-label="Secciones"><a href="#webs">Webs</a><a href="#proyectos">Aplicaciones</a><a href="#sobre-mi">Sobre mí</a><a href="#trabajo">Cómo trabajo</a></nav>
  <nav class="apps" aria-label="Aplicaciones">
   <a class="vuelta" href="#proyectos">Volver a la estantería</a>
   <a class="k" href="#kcalculator"><i>K</i><span>KCALculator</span></a>
@@ -34,10 +38,46 @@
 <main>
 <section class="vista" id="v-inicio">
 
+ <div class="calle" id="negocios">
+  <div class="oferta">
+   <h1 tabindex="-1">Webs para negocios de barrio, 220&nbsp;€</h1>
+   <p>Soy Iván. Te la dejo puesta en internet, con tu dominio y un panel para cambiar tú los precios y las fotos.</p>
+   <div class="correo"><a class="btn sol" href="#webs">Ver las webs</a><a class="btn claro" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Escribirme por WhatsApp</a></div>
+  </div>
+  <div class="local" data-tipo="restaurante">
+   <label class="tunombre"><span>Escribe en el cartel cómo se llama tu negocio</span><input maxlength="40" autocomplete="organization" placeholder="Bar Manolo"></label>
+   <div class="toldo" aria-hidden="true"></div>
+   <a class="luna" href="webs/restaurante.html" aria-label="Entrar en la web de muestra del restaurante"><img src="img/web-restaurante.webp" alt="" width="720" height="450"><b>Entrar</b></a>
+   <div class="tipos" role="group" aria-label="Tipo de negocio"><button type="button" data-tipo="restaurante" aria-pressed="true">Restaurante</button><button type="button" data-tipo="barberia" aria-pressed="false">Barbería</button><button type="button" data-tipo="gimnasio" aria-pressed="false">Gimnasio</button></div>
+  </div>
+ </div>
+
+ <div class="hechas" id="webs">
+  <h2 tabindex="-1">Webs ya hechas, 220&nbsp;€</h2>
+  <p class="lema">Ábrelas y dale a «Editarla»: ese es el panel que tendrías tú. Los negocios de muestra son inventados.</p>
+  <ul class="escaparate">
+   <li><a class="ventana" href="webs/restaurante.html"><img src="img/web-restaurante.webp" alt="Web de muestra: restaurante" width="720" height="450" loading="lazy"></a><h3>Restaurante</h3><p>Menú del día, carta con precios y pedir mesa.</p><div><a class="btn" href="webs/restaurante.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="restaurante">La quiero</a></div></li>
+   <li><a class="ventana" href="webs/barberia.html"><img src="img/web-barberia.webp" alt="Web de muestra: barbería" width="720" height="450" loading="lazy"></a><h3>Barbería</h3><p>Lista de precios y cita con día, hora y barbero.</p><div><a class="btn" href="webs/barberia.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="barberia">La quiero</a></div></li>
+   <li><a class="ventana" href="webs/gimnasio.html"><img src="img/web-gimnasio.webp" alt="Web de muestra: gimnasio" width="720" height="450" loading="lazy"></a><h3>Gimnasio</h3><p>Precios, horario de clases y apuntarse a la que quieras.</p><div><a class="btn" href="webs/gimnasio.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="gimnasio">La quiero</a></div></li>
+  </ul>
+  <div class="incluye"><h3>Qué va en los 220&nbsp;€</h3><ul>
+   <li><b>Tu panel</b>Entras con tu contraseña y cambias precios, fotos, textos, colores y horario cuando quieras.</li>
+   <li><b>Tu dominio</b>Una dirección tuya, como barmanolo.es, el primer año.</li>
+   <li><b>El alojamiento</b>La web se queda puesta en internet, y me encargo yo de subirla.</li>
+   <li><b>Tus contactos</b>Teléfono para llamarte, WhatsApp, correo, mapa y redes.</li></ul>
+   <p>Desde el segundo año, el dominio y el alojamiento son 30&nbsp;€ al año.</p></div>
+ </div>
+
+ <div class="clientes" id="opiniones" hidden>
+  <h2 tabindex="-1">Lo que dicen mis clientes</h2>
+  <p class="nota-media"></p>
+  <ul class="resenas"></ul>
+ </div>
+
  <div class="tienda" id="proyectos">
   <div class="hola">
-   <h1 tabindex="-1">Soy Iván. Esta estantería la he llenado yo.</h1>
-   <p>En mis prácticas reponía un supermercado. Ahora hago aplicaciones. Coge una caja, gírala y ábrela. <a href="#contacto">O pídeme la tuya</a></p>
+   <h2 tabindex="-1">Esta estantería la he llenado yo</h2>
+   <p>En mis prácticas reponía un supermercado. Ahora hago también aplicaciones. Coge una caja, gírala y ábrela. <a href="#contacto">O pídeme la tuya</a></p>
   </div>
   <ul class="estante">
   <li class="hueco k">
@@ -122,29 +162,6 @@
   </div>
  </div>
 
- <div class="hechas" id="webs">
-  <h2 tabindex="-1">Webs ya hechas, 220&nbsp;€</h2>
-  <p class="lema">Ábrelas y dale a «Editarla»: ese es el panel que tendrías tú. Los negocios de muestra son inventados.</p>
-  <label class="campo tunombre"><span>Escribe el nombre de tu negocio y ábrelas con él puesto</span><input maxlength="40" autocomplete="organization" placeholder="Barbería Loli"></label>
-  <ul class="escaparate">
-   <li><a class="ventana" href="webs/restaurante.html"><img src="img/web-restaurante.webp" alt="Web de muestra: restaurante" width="720" height="450" loading="lazy"></a><h3>Restaurante</h3><p>Menú del día, carta con precios y pedir mesa.</p><div><a class="btn" href="webs/restaurante.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="restaurante">La quiero</a></div></li>
-   <li><a class="ventana" href="webs/barberia.html"><img src="img/web-barberia.webp" alt="Web de muestra: barbería" width="720" height="450" loading="lazy"></a><h3>Barbería</h3><p>Lista de precios y cita con día, hora y barbero.</p><div><a class="btn" href="webs/barberia.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="barberia">La quiero</a></div></li>
-   <li><a class="ventana" href="webs/gimnasio.html"><img src="img/web-gimnasio.webp" alt="Web de muestra: gimnasio" width="720" height="450" loading="lazy"></a><h3>Gimnasio</h3><p>Precios, horario de clases y apuntarse a la que quieras.</p><div><a class="btn" href="webs/gimnasio.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="gimnasio">La quiero</a></div></li>
-  </ul>
-  <div class="incluye"><h3>Qué va en los 220&nbsp;€</h3><ul>
-   <li><b>Tu panel</b>Entras con tu contraseña y cambias precios, fotos, textos, colores y horario cuando quieras.</li>
-   <li><b>Tu dominio</b>Una dirección tuya, como barmanolo.es, el primer año.</li>
-   <li><b>El alojamiento</b>La web se queda puesta en internet, y me encargo yo de subirla.</li>
-   <li><b>Tus contactos</b>Teléfono para llamarte, WhatsApp, correo, mapa y redes.</li></ul>
-   <p>Desde el segundo año, el dominio y el alojamiento son 30&nbsp;€ al año.</p></div>
- </div>
-
- <div class="clientes" id="opiniones" hidden>
-  <h2 tabindex="-1">Lo que dicen mis clientes</h2>
-  <p class="nota-media"></p>
-  <ul class="resenas"></ul>
- </div>
-
  <div class="cobro" id="contacto">
   <h2 tabindex="-1">¿Qué te pongo?</h2>
   <p class="lema">Elige lo que necesitas y te sale el tique con el precio. Me lo mandas por WhatsApp y te contesto.</p>
@@ -185,7 +202,7 @@
      <label class="campo"><span id="mensaje-nombre">¿Algo más?</span><textarea name="mensaje" rows="2" maxlength="1000"></textarea></label>
      <label class="permiso"><input type="checkbox" name="permiso"><span>Te doy permiso para enseñar el trabajo, con el nombre y el logo de mi negocio, en tu porfolio y en tus redes. Nunca datos privados.</span></label>
      <input name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-     <p class="ayuda baja">Tus datos solo los uso para contestarte. Al enviar el tique me llega también una copia por correo, con FormSubmit.</p>
+     <p class="ayuda baja">Tus datos solo los uso para contestarte. Al enviar el tique me llega también una copia por correo, con FormSubmit. <a href="legal.html" target="_blank">Privacidad</a></p>
     </fieldset>
     <p id="fallo" role="alert"></p>
     <div class="botones"><button type="button" class="btn claro" id="atras" hidden>Atrás</button><button type="submit" class="btn" id="sigue">Siguiente</button></div>
@@ -211,6 +228,7 @@
   <div class="directo"><b>¿Prefieres hablarme directamente?</b>
    <div class="correo"><a class="btn" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20tu%20web" target="_blank" rel="noopener">Escribirme por WhatsApp</a><a class="btn claro" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme un correo</a><button class="btn claro" id="copiar">Copiar mi correo</button><a class="btn claro" href="https://github.com/pan23o" target="_blank" rel="noopener">Ver mi GitHub</a></div></div>
   <small>LOLBITS es un proyecto independiente, sin respaldo ni patrocinio de Riot Games. League of Legends y su arte pertenecen a Riot Games. Las fichas y portadas de anime de la muestra vienen de AniList y pertenecen a sus autores. OneBase usa la API de TMDB, pero no está avalado ni certificado por TMDB.</small>
+  <p class="legal"><a href="legal.html">Aviso legal y privacidad</a></p>
  </div>
 </section>
 

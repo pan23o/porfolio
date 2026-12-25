@@ -43,7 +43,7 @@ const aplica = () => {
   for (const [k, v] of Object.entries({c: DATOS.c, c2: DATOS.c2, p: DATOS.p, s: sobre(DATOS.c), s2: sobre(DATOS.c2), t: sobre(DATOS.p), ft: `"${t}"`, fx: `"${x}"`, fw: w, fl: l})) e.setProperty('--' + k, v)
   $$('[data-d]').forEach(n => n.textContent = DATOS[n.dataset.d])
   $$('[data-t]').forEach(n => { if (DATOS.textos?.[n.dataset.t] !== undefined) n.textContent = DATOS.textos[n.dataset.t] })
-  document.title = DATOS.nombre
+  document.title = tituloDe(DATOS)
   $$('.hoy-abre').forEach(n => n.textContent = hoyAbre())
   $$('.logo').forEach(caja => {
     if (DATOS.logo) { const i = new Image(); i.src = DATOS.logo; i.alt = DATOS.nombre; caja.replaceChildren(i) }
