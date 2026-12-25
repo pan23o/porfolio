@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" data-id="cafeteria" data-nombre="La Miga" data-color="#f49ab4">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>La Miga</title><link rel="icon" href="../img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400..800&family=Archivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="muestra.css">
+<style>
+:root{--papel:var(--c);--tinta:var(--s);--ficha:#fff;--radio:16px;--choco:#4b2618}
+body{font:500 17px/1.5 Outfit,system-ui,sans-serif}
+h1,h2{font-family:Shrikhand,cursive;font-weight:400;line-height:1}
+.mostrador{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1240px;min-height:calc(100svh - 70px);margin:auto;padding:32px 18px}
+h1{font-size:calc(clamp(4.2rem,11.5vw,10rem)*var(--n));line-height:.95;margin:10px 0 16px -.03em}.mostrador p{font-size:1.25rem;max-width:22em}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border-radius:18px;background:var(--choco);color:#fff;font-weight:700;text-decoration:none;margin-top:22px;transition:transform .15s}.b:hover{transform:scale(1.04)}
+/* La caja se va llenando con lo que tocas */
+.caja{position:relative;padding:clamp(12px,2vw,22px);border-radius:22px;background:#fff;box-shadow:0 22px 0 -6px #0002}.caja:after{content:"";position:absolute;inset:auto 0 100%;height:44px;background:#fff;opacity:.75;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.huecos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.huecos button,.huecos span{aspect-ratio:1;border-radius:14px;background:#f2ece7;display:grid;place-items:center;padding:8%}.huecos svg{width:100%;animation:cae .35s cubic-bezier(.2,.9,.3,1.4)}@keyframes cae{from{transform:translateY(-60px) rotate(-20deg);opacity:0}}.huecos button:hover{background:#e9ded5}
+.caja p{display:flex;justify-content:space-between;gap:10px;margin:14px 4px 2px;font-weight:700;color:#4b2618}
+.vitrina{background:#fff;color:var(--choco);--foco:#4b2618;padding:clamp(50px,7vw,90px) 18px}.in{max-width:1240px;margin:auto}h2{font-size:clamp(2.6rem,6.4vw,5rem)}
+.bollos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:26px}.bollos button{display:grid;justify-items:center;gap:4px;padding:16px 8px 18px;border-radius:20px;background:#f8f1ec;color:inherit;transition:background .2s,transform .2s}.bollos svg{width:78%;transition:transform .25s cubic-bezier(.2,.9,.3,1.5)}.bollos button:hover svg{transform:translateY(-8px) rotate(6deg)}.bollos button:active{transform:scale(.96)}.bollos b{font-weight:700;line-height:1.15;text-align:center}
+.recoge{padding:clamp(50px,7vw,90px) 18px}.recoge .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px)}.recoge .horas,.recoge .dias{color:#4b2618}.recoge .horas{margin:12px 0 6px}.recoge :is(.dias,.horas) button[aria-pressed=true]{background:var(--choco);color:#fff}.recoge .b{margin-top:6px}.cafes li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:2px solid;font-weight:650}.recoge h2{margin-bottom:18px}
+footer{padding:40px 18px;background:var(--choco);color:#fff;text-align:center}footer b{display:block;font:400 2rem Shrikhand,cursive}
+@media(max-width:860px){.mostrador,.recoge .in{grid-template-columns:minmax(0,1fr)}.mostrador{padding-top:24px;gap:64px}.bollos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="mostrador"><div><img data-logo alt="" hidden><h1 data-n>La Miga</h1><p>Pan y bollería del día. Llena tu caja, elige la hora y te la guardamos caliente.</p><a class="b" href="#vitrina">Llenar mi caja</a></div><div class="caja"><div class="huecos"></div><p role="status"><span></span><span></span></p></div></header>
+<main>
+<section class="vitrina" id="vitrina"><div class="in"><h2>Lo de esta mañana</h2><div class="bollos"></div></div></section>
+<section class="recoge"><div class="in"><div><h2>¿A qué hora?</h2><div class="cuando"></div><p class="falta" role="alert"></p><button type="button" class="b" id="ok">Encargar la caja</button></div><div><h2>Y un café</h2><ul class="cafes"><li>Solo o cortado<span>1,30 €</span></li><li>Con leche<span>1,50 €</span></li><li>Mollete con jamón<span>3,20 €</span></li><li>Tostada con tomate<span>2,20 €</span></li><li>Zumo de naranja<span>2,80 €</span></li></ul></div></div></section>
+</main>
+<footer><b data-n>La Miga</b>Avenida de la Libertad, 17. Todos los días, de 7:00 a 14:00 y de 17:00 a 20:30</footer>
+<script src="muestra.js"></script>
+<script>
+const BOLLOS = {
+  cruasan: ['Cruasán', 1.4, '<path fill="#d98a3a" d="M10 68Q8 30 50 26T90 68Q84 80 74 72 66 54 50 54T26 72Q16 80 10 68Z"/><path fill="none" stroke="#9c5520" stroke-width="4" stroke-linecap="round" d="M34 32L38 54M50 27V52M66 32L62 54M19 46L30 62M81 46L70 62"/>'],
+  donut: ['Dónut rosa', 1.5, '<circle cx="50" cy="52" r="38" fill="#d9964e"/><path fill="#f178a0" d="M50 14A36 36 0 0 1 86 52Q80 64 72 56T56 76 38 74 18 62 14 50A36 36 0 0 1 50 14Z"/><circle cx="50" cy="51" r="12" fill="#f8f1ec"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M30 34L35 30M62 26L68 29M74 46L75 52M27 52L31 56M46 24L41 23"/>'],
+  palmera: ['Palmera de chocolate', 1.8, '<path fill="#5a2d1a" d="M50 88Q42 66 24 68 6 66 8 42 12 16 34 18 48 20 50 38 52 20 66 18 88 16 92 42 94 66 76 68 58 66 50 88Z"/><path fill="none" stroke="#8a4c2d" stroke-width="5" stroke-linecap="round" d="M32 54Q20 54 20 42T34 32 40 48M68 54Q80 54 80 42T66 32 60 48"/>'],
+  magdalena: ['Magdalena', 1.1, '<path fill="#f0c04f" d="M28 54H72L66 88H34Z"/><path stroke="#cf9a2b" stroke-width="3" d="M38 56L41 86M50 56V86M62 56L59 86"/><path fill="#d98a3a" d="M18 54Q16 40 28 38 32 16 52 18 72 16 74 38 86 42 82 54 66 62 50 58T18 54Z"/>'],
+  napolitana: ['Napolitana', 1.6, '<rect x="14" y="28" width="72" height="46" rx="14" fill="#d98a3a"/><path stroke="#5a2d1a" stroke-width="6" stroke-linecap="round" d="M26 40L36 62M42 38L52 64M58 38L68 62M73 40L78 52"/>'],
+  pan: ['Pan de pueblo', 2.4, '<ellipse cx="50" cy="54" rx="42" ry="31" fill="#b9743a"/><path fill="none" stroke="#f3dcb8" stroke-width="5" stroke-linecap="round" d="M26 48Q38 36 48 34M34 62Q50 46 66 42M50 72Q64 60 76 54"/>']
+}
+const dibujo = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${BOLLOS[k][2]}</svg>`
+const caja = ['cruasan', 'donut', 'palmera'], CABEN = 9
+const pinta = nuevo => {
+  $('.huecos').replaceChildren(...Array.from({length: CABEN}, (_, i) => {
+    const k = caja[i], e = crea(k ? 'button' : 'span')
+    if (k) { e.type = 'button'; e.innerHTML = dibujo(k); e.setAttribute('aria-label', `Quitar ${BOLLOS[k][0].toLowerCase()}`); e.onclick = () => { caja.splice(i, 1); pinta() }; if (i !== nuevo) e.firstChild.style.animation = 'none' }
+    return e
+  }))
+  const [a, b] = $$('.caja p span')
+  a.textContent = caja.length === CABEN ? 'Caja llena' : caja.length ? `${caja.length} de ${CABEN}. Toca uno para quitarlo` : 'La caja está vacía'
+  b.textContent = euros(Math.round(caja.reduce((s, k) => s + BOLLOS[k][1], 0) * 100) / 100)
+}
+$('.bollos').append(...Object.entries(BOLLOS).map(([k, [n, p]]) => {
+  const b = crea('button')
+  b.type = 'button'; b.innerHTML = dibujo(k); b.append(crea('b', n), crea('span', euros(p)))
+  b.setAttribute('aria-label', `Añadir ${n.toLowerCase()}, ${euros(p)}`)
+  b.onclick = () => { if (caja.length < CABEN) { caja.push(k); pinta(caja.length - 1); b.lastChild.textContent = `${caja.filter(x => x === k).length} en la caja` } }
+  return b
+}))
+pinta()
+const cuando = citas($('.cuando'), ['8:00', '9:00', '10:00', '11:00', '12:30', '17:30', '18:30', '19:30'], [])
+$('#ok').onclick = () => {
+  const c = cuando(), junta = {}
+  $('.falta').textContent = !caja.length ? 'La caja está vacía.' : c ? '' : 'Elige una hora.'
+  if (!c || !caja.length) return
+  caja.forEach(k => junta[k] = (junta[k] || 0) + 1)
+  pide(['Hola, guardadme una caja con:', ...Object.entries(junta).map(([k, n]) => `${n} × ${BOLLOS[k][0].toLowerCase()}`), `Total: ${$$('.caja p span')[1].textContent}`, `La recojo el ${c}.`])
+}
+</script>
+</body>
+</html>

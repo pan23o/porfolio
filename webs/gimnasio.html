@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" data-id="gimnasio" data-nombre="Hierro" data-color="#ffce1f">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Hierro</title><link rel="icon" href="../img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,500..900&family=Hanken+Grotesk:wght@400..800&family=Archivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="muestra.css">
+<style>
+:root{--papel:#2a3038;--tinta:#fff;--ficha:#3a424d;--radio:8px;--foco:#fff}
+body{font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders","Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.86;letter-spacing:-.01em}
+.sala{min-height:calc(100svh - 76px);display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(120% 90% at 50% 110%,#4a5563,#2a3038 60%);overflow:hidden}
+.sup{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,40px);font-weight:700}.sup a{margin-left:auto;min-height:44px;display:grid;place-items:center}
+.sala h1{align-self:center;text-align:center;font-size:calc(clamp(6.5rem,31vw,30rem)*var(--n));color:var(--tinta);padding:0 10px;transition:letter-spacing .4s}
+.barra{position:relative;margin-top:calc(clamp(6rem,17vw,16rem)*-1);height:clamp(170px,27vw,330px)}.barra svg{position:absolute;inset:0;width:100%;height:100%}
+.barra .disco{animation:cae .4s cubic-bezier(.2,.9,.3,1.3)}@keyframes cae{from{transform:translateY(-120px);opacity:0}}
+.carga{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:18px 16px 40px}.carga p{flex-basis:100%;text-align:center;font-size:1.15rem}.carga output{font:900 2.6rem/1 "Big Shoulders",Impact,sans-serif}
+.carga button{width:64px;height:64px;border-radius:50%;background:var(--d);color:var(--l,#fff);font-weight:800;font-size:1.15rem;box-shadow:inset 0 0 0 5px #0003;transition:transform .15s}.carga button:hover{transform:translateY(-4px)}.carga .vacia{width:auto;border-radius:12px;padding:0 18px;height:52px;background:var(--ficha);font-size:16px;box-shadow:none}
+.zona{max-width:1160px;margin:auto;padding:clamp(56px,8vw,110px) 18px 0}h2{font-size:clamp(3.4rem,9vw,7.4rem);margin-bottom:26px}
+.semana{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}.semana button{flex:1 0 auto;min-height:50px;padding:0 18px;border-radius:8px;font-weight:700}.semana [aria-pressed=true]{background:#fff;color:#1c2127}
+.clases li{display:grid;grid-template-columns:92px 1fr auto;gap:4px 18px;align-items:center;padding:16px 0;border-top:1px solid #56606d}.clases time{font:800 2rem/1 "Big Shoulders",Impact,sans-serif}.clases b{font-size:1.2rem}.clases span{font-size:15.5px;opacity:.85}.clases button{min-height:48px;padding:0 20px;border-radius:8px;background:var(--c);color:var(--s);font-weight:750}.clases [aria-pressed=true]{background:#fff;color:#1c2127}.clases button:disabled{background:var(--ficha);color:#fff;opacity:.6;cursor:not-allowed}
+.modo{display:inline-flex;padding:5px;border-radius:12px;background:#1c2127;margin-bottom:22px}.modo button{min-height:46px;padding:0 20px;border-radius:8px;font-weight:700}.modo [aria-pressed=true]{background:#fff;color:#1c2127}
+.cuotas{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;align-items:end}.cuotas li{padding:26px 24px;border-radius:14px;background:var(--ficha);display:grid;gap:10px}.cuotas li:nth-child(2){background:var(--c);color:var(--s);padding-block:44px}.cuotas h3{font-size:2.3rem}.cuotas strong{font:900 4.6rem/.9 "Big Shoulders",Impact,sans-serif}.cuotas small{font-size:16px}.cuotas button{min-height:52px;border-radius:8px;background:#1c2127;color:#fff;font-weight:750;margin-top:8px}
+footer{margin-top:90px;padding:40px 18px;background:#1c2127;text-align:center}
+@media(max-width:760px){.cuotas{grid-template-columns:minmax(0,1fr)}.clases li{grid-template-columns:70px 1fr auto;gap:2px 12px}.clases time{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header class="sala"><div class="sup"><img data-logo alt="" hidden><span>Abierto de 6:00 a 23:00</span><a href="#cuotas">Ver cuotas</a></div><h1 data-n>Hierro</h1><div><div class="barra"><svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-600" y="157" width="2400" height="16" rx="8" fill="#c8d0d8"/><rect x="330" y="150" width="20" height="30" fill="#8c97a3"/><rect x="850" y="150" width="20" height="30" fill="#8c97a3"/><g id="discos"></g></svg></div><div class="carga"><p>Carga la barra: <output>60 kg</output></p></div></div></header>
+<main>
+<section class="zona"><h2>Las clases</h2><div class="semana" role="group" aria-label="Día"></div><ul class="clases"></ul></section>
+<section class="zona" id="cuotas"><h2>Lo que cuesta</h2><div class="modo" role="group" aria-label="Forma de pago"><button type="button" aria-pressed="true">Mes a mes</button><button type="button" aria-pressed="false">Año entero</button></div><ul class="cuotas"></ul></section>
+</main>
+<footer><b data-n>Hierro</b>, Avenida de España, 40. La primera clase no se paga.</footer>
+<script src="muestra.js"></script>
+<script>
+const DISCOS = {25: ['#d8332a', 300, 34], 20: ['#2f6fd0', 300, 30], 15: ['#f2c230', 262, 26, '#1c2127'], 10: ['#2f9a57', 218, 24]}
+let puestos = [20]
+const barra = nuevo => {
+  let x = 0
+  $('#discos').innerHTML = puestos.map((k, i) => {
+    const [c, h, w] = DISCOS[k], a = 326 - x - w, b = 874 + x
+    x += w + 3
+    return `<g${nuevo && i === puestos.length - 1 ? ' class="disco"' : ''}>${[a, b].map(l => `<rect x="${l}" y="${165 - h / 2}" width="${w}" height="${h}" rx="8" fill="${c}"/><rect x="${l + w * .3}" y="${165 - h / 2 + 14}" width="${w * .16}" height="${h - 28}" rx="2" fill="#fff" opacity=".28"/>`).join('')}</g>`
+  }).join('')
+  $('output').textContent = `${20 + puestos.reduce((a, k) => a + k * 2, 0)} kg`
+}
+Object.entries(DISCOS).reverse().forEach(([k, [c, , , l]]) => {
+  const b = crea('button', k)
+  b.type = 'button'; b.style.setProperty('--d', c); if (l) b.style.setProperty('--l', l)
+  b.setAttribute('aria-label', `Poner un disco de ${k} kilos a cada lado`)
+  b.onclick = () => { if (puestos.length < 8) { puestos.push(+k); puestos.sort((x, y) => y - x); barra(true) } }
+  $('.carga').append(b)
+})
+const vacia = crea('button', 'Vaciar', 'vacia'); vacia.type = 'button'; vacia.onclick = () => { puestos = []; barra() }; $('.carga').append(vacia)
+barra()
+const CLASES = [['7:00', 'Fuerza', 'Con Marta', 4], ['10:00', 'Espalda sana', 'Con Luis', 9], ['18:00', 'Ciclo', 'Con Sara', 0], ['19:00', 'Halterofilia', 'Con Marta', 6], ['20:15', 'Boxeo', 'Con Dani', 2]]
+const dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'], apuntado = new Set()
+const semana = d => {
+  $$('.semana button').forEach((b, i) => b.setAttribute('aria-pressed', i === d))
+  $('.clases').replaceChildren(...CLASES.filter((_, i) => (i + d) % 4 !== 3).map(([h, n, quien, libres], i) => {
+    const li = crea('li'), t = crea('div'), clave = `${dias[d]} a las ${h}, ${n}`, quedan = (libres + d * 3) % 10, b = crea('button')
+    const pone = () => { b.textContent = !quedan ? 'Llena' : apuntado.has(clave) ? 'Apuntado' : 'Me apunto'; b.setAttribute('aria-pressed', apuntado.has(clave)) }
+    b.type = 'button'; b.disabled = !quedan
+    b.onclick = () => { apuntado.has(clave) ? apuntado.delete(clave) : apuntado.add(clave); pone(); if (apuntado.has(clave)) pide(['Hola, apúntame a:', clave + '.']) }
+    pone()
+    t.append(crea('b', n), document.createElement('br'), crea('span', `${quien}. ${quedan ? `Quedan ${quedan}` : 'Sin sitio'}`))
+    li.append(crea('time', h), t, b)
+    return li
+  }))
+}
+$('.semana').append(...dias.map((d, i) => { const b = crea('button', d); b.type = 'button'; b.onclick = () => semana(i); return b }))
+semana(0)
+const cuotas = anual => {
+  $$('.modo button').forEach((b, i) => b.setAttribute('aria-pressed', !!i === anual))
+  $('.cuotas').replaceChildren(...[['Mañanas', 'Sala de 6:00 a 15:00', 24], ['Todo', 'Sala y clases, a cualquier hora', 36], ['Fin de semana', 'Sala, sábados y domingos', 18]].map(([n, d, p]) => {
+    const li = crea('li'), b = crea('button', 'Empezar'), precio = anual ? p * 10 : p
+    b.type = 'button'
+    b.onclick = () => pide(['Hola, quiero apuntarme.', `Cuota: ${n}, ${euros(precio)} ${anual ? 'al año' : 'al mes'}.`])
+    li.append(crea('h3', n), crea('span', d), crea('strong', euros(precio)), crea('small', anual ? 'al año, pagas diez meses' : 'al mes, sin permanencia'), b)
+    return li
+  }))
+}
+$$('.modo button').forEach((b, i) => b.onclick = () => cuotas(!!i))
+cuotas(false)
+</script>
+</body>
+</html>

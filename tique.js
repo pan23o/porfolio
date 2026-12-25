@@ -12,7 +12,19 @@ const COSAS = {
   pc: ['Programa de Windows', 'Para el ordenador', 420],
   ia: ['Asistente o automatismo', 'Que haga tareas solo', 350],
   otra: ['Otra cosa', 'Me la cuentas y te digo', 0],
-  hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null]
+  hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null],
+  lista: ['Web ya hecha', 'Eliges una de las ocho y la pongo con tu marca', 90]
+}
+// Las webs de muestra están en webs/<clave>.html y su foto en img/web-<clave>.webp
+const PLANTILLAS = {
+  bar: ['Bar de tapas', 'Alegre'],
+  restaurante: ['Restaurante', 'De toda la vida'],
+  cafeteria: ['Cafetería o panadería', 'Dulce'],
+  fruteria: ['Frutería o tienda de barrio', 'De mercado'],
+  barberia: ['Peluquería o barbería', 'Atrevida'],
+  ropa: ['Tienda de ropa', 'Limpia'],
+  estetica: ['Estética y masaje', 'Elegante'],
+  gimnasio: ['Gimnasio', 'Oscura y con fuerza']
 }
 const EXTRAS = {
   cuentas: ['Cuentas de usuario', 90],
@@ -35,7 +47,7 @@ const PLAZOS = {
   ya: ['Lo antes posible', 40]
 }
 const USOS = ['Conseguir clientes', 'Vender', 'Dar citas o reservas', 'Enseñar mi trabajo', 'Organizarme por dentro', 'Otra cosa']
-const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido'}
+const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido', retro: 'Retro', natural: 'Natural'}
 const COLORES = {'#0a7a4a': 'Verde', '#1457d9': 'Azul', '#d3222f': 'Rojo', '#ff7a3d': 'Naranja', '#ffd93b': 'Amarillo', '#e35d9b': 'Rosa', '#6b3fd4': 'Morado', '#17141c': 'Negro'}
 const TENGO = ['Fotos', 'Textos', 'Dominio', 'Una web antigua']
 
@@ -52,7 +64,7 @@ const reparto = p => {
   return [parte(uno, p.primero), parte(p.total - uno, 100 - p.primero)]
 }
 const lineas = p => [
-  p.cosa && [COSAS[p.cosa][0], p.hablar ? '' : p.base ? euros(p.base) : 'a medida'],
+  p.cosa && [COSAS[p.cosa][0] + (p.plantilla ? `: ${PLANTILLAS[p.plantilla][0].toLowerCase()}` : ''), p.hablar ? '' : p.base ? euros(p.base) : 'a medida'],
   ...p.extras.map(e => [EXTRAS[e][0], euros(p.precios?.[e] ?? EXTRAS[e][1])]),
   p.prisa && [`Prisa (${PLAZOS[p.plazo][0].toLowerCase()})`, euros(p.prisa)]
 ].filter(Boolean)
@@ -61,7 +73,7 @@ const datos = p => [
   p.sector && ['A qué se dedica', p.sector],
   p.uso && ['Para', p.uso],
   p.estilo && ['Estilo', p.estilo],
-  p.estilo && ['Colores', [p.color, p.segundo].filter(Boolean).map(c => COLORES[c] ? `${COLORES[c]} (${c})` : c).join(' y ')],
+  p.logotipo && ['Colores', [p.color, p.segundo].filter(Boolean).map(c => COLORES[c] ? `${COLORES[c]} (${c})` : c).join(' y ')],
   p.logotipo && ['Logo', p.logotipo],
   p.gusta && ['Le gusta', p.gusta],
   p.tengo.length && ['Ya tiene', p.tengo.join(', ')],
@@ -164,10 +176,10 @@ const codigo = (p, numero, hoy) => {
   const ex = Object.keys(EXTRAS), marcas = marca(ex, p.extras), b = [Object.keys(COSAS).indexOf(p.cosa), dia >> 8, dia & 255, n >> 8, n & 255, lugar(VIAS, p.via)]
   if (!p.hablar) {
     b.push(p.base / 5, lugar(USOS, p.uso), lugar(Object.values(ESTILOS), p.estilo), lugar(LOGOS, p.logotipo), marcas >> 8, marcas & 255, marca(TENGO, p.tengo),
-      lugar(Object.keys(PLAZOS), p.plazo), PLAZOS[p.plazo][1], lugar(PAGOS, p.pago), p.primero, p.permiso ? 1 : 0, ...trio(p.color), p.segundo ? 1 : 0, ...(p.segundo ? trio(p.segundo) : []), ...ex.filter(e => p.extras.includes(e)).map(e => EXTRAS[e][1] / 5))
+      lugar(Object.keys(PLAZOS), p.plazo), PLAZOS[p.plazo][1], lugar(PAGOS, p.pago), p.primero, p.permiso ? 1 : 0, lugar(Object.keys(PLANTILLAS), p.plantilla), ...trio(p.color), p.segundo ? 1 : 0, ...(p.segundo ? trio(p.segundo) : []), ...ex.filter(e => p.extras.includes(e)).map(e => EXTRAS[e][1] / 5))
   }
   b.push(...new TextEncoder().encode(`${p.nombre}\n${p.negocio}`))
-  return btoa(String.fromCharCode(...b)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '') + '.2'
+  return btoa(String.fromCharCode(...b)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '') + '.3'
 }
 const deCodigo = t => {
   const b = Uint8Array.from(atob(t.slice(0, -2).replaceAll('-', '+').replaceAll('_', '/')), l => l.charCodeAt(0))
@@ -182,7 +194,8 @@ const deCodigo = t => {
     const marcas = saca() * 256 + saca(), tengo = saca()
     p.plazo = Object.keys(PLAZOS)[saca() - 1]
     const recargo = saca()
-    if (t.endsWith('.2')) { p.pago = PAGOS[saca() - 1]; p.primero = saca(); p.permiso = !!saca() }
+    if (!t.endsWith('.1')) { p.pago = PAGOS[saca() - 1]; p.primero = saca(); p.permiso = !!saca() }
+    if (t.endsWith('.3')) p.plantilla = Object.keys(PLANTILLAS)[saca() - 1]
     p.color = color()
     if (saca()) p.segundo = color()
     p.extras = Object.keys(EXTRAS).filter((_, j) => marcas >> j & 1)
@@ -201,7 +214,7 @@ const deCodigo = t => {
 // Los primeros enlaces llevaban el tique entero comprimido; se siguen pudiendo abrir.
 const pasa = (datos, via) => new Response(new Blob([datos]).stream().pipeThrough(via)).arrayBuffer()
 const abreTique = async t => {
-  if (/\.[12]$/.test(t)) return deCodigo(t)
+  if (/\.[1-3]$/.test(t)) return deCodigo(t)
   const b = Uint8Array.from(atob(t.replaceAll('-', '+').replaceAll('_', '/')), l => l.charCodeAt(0))
   return JSON.parse(new TextDecoder().decode(await pasa(b, new DecompressionStream('deflate-raw'))))
 }

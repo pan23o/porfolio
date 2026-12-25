@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¿Qué te ha parecido? Iván Ledesma</title>
+<meta property="og:title" content="¿Qué te ha parecido?">
+<meta property="og:description" content="Ponle estrellas al trabajo de Iván. Se tarda diez segundos.">
+<link rel="icon" href="img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;padding:24px 16px;background:#0a7a4a;color:#17141c;font:17px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;display:grid;place-items:center}
+form{width:min(560px,100%);padding:clamp(24px,6vw,46px);border-radius:24px;background:#fff}
+h1{margin:0 0 6px;font-size:clamp(2rem,8vw,3.2rem);font-weight:850;font-stretch:115%;letter-spacing:-.035em;line-height:1;text-wrap:balance}p{margin:0}
+fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;font-weight:700}
+.estrellas{display:flex;margin:4px 0 0 -6px}.estrellas label{position:relative;flex:0 1 84px;cursor:pointer}.estrellas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.estrellas svg{display:block;width:100%;fill:#dbe3de;transition:fill .15s,transform .2s cubic-bezier(.2,.9,.3,1.6)}.estrellas .si svg{fill:#ffc21a}.estrellas label:hover svg{transform:scale(1.12) rotate(-6deg)}.estrellas input:focus-visible+svg{outline:3px solid #0a7a4a;border-radius:12px}
+#dice{min-height:1.6em;font-weight:750}
+.campo{display:grid;gap:6px;margin-top:18px;font-weight:700}.campo :is(input,textarea){width:100%;min-height:50px;padding:12px 14px;border:2px solid #7b8780;border-radius:12px;font:500 17px/1.4 Archivo,sans-serif;resize:vertical}.campo :is(input,textarea):focus{border-color:#0a7a4a;outline:3px solid #0a7a4a40}
+button{width:100%;min-height:58px;margin-top:22px;border:0;border-radius:14px;background:#0a7a4a;color:#fff;font:750 18px Archivo,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid #17141c;outline-offset:3px}
+#fallo{min-height:1.5em;margin-top:12px;color:#b3261e;font-weight:700}small{display:block;font-size:15px;color:#46524b;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<form novalidate>
+ <h1>¿Qué te ha parecido?</h1><p id="cual">Ponle estrellas a mi trabajo.</p>
+ <fieldset><legend>Tus estrellas</legend><div class="estrellas"></div><p id="dice" role="status"></p></fieldset>
+ <label class="campo"><span>Cuéntalo con tus palabras (si quieres)</span><textarea name="comentario" rows="3" maxlength="400"></textarea></label>
+ <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="given-name" maxlength="40"></label>
+ <label class="campo" id="pide-negocio"><span>Tu negocio</span><input name="negocio" autocomplete="organization" maxlength="60"></label>
+ <p id="fallo" role="alert"></p>
+ <button type="submit">Enviarla por WhatsApp</button>
+ <small>Al enviarla me dejas publicarla en mi porfolio con tu nombre y el de tu negocio. La pongo tal como la escribas.</small>
+</form>
+<script src="tique.js"></script>
+<script>
+const f = document.querySelector('form'), DICE = ['', 'Mal', 'Regular', 'Bien', 'Muy bien', 'Perfecto']
+const caja = document.querySelector('.estrellas')
+caja.innerHTML = [1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="estrellas" value="${n}" aria-label="${n} ${n === 1 ? 'estrella' : 'estrellas'}"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="currentColor" stroke-width="0" d="M50 9L62 37 92 40 69 60 76 90 50 74 24 90 31 60 8 40 38 37Z"/></svg></label>`).join('')
+let negocio = ''
+try { negocio = decodeURIComponent(location.hash.slice(1)).slice(0, 60).trim() } catch { /* se lo pregunto */ }
+if (negocio) {
+  f.negocio.value = negocio
+  document.querySelector('#pide-negocio').hidden = true
+  document.querySelector('#pide-negocio').style.display = 'none'
+  document.querySelector('#cual').textContent = `Ponle estrellas a lo que hice para ${negocio}.`
+}
+f.oninput = () => {
+  const n = +f.estrellas.value
+  ;[...caja.children].forEach((e, i) => e.className = i < n ? 'si' : '')
+  document.querySelector('#dice').textContent = DICE[n] || ''
+  document.querySelector('#fallo').textContent = ''
+}
+f.onsubmit = e => {
+  e.preventDefault()
+  const n = +f.estrellas.value, quien = f.nombre.value.trim(), de = f.negocio.value.trim(), que = f.comentario.value.trim()
+  const mal = !n ? 'Elige de 1 a 5 estrellas.' : !quien ? 'Escribe tu nombre.' : !de ? 'Escribe el nombre de tu negocio.' : ''
+  document.querySelector('#fallo').textContent = mal
+  if (mal) { (!n ? f.estrellas[0] : !quien ? f.nombre : f.negocio).focus(); return }
+  const t = [`Hola Iván, te dejo mi opinión de lo que hiciste para ${de}:`, `${'★'.repeat(n)}${'☆'.repeat(5 - n)} (${n} de 5)`, que && `«${que}»`, `Puedes publicarla en tu porfolio. ${quien}`].filter(Boolean).join('\n\n')
+  location.href = `https://wa.me/${MIO.whatsapp}?text=${encodeURIComponent(t)}`
+}
+</script>
+</body>
+</html>

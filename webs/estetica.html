@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" data-id="estetica" data-nombre="Alba" data-color="#7d4a63">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Alba</title><link rel="icon" href="../img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400..800&family=Archivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="muestra.css">
+<style>
+:root{--papel:#eceaf1;--tinta:#2b2431;--ficha:#fff;--radio:99px;--h:.35}
+body{font:17px/1.65 Mulish,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08}
+.sup{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,60px);font-weight:600}.sup a{min-height:44px;display:grid;place-items:center}
+/* El sol sube según el tiempo que tengas */
+.alba{position:relative;display:grid;align-content:end;justify-items:center;text-align:center;min-height:min(100svh - 40px,900px);padding:90px 18px 0;overflow:hidden;isolation:isolate;background:linear-gradient(color-mix(in srgb,var(--c) 22%,#eceaf1),#fbeee6)}
+.sol{position:absolute;z-index:-1;left:50%;bottom:calc(var(--h)*46% + 8%);width:min(74vw,520px);aspect-ratio:1;border-radius:50%;translate:-50% 0;background:radial-gradient(circle at 50% 38%,#fff6df,#ffd2ae 60%,#f3b0a0);transition:bottom .6s cubic-bezier(.2,.8,.3,1)}
+h1{font-size:calc(clamp(5rem,20vw,15rem)*var(--n));line-height:.95;letter-spacing:-.03em}.alba>p{font-size:1.25rem;max-width:26em;margin:12px 0 34px}
+.monte{width:calc(100% + 36px);max-width:none;height:clamp(120px,22vw,300px);margin-bottom:-1px}.monte path:first-child{fill:color-mix(in srgb,var(--c) 45%,#eceaf1)}.monte path:last-child{fill:#eceaf1}
+.b{display:inline-grid;place-items:center;min-height:54px;padding:0 32px;border-radius:99px;background:var(--c);color:var(--s);font-weight:700;text-decoration:none}.b:hover{filter:brightness(1.1)}
+.rato{max-width:940px;margin:auto;padding:clamp(50px,8vw,100px) 18px}h2{font-size:clamp(2.3rem,5.4vw,4.2rem);text-align:center;text-wrap:balance}
+.regla{display:grid;gap:8px;margin:30px auto 34px;max-width:560px;text-align:center}.regla output{font:400 2.2rem Marcellus,serif}.regla input{width:100%;height:44px;accent-color:var(--c);cursor:pointer}
+.trato button{display:grid;grid-template-columns:1fr auto auto;gap:2px 28px;align-items:baseline;width:100%;padding:20px 6px;border-bottom:1px solid #2b243133;text-align:left;transition:padding .25s,background .25s}.trato h3{font-size:1.6rem}.trato p{grid-column:1;font-size:16px}.trato span,.trato em{font-style:normal;font-weight:650}
+.trato [aria-pressed=true]{background:#fff;border-radius:18px;padding-inline:22px;border-color:#0000}.trato .no{opacity:.6}.trato .no small{color:inherit}
+.cuando{display:grid;gap:16px;justify-items:center}.dias,.horas{justify-content:center}
+.hora{background:#fff;padding:clamp(50px,8vw,100px) 18px;text-align:center}.hora .dias button,.hora .horas button:not([aria-pressed=true]){background:#eceaf1}.hora .dias button[aria-pressed=true]{background:var(--c)}.hora h2{margin-bottom:26px}.falta{margin:14px 0}
+footer{padding:48px 18px;text-align:center}footer b{font:400 2.2rem Marcellus,serif;display:block}
+</style>
+</head>
+<body>
+<header class="alba"><div class="sup"><img data-logo alt="" hidden><span>Estética y masaje</span><a href="#hora">Pedir hora</a></div><i class="sol" aria-hidden="true"></i><h1 data-n>Alba</h1><p>Un rato para ti, con manos que saben y el móvil fuera.</p><a class="b" href="#rato">¿Cuánto tiempo tienes?</a><svg class="monte" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150Q200 40 420 120T860 90T1200 130V260H0Z"/><path d="M0 220Q260 120 560 190T1200 180V260H0Z"/></svg></header>
+<main>
+<section class="rato" id="rato"><h2>Dime cuánto tiempo tienes</h2><label class="regla"><output>60 minutos</output><input type="range" min="30" max="120" step="15" value="60" aria-label="Minutos que tienes"></label><ul class="trato"></ul></section>
+<section class="hora" id="hora"><h2>Tu hora</h2><div class="cuando"></div><p class="falta" role="status"></p><button type="button" class="b" id="ok">Pedir hora</button></section>
+</main>
+<footer><b data-n>Alba</b>Calle Sol, 9. De martes a sábado, de 10:00 a 20:00</footer>
+<script src="muestra.js"></script>
+<script>
+const TRATOS = [['Manos y uñas', 'Limado, cutícula y esmalte', 30, 18], ['Limpieza de cara', 'Con mascarilla y masaje suave', 45, 32], ['Masaje de espalda', 'Para quien pasa el día sentado', 60, 40], ['Cara y espalda', 'Las dos cosas, sin prisa', 90, 62], ['Tarde entera', 'Masaje completo, cara y manos', 120, 85]]
+let elegido = 2
+const regla = $('.regla input')
+const pinta = () => {
+  const hay = +regla.value
+  $('.regla output').textContent = `${hay} minutos`
+  document.documentElement.style.setProperty('--h', (hay - 30) / 90)
+  if (TRATOS[elegido][2] > hay) elegido = TRATOS.findLastIndex(t => t[2] <= hay)
+  $('.trato').replaceChildren(...TRATOS.map(([n, d, m, p], i) => {
+    const li = crea('li'), b = crea('button'), cabe = m <= hay
+    b.type = 'button'
+    b.className = cabe ? '' : 'no'
+    b.setAttribute('aria-pressed', i === elegido)
+    b.append(crea('h3', n), crea('span', `${m} min`), crea('em', euros(p)), crea('p', cabe ? d : 'Necesitas un poco más de tiempo'))
+    b.onclick = () => { elegido = i; if (!cabe) regla.value = m; pinta(); $$('.trato button')[i].focus() }
+    li.append(b)
+    return li
+  }))
+  $('.falta').textContent = `${TRATOS[elegido][0]}, ${euros(TRATOS[elegido][3])}`
+}
+regla.oninput = () => { elegido = TRATOS.findLastIndex(t => t[2] <= +regla.value); pinta() }
+pinta()
+const cuando = citas($('.cuando'), ['10:00', '11:15', '12:30', '16:00', '17:15', '18:30'], [0, 1])
+$('#ok').onclick = () => {
+  const c = cuando()
+  $('.falta').textContent = c ? `${TRATOS[elegido][0]}, ${euros(TRATOS[elegido][3])}` : 'Elige una hora.'
+  if (c) pide(['Hola, quiero hora.', `${TRATOS[elegido][0]}, ${TRATOS[elegido][2]} minutos.`, `El ${c}.`])
+}
+</script>
+</body>
+</html>

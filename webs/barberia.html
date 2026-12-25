@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-id="barberia" data-nombre="Navaja" data-color="#e0342b">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Navaja</title><link rel="icon" href="../img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Archivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="muestra.css">
+<style>
+:root{--papel:var(--c);--tinta:var(--s);--ficha:#fff;--radio:0px}
+body{font:500 18px/1.45 Barlow,system-ui,sans-serif}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) clamp(74px,15vw,220px);min-height:calc(100svh - 84px)}
+.portada>div:first-child{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+h1{font-size:calc(clamp(5.6rem,24vw,22rem)*var(--n));margin-left:-.03em}
+.sup{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}.sup a{padding:12px 0}
+.baja{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:end;justify-content:space-between}.baja p{font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.25;max-width:19em;font-weight:600}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 32px;background:#17141c;color:#fff;font:400 1.5rem Anton,sans-serif;text-decoration:none;transition:transform .15s}.b:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 #fff}
+/* El poste gira sin parar, como en la puerta */
+.poste{background:repeating-linear-gradient(-45deg,#fff 0 40px,#17141c 40px 80px,#fff 80px 120px,color-mix(in srgb,var(--c) 70%,#000) 120px 160px);background-size:100% 226.27px;animation:gira 5s linear infinite;box-shadow:inset 26px 0 30px -14px #0008,inset -26px 0 30px -14px #0008}@keyframes gira{to{background-position:0 226.27px}}
+.cita{background:#17141c;color:#fff;padding:clamp(56px,8vw,110px) clamp(20px,4vw,56px);--foco:#fff}
+h2{font-size:clamp(3.4rem,11vw,9rem)}
+.serv{margin:34px 0 46px}.serv button{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;width:100%;padding:18px 14px;border-top:3px solid #fff4;text-align:left;transition:padding .2s}.serv li:last-child button{border-bottom:3px solid #fff4}
+.serv b{font:400 clamp(1.8rem,4.6vw,3.4rem)/1 Anton,sans-serif;text-transform:uppercase}.serv span{opacity:.85}.serv em{margin-left:auto;font:400 clamp(1.8rem,4.6vw,3.4rem)/1 Anton,sans-serif}
+.serv button:hover{padding-left:26px}.serv [aria-pressed=true]{background:var(--c);color:var(--s);padding-left:26px}.serv [aria-pressed=true] span{opacity:1}
+.fin{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:end}.fin h3{font-size:1.4rem;margin-bottom:12px}.dias,.horas{color:#17141c}.horas{margin-top:10px}
+.res{background:#fff;color:#17141c;padding:24px;--foco:#17141c}.res p:first-child{font:400 2rem/1.1 Anton,sans-serif}.res .b{width:100%;margin-top:14px;background:var(--c);color:var(--s)}.res .b:hover{box-shadow:none;transform:none;filter:brightness(1.08)}
+footer{padding:46px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-weight:600}footer b{font:400 2.2rem/1 Anton,sans-serif;text-transform:uppercase}
+@media(max-width:760px){.fin{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="portada"><div><div class="sup"><img data-logo alt="" hidden><span>Barbería</span><a href="#cita">Pedir cita</a></div><h1 data-n>Navaja</h1><div class="baja"><p>Corte, barba y ni un minuto de espera. Eliges tu hora y el sillón es tuyo.</p><a class="b" href="#cita">Coger hora</a></div></div><div class="poste" aria-hidden="true"></div></header>
+<main class="cita" id="cita"><h2>¿Qué te hacemos?</h2><ul class="serv"></ul>
+ <div class="fin"><div><h3>¿Cuándo te viene bien?</h3><div class="cuando"></div></div><div class="res"><p role="status"></p><p class="falta" role="alert"></p><button type="button" class="b" id="ok">Reservar</button></div></div></main>
+<footer><b data-n>Navaja</b><span>Calle Real, 28</span><span>De lunes a sábado, de 10:00 a 20:00</span></footer>
+<script src="muestra.js"></script>
+<script>
+const SERVICIOS = [['Corte', 25, 12], ['Corte y barba', 45, 18], ['Arreglo de barba', 20, 8], ['Afeitado a navaja', 30, 14], ['Corte de niño', 20, 9]]
+const puestos = new Set([1])
+const resume = () => {
+  const l = [...puestos].map(i => SERVICIOS[i])
+  $('.res p').textContent = l.length ? `${l.reduce((a, x) => a + x[2], 0)} € y ${l.reduce((a, x) => a + x[1], 0)} minutos` : 'Elige qué te hacemos'
+}
+$('.serv').append(...SERVICIOS.map(([n, m, p], i) => {
+  const li = crea('li'), b = crea('button')
+  b.type = 'button'
+  b.setAttribute('aria-pressed', puestos.has(i))
+  b.append(crea('b', n), crea('span', `${m} minutos`), crea('em', euros(p)))
+  b.onclick = () => { puestos.has(i) ? puestos.delete(i) : puestos.add(i); b.setAttribute('aria-pressed', puestos.has(i)); resume() }
+  li.append(b)
+  return li
+}))
+resume()
+const cuando = citas($('.cuando'), ['10:00', '10:45', '11:30', '12:15', '13:00', '16:30', '17:15', '18:00', '18:45', '19:30'])
+$('#ok').onclick = () => {
+  const c = cuando()
+  $('.falta').textContent = !puestos.size ? 'Te falta elegir el servicio.' : c ? '' : 'Te falta elegir la hora.'
+  if (c && puestos.size) pide(['Hola, quiero cita.', [...puestos].map(i => SERVICIOS[i][0]).join(' y ') + '.', `El ${c}.`, $('.res p').textContent + '.'])
+}
+</script>
+</body>
+</html>

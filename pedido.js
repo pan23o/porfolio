@@ -6,7 +6,8 @@
   const opcion = (tipo, nombre, valor, titulo, nota, precio) =>
     `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span><b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
 
-  $('[data-op=cosa]').innerHTML = Object.entries(COSAS).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
+  $('[data-op=cosa]').innerHTML = ['lista', ...Object.keys(COSAS).filter(k => k !== 'lista')].map(k => [k, COSAS[k]]).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
+  $('[data-op=plantilla]').innerHTML = Object.entries(PLANTILLAS).map(([k, [t]]) => `<label class="op foto"><input type="radio" name="plantilla" value="${k}"><span><img src="img/web-${k}.webp" alt="" width="720" height="450" loading="lazy"><b>${t}</b></span></label>`).join('')
   $('[data-op=uso]').innerHTML = USOS.map(u => opcion('radio', 'uso', u, u)).join('')
   $('[data-op=estilo]').innerHTML = Object.entries(ESTILOS).map(([k, t]) => opcion('radio', 'estilo', k, t)).join('')
   $('[data-op=color]').innerHTML = Object.entries(COLORES).map(([c, t]) => `<label class="bote" style="--b:${c}"><input type="radio" name="color" value="${c}" aria-label="${t}"><span></span></label>`).join('') +
@@ -29,10 +30,10 @@
     const suma = base + extras.reduce((s, e) => s + EXTRAS[e][1], 0)
     const prisa = plazo ? Math.round(suma * PLAZOS[plazo][1] / 100) : 0
     return {
-      cosa, hablar, extras, plazo, pago: hablar ? '' : v('pago'), primero: PRIMERO, permiso: !hablar && d.has('permiso'), base, prisa, total: suma + prisa,
+      cosa, hablar, plantilla: cosa === 'lista' ? v('plantilla') : '', extras, plazo, pago: hablar ? '' : v('pago'), primero: PRIMERO, permiso: !hablar && d.has('permiso'), base, prisa, total: suma + prisa,
       uso: hablar ? '' : v('uso'), negocio: hablar ? '' : v('negocio'), sector: hablar ? '' : v('sector'),
       detalle: [hablar ? '' : v('detalle'), v('mensaje')].filter(Boolean).join('\n'),
-      estilo: hablar || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
+      estilo: hablar || cosa === 'lista' || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
       segundo, nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
     }
   }
@@ -97,8 +98,9 @@
   const falta = () => {
     const p = lee(), campo = n => $(`[name=${n}]`, forma)
     if (paso === 0 && !p.cosa) return ['Elige una de las opciones.']
+    if (paso === 0 && p.cosa === 'lista' && !p.plantilla) return ['Elige cuál de las ocho te gusta.']
     if (paso === 1 && !p.uso) return ['Dime para qué la quieres.']
-    if (paso === 1 && p.detalle.length < 10) return ['Cuéntame en una frase qué necesitas.', campo('detalle')]
+    if (paso === 1 && p.cosa !== 'lista' && p.detalle.length < 10) return ['Cuéntame en una frase qué necesitas.', campo('detalle')]
     if (paso === 4 && !p.plazo) return ['Dime para cuándo la quieres.']
     if (paso === 4 && !p.pago) return ['Elige cómo prefieres pagar.']
     if (paso === pasos.length - 1) {
@@ -124,6 +126,7 @@
   // Lo que me llega al chat: corto y como si me lo escribiera el cliente. Lo demás va en el tique.
   const mensaje = p => [
     `Hola Iván, soy ${p.nombre}${p.negocio ? `, de ${p.negocio}` : ''}${p.sector ? ` (${p.sector})` : ''}.`,
+    p.plantilla && `Quiero la web de ${PLANTILLAS[p.plantilla][0].toLowerCase()} que tienes hecha, con mi marca.`,
     p.detalle,
     p.gusta && `Me gusta esta: ${p.gusta}`,
     `Mi contacto: ${[p.correo, p.telefono].filter(Boolean).join(', ')}. Mejor por ${p.via === 'Llamada' ? 'llamada' : p.via === 'Correo' ? 'correo' : 'WhatsApp'}.`,
@@ -228,18 +231,22 @@
     const gana = Object.values(cuenta).sort((a, b) => b[0] - a[0])[0]
     return gana && gana[0] > 20 && '#' + gana.slice(1).map(v => Math.round(v / gana[0]).toString(16).padStart(2, 0)).join('')
   }
-  $('#logo').onchange = async e => {
-    const archivo = e.target.files[0], aviso = $('.logo-aviso')
-    if (!archivo) return
+  const ponLogo = async src => {
     const img = new Image()
-    img.src = URL.createObjectURL(archivo)
-    try { await img.decode() } catch { aviso.textContent = 'No he podido abrir esa imagen. Prueba con un JPG o un PNG.'; return }
+    img.src = src
+    await img.decode()
     logo = img
     $('.m-logo').src = img.src
     $('.m-logo').hidden = false
     $('[name=logotipo][value^="Lo tiene"]').checked = true
     $('[name=extra][value=logo]').checked = false
-    const c = colorDe(img)
+    return colorDe(img)
+  }
+  $('#logo').onchange = async e => {
+    const archivo = e.target.files[0], aviso = $('.logo-aviso')
+    if (!archivo) return
+    let c
+    try { c = await ponLogo(URL.createObjectURL(archivo)) } catch { aviso.textContent = 'No he podido abrir esa imagen. Prueba con un JPG o un PNG.'; return }
     if (c) ponColor(c)
     aviso.textContent = c ? 'He cogido el color de tu logo. Cámbialo si no es ese.' : 'Logo puesto. Elige tú los colores.'
     pinta()
@@ -254,14 +261,21 @@
     $('#fallo').textContent = ''
     pinta()
   })
+  // Lo que ya va incluido no se ofrece como añadido, y una web ya hecha trae su propio estilo.
+  const ajusta = () => {
+    const {cosa} = lee(), incluido = {tienda: ['pagos'], ia: ['ia'], lista: ['carta', 'whatsapp']}[cosa] || []
+    $$('[name=extra]', forma).forEach(x => {
+      x.closest('.op').hidden = incluido.includes(x.value)
+      if (x.closest('.op').hidden) x.checked = false
+    })
+    $$('.solo-lista').forEach(e => e.hidden = cosa !== 'lista')
+    $$('.solo-medida').forEach(e => e.hidden = cosa === 'lista')
+    $('.diseno').classList.toggle('sola', cosa === 'lista')
+    $('#detalle-nombre').textContent = cosa === 'lista' ? '¿Qué le cambiarías? (si quieres)' : 'Explícame qué necesitas'
+  }
   forma.addEventListener('change', e => {
     if (e.target.name !== 'cosa') return
-    // Lo que ya va incluido no se ofrece como añadido.
-    const incluido = {tienda: 'pagos', ia: 'ia'}[e.target.value]
-    $$('[name=extra]', forma).forEach(x => {
-      x.closest('.op').hidden = x.value === incluido
-      if (x.value === incluido) x.checked = false
-    })
+    ajusta()
     ve(0, false)
   })
   forma.addEventListener('submit', e => {
@@ -275,5 +289,23 @@
   $('#corrige').onclick = () => { fin.hidden = true; forma.hidden = false; ve(pasos.length - 1) }
   $('#guarda').onclick = () => bajaTique(foto)
 
+  // «La quiero»: llega con la web elegida y con el nombre, el color y el logo que haya probado en ella.
+  const quiere = async id => {
+    if (!PLANTILLAS[id]) return
+    fin.hidden = true
+    forma.hidden = false
+    $('[name=cosa][value=lista]').checked = $(`[name=plantilla][value=${id}]`).checked = true
+    let m = {}
+    try { m = JSON.parse(localStorage.getItem('muestra')) || {} } catch { /* sin marca probada */ }
+    if (m.nombre) $('[name=negocio]').value = m.nombre
+    if (/^#[\da-f]{6}$/i.test(m.color)) ponColor(m.color)
+    ajusta()
+    ve(0, false)
+    if (/^data:image\//.test(m.logo)) try { const c = await ponLogo(m.logo); if (c && !m.color) ponColor(c); pinta() } catch { /* se lo pide luego */ }
+  }
+  $$('[data-quiero]').forEach(a => a.addEventListener('click', () => quiere(a.dataset.quiero)))
+
+  ajusta()
   ve(0, false)
+  quiere(new URLSearchParams(location.search).get('plantilla'))
 }

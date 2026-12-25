@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" data-id="ropa" data-nombre="Hilo" data-color="#1f6b4a">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Hilo</title><link rel="icon" href="../img/icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Archivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="muestra.css">
+<style>
+:root{--papel:#fff;--tinta:#16181a;--ficha:#eff1f2;--radio:999px}
+body{font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,40px);background:#fff}header b{font-size:1.5rem;font-weight:700;letter-spacing:-.04em;margin-right:auto}
+.bolsa{min-height:46px;padding:0 20px;border-radius:99px;background:var(--tinta);color:#fff;font-weight:600}
+.entra{padding:clamp(28px,6vw,80px) clamp(16px,3vw,40px) clamp(30px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-size:clamp(2.9rem,8.4vw,8rem);font-weight:600;letter-spacing:-.065em;line-height:.9;text-wrap:balance}.entra p{font-size:1.2rem;max-width:24em}
+.filtra{display:flex;flex-wrap:wrap;gap:6px;padding:0 clamp(16px,3vw,40px) 18px}.filtra button{min-height:44px;padding:0 18px;border-radius:99px;font-weight:600}.filtra [aria-pressed=true]{background:var(--ficha)}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 4px}
+.prenda{display:flex;flex-direction:column}.lienzo{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--ficha);overflow:hidden}.lienzo svg{width:68%;color:var(--p);transition:color .3s,transform .35s cubic-bezier(.2,.9,.3,1.1)}.prenda:hover svg{transform:scale(1.06) rotate(-2deg)}
+.lienzo .linea{fill:none;stroke:#0005;stroke-width:2.5;stroke-linecap:round}.lienzo .sombra{fill:#0002}
+.dato{padding:14px 12px 30px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}.dato h2{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}.dato>b{font-weight:600}
+.tonos{display:flex;gap:2px;grid-column:1/-1}.tonos button{width:44px;height:44px;display:grid;place-items:center;margin-left:-9px}.tonos button+button{margin-left:-8px}.tonos i{width:24px;height:24px;border-radius:50%;background:var(--t);box-shadow:0 0 0 1px #0003}.tonos [aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tinta)}
+.tallas{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}.tallas button{min-width:46px;min-height:46px;padding:0 12px;border-radius:99px;background:var(--ficha);font-weight:600}.tallas button:hover{background:var(--c);color:var(--s)}
+.cesta{position:fixed;inset:0 0 0 auto;width:min(430px,100%);height:100%;max-height:none;margin:0 0 0 auto;padding:22px;border:0;background:#fff;color:var(--tinta)}.cesta::backdrop{background:#16181a80}.cesta[open]{display:flex;flex-direction:column;gap:16px;animation:entra .3s cubic-bezier(.2,.9,.3,1)}@keyframes entra{from{transform:translateX(100%)}}
+.cesta h2{font-size:2rem;font-weight:600;letter-spacing:-.05em}.cesta ul{flex:1;overflow:auto}.cesta li{display:grid;grid-template-columns:64px 1fr auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #dfe3e5}.cesta li svg{width:64px;padding:6px;background:var(--ficha);color:var(--p)}.cesta li button{min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.cesta .linea{fill:none;stroke:#0005;stroke-width:3}.cesta .sombra{fill:#0002}
+.suma{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:600}.pagar{min-height:56px;border-radius:99px;background:var(--c);color:var(--s);font-weight:650;font-size:1.1rem}.pagar:disabled{opacity:.45}.cierra{align-self:flex-end;min-height:44px;padding:0 8px;font-weight:600}
+footer{margin-top:60px;padding:clamp(40px,7vw,90px) clamp(16px,3vw,40px);background:var(--c);color:var(--s);display:flex;flex-wrap:wrap;gap:16px 60px;align-items:end;justify-content:space-between}footer b{font-size:calc(clamp(3.6rem,15vw,13rem)*var(--n));font-weight:600;letter-spacing:-.07em;line-height:.85}
+@media(max-width:820px){.rejilla{grid-template-columns:1fr 1fr}.entra{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><img data-logo alt="" hidden><b data-n>Hilo</b><button type="button" class="bolsa">Cesta (<span>0</span>)</button></header>
+<main>
+<section class="entra"><h1>Ropa que aguanta más de un verano</h1><p>Seis prendas básicas en algodón grueso. Toca un color y mira cómo queda.</p></section>
+<div class="filtra" role="group" aria-label="Tipo de prenda"></div>
+<section class="rejilla" aria-label="Prendas"></section>
+</main>
+<footer><b data-n>Hilo</b><p>Calle Ancha, 5<br>De lunes a sábado, de 10:00 a 14:00 y de 17:00 a 20:30</p></footer>
+<dialog class="cesta" aria-label="Tu cesta"><button type="button" class="cierra">Cerrar</button><h2>Tu cesta</h2><ul></ul><p class="suma"><span>Total</span><span></span></p><button type="button" class="pagar">Hacer el pedido</button></dialog>
+<script src="muestra.js"></script>
+<script>
+const FORMA = {
+  camiseta: '<path fill="currentColor" d="M70 28L40 42 14 84 42 100 53 86V176H147V86L158 100 186 84 160 42 130 28Q100 54 70 28Z"/><path class="linea" d="M70 28Q100 54 130 28M62 32Q100 68 138 32M53 86L56 66M147 86L144 66"/>',
+  sudadera: '<path fill="currentColor" d="M66 42L42 54 18 152 46 160 55 116V178H145V116L154 160 182 152 158 54 134 42Q130 14 100 14T66 42Z"/><path class="sombra" d="M76 46Q80 24 100 24T124 46Q100 74 76 46Z"/><path class="linea" d="M92 62V88M108 62V88M72 166V146L84 124H116L128 146V166M55 116L58 88M145 116L142 88M55 170H145"/>',
+  pantalon: '<path fill="currentColor" d="M58 18H142L156 182H114L100 78 86 182H44Z"/><path class="linea" d="M58 32H142M100 32V78M62 34Q66 54 56 60M138 34Q134 54 144 60"/>',
+  gorra: '<path fill="currentColor" d="M34 118Q32 50 98 50T162 116L192 128Q150 142 34 126Z"/><path class="linea" d="M98 50Q82 80 86 118M98 50Q124 76 126 114M34 118Q100 106 162 116"/><circle cx="98" cy="50" r="5" fill="currentColor"/>',
+  bolsa: '<path fill="none" stroke="currentColor" stroke-width="9" d="M72 82V54Q72 26 100 26T128 54V82"/><path fill="currentColor" d="M46 72H154L164 182H36Z"/><path class="linea" d="M47 86H153"/>',
+  jersey: '<path fill="currentColor" d="M72 30L42 44 18 150 46 158 55 112V176H145V112L154 158 182 150 158 44 128 30Q100 48 72 30Z"/><path class="linea" d="M72 30Q100 48 128 30M55 92H145M55 108H145M55 124H145M54 140H146M55 166H145M55 112L58 84M145 112L142 84"/>'
+}
+const PRENDAS = [['Camiseta gruesa', 'camiseta', 'Arriba', 22, ['#e8542f', '#f4f1ea', '#22272e']], ['Sudadera con capucha', 'sudadera', 'Arriba', 45, ['#2d5fa8', '#d8a531', '#22272e']], ['Pantalón recto', 'pantalon', 'Abajo', 39, ['#7d8a5c', '#22272e', '#c9b79a']], ['Jersey de rayas', 'jersey', 'Arriba', 42, ['#c43c52', '#f4f1ea', '#2f6f73']], ['Gorra lavada', 'gorra', 'Complementos', 18, ['#d8a531', '#e79ab4', '#2d5fa8']], ['Bolsa de tela', 'bolsa', 'Complementos', 12, ['#2f6f73', '#e8542f', '#22272e']]]
+const NOMBRE_TONO = {'#e8542f': 'Naranja', '#f4f1ea': 'Crudo', '#22272e': 'Negro', '#2d5fa8': 'Azul', '#d8a531': 'Mostaza', '#7d8a5c': 'Oliva', '#c9b79a': 'Arena', '#c43c52': 'Frambuesa', '#2f6f73': 'Verde agua', '#e79ab4': 'Rosa'}
+const cesta = [], dibujo = f => `<svg viewBox="0 0 200 200" aria-hidden="true">${FORMA[f]}</svg>`, panel = $('.cesta')
+const pintaCesta = () => {
+  $('.bolsa span').textContent = cesta.length
+  $('ul', panel).replaceChildren(...(cesta.length ? cesta.map((x, i) => {
+    const li = crea('li'), quita = crea('button', 'Quitar')
+    li.style.setProperty('--p', x.tono)
+    li.innerHTML = dibujo(x.forma)
+    quita.type = 'button'
+    quita.onclick = () => { cesta.splice(i, 1); pintaCesta() }
+    const t = crea('div'); t.append(crea('b', x.nombre), document.createElement('br'), `${NOMBRE_TONO[x.tono]}, ${x.talla}. ${euros(x.precio)}`)
+    li.append(t, quita)
+    return li
+  }) : [crea('li', 'Todavía no hay nada.')]))
+  $('.suma span+span').textContent = euros(cesta.reduce((a, x) => a + x.precio, 0))
+  $('.pagar').disabled = !cesta.length
+}
+const muestra = tipo => {
+  $$('.filtra button').forEach(b => b.setAttribute('aria-pressed', b.textContent === tipo))
+  $('.rejilla').replaceChildren(...PRENDAS.filter(p => tipo === 'Todo' || p[2] === tipo).map(([nombre, forma, t, precio, tonos]) => {
+    const e = crea('article', '', 'prenda'), dato = crea('div', '', 'dato'), colores = crea('div', '', 'tonos'), tallas = crea('div', '', 'tallas'), lienzo = crea('div', '', 'lienzo')
+    let tono = tonos[0]
+    e.style.setProperty('--p', tono)
+    lienzo.innerHTML = dibujo(forma)
+    tonos.forEach(c => {
+      const b = crea('button'), i = crea('i')
+      b.type = 'button'; i.style.setProperty('--t', c); b.append(i)
+      b.setAttribute('aria-label', NOMBRE_TONO[c]); b.setAttribute('aria-pressed', c === tono)
+      b.onclick = () => { tono = c; e.style.setProperty('--p', c); [...colores.children].forEach(x => x.setAttribute('aria-pressed', x === b)) }
+      colores.append(b)
+    })
+    ;(t === 'Complementos' ? ['Añadir'] : ['S', 'M', 'L', 'XL']).forEach(talla => {
+      const b = crea('button', talla)
+      b.type = 'button'
+      b.setAttribute('aria-label', `Añadir ${nombre}${talla === 'Añadir' ? '' : ', talla ' + talla}`)
+      b.onclick = () => { cesta.push({nombre, forma, precio, tono, talla: talla === 'Añadir' ? 'talla única' : 'talla ' + talla}); pintaCesta(); panel.showModal() }
+      tallas.append(b)
+    })
+    dato.append(crea('h2', nombre), crea('b', euros(precio)), colores, tallas)
+    e.append(lienzo, dato)
+    return e
+  }))
+}
+$('.filtra').append(...['Todo', 'Arriba', 'Abajo', 'Complementos'].map(t => { const b = crea('button', t); b.type = 'button'; b.onclick = () => muestra(t); return b }))
+muestra('Todo'); pintaCesta()
+$('.bolsa').onclick = () => panel.showModal()
+$('.cierra').onclick = () => panel.close()
+$('.pagar').onclick = () => { panel.close(); pide(['Hola, quiero este pedido:', ...cesta.map(x => `${x.nombre}, ${NOMBRE_TONO[x.tono].toLowerCase()}, ${x.talla}`), `Total: ${$('.suma span+span').textContent}`]) }
+</script>
+</body>
+</html>
