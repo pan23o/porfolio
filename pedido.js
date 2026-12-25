@@ -3,8 +3,15 @@
   const {correo: CORREO, whatsapp: WHATSAPP} = MIO
 
   const forma = $('#pedido'), tique = $('#tique'), pasos = $$('fieldset', forma), fin = $('#hecho')
+  // Cada opción lleva su dibujo: la clave es el valor de la opción
+  const DIBUJOS = {lista: 'rocket', web: 'globe', completa: 'panels-top-left', tienda: 'shopping-cart', movil: 'smartphone', pc: 'monitor', otra: 'lightbulb', hablar: 'message-circle',
+    'Conseguir clientes': 'users', Vender: 'shopping-cart', 'Dar citas o reservas': 'calendar-check', 'Enseñar mi trabajo': 'images', 'Organizarme por dentro': 'briefcase', 'Otra cosa': 'lightbulb',
+    limpio: 'sparkles', alegre: 'smile', elegante: 'gem', atrevido: 'zap', retro: 'radio', natural: 'leaf',
+    cuentas: 'user', panel: 'sliders-horizontal', pagos: 'credit-card', avisos: 'bell', reservas: 'calendar-days', carta: 'book-open', galeria: 'images', mapa: 'map-pin', whatsapp: 'whatsapp', idiomas: 'languages', logo: 'palette', dominio: 'globe',
+    Fotos: 'camera', Textos: 'file-text', Dominio: 'globe', 'Una web antigua': 'app-window', calma: 'coffee', mes: 'calendar-days', quincena: 'clock', ya: 'rocket', Bizum: 'smartphone', Transferencia: 'wallet', 'Lo hablamos': 'message-circle'}
+  const dibujo = v => DIBUJOS[v] ? `<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#${DIBUJOS[v]}"/></svg>` : ''
   const opcion = (tipo, nombre, valor, titulo, nota, precio) =>
-    `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span><b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
+    `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span>${dibujo(valor)}<b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
 
   $('[data-op=cosa]').innerHTML = ['lista', ...Object.keys(COSAS).filter(k => k !== 'lista' && !YA_NO.includes(k))].map(k => [k, COSAS[k]]).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
   $('[data-op=plantilla]').innerHTML = A_LA_VENTA.map(k => [k, PLANTILLAS[k]]).map(([k, [t]]) => `<label class="op foto"><input type="radio" name="plantilla" value="${k}"><span><img src="img/web-${k}.webp" alt="" width="720" height="450" loading="lazy"><b>${t}</b></span></label>`).join('')

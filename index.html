@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b0b0e">
 <link rel="icon" href="img/icono.svg">
 <link rel="preload" href="letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="muestras/rotulos.css">
@@ -23,11 +23,13 @@
 </head>
 <body data-v="inicio">
 
+<div class="cielo" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="barra">
- <a class="yo" href="#inicio">Iván Ledesma</a>
- <nav class="partes" aria-label="Secciones"><a href="#encargos">Precios</a><a href="#pasos">Cómo va</a><a href="#webs">Ya hechas</a><a href="#panel">El panel</a><a href="#dudas">Dudas</a><a class="otra" href="ivan">Mi porfolio</a></nav>
- <a class="contacto" href="#contacto">Contacto</a>
+ <a class="yo" href="#inicio"><img src="img/icono.svg" alt="" width="30" height="30">Iván Ledesma</a>
+ <a class="otra" href="ivan"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#layout-grid"/></svg>Mis apps</a>
+ <a class="contacto" href="#contacto"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#receipt"/></svg>Pedir la mía</a>
 </header>
+<nav class="dock partes" aria-label="Secciones"><a href="#encargos"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#tag"/></svg>Precios</a><a href="#pasos"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#list-checks"/></svg>Cómo va</a><a href="#webs"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#store"/></svg>Hechas</a><a href="#panel"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#sliders-horizontal"/></svg>Panel</a><a href="#dudas"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#circle-help"/></svg>Dudas</a></nav>
 
 <main>
 <section class="vista" id="v-inicio">
@@ -38,12 +40,12 @@
    <label class="tunombre"><span class="oculto">Nombre de tu negocio</span><input maxlength="40" autocomplete="organization" placeholder="tu negocio" enterkeyhint="done"></label>
   </div>
   <p class="entrada">Escribe el nombre, elige a qué te dedicas y mira por dónde empezaríamos. Soy Iván y te la hago desde 140&nbsp;€.</p>
-  <ul class="rotulos" aria-label="A qué te dedicas"><li><button type="button" class="r-navaja" data-e="navaja" aria-pressed="false">Barbería</button></li><li><button type="button" class="r-lonja" data-e="lonja" aria-pressed="false">Marisquería</button></li><li><button type="button" class="r-ramo" data-e="ramo" aria-pressed="false">Floristería</button></li><li><button type="button" class="r-disco" data-e="disco" aria-pressed="false">Gimnasio</button></li><li><button type="button" class="r-hornada" data-e="hornada" aria-pressed="false">Panadería</button></li><li><button type="button" class="r-mechas" data-e="mechas" aria-pressed="false">Peluquería</button></li><li><button type="button" class="r-azulejo" data-e="azulejo" aria-pressed="false">Bar de tapas</button></li><li><button type="button" class="r-testigo" data-e="testigo" aria-pressed="false">Taller</button></li><li><button type="button" class="r-respira" data-e="respira" aria-pressed="false">Yoga</button></li><li><button type="button" class="r-cajon" data-e="cajon" aria-pressed="false">Frutería</button></li><li><button type="button" class="r-percha" data-e="percha" aria-pressed="false">Ropa</button></li><li><button type="button" class="r-formica" data-e="formica" aria-pressed="false">Cafetería</button></li><li><button type="button" class="r-consulta" data-e="consulta" aria-pressed="false">Clínica</button></li><li><button type="button" class="r-cero" data-e="cero" aria-pressed="false">Barbería moderna</button></li><li><button type="button" class="r-crema" data-e="crema" aria-pressed="false">Estética</button></li><li><button type="button" class="r-obra" data-e="obra" aria-pressed="false">Reformas</button></li></ul>
+  <ul class="rotulos" aria-label="A qué te dedicas"><li><button type="button" class="r-navaja" data-e="navaja" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#scissors"/></svg>Barbería</button></li><li><button type="button" class="r-lonja" data-e="lonja" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#fish-symbol"/></svg>Marisquería</button></li><li><button type="button" class="r-ramo" data-e="ramo" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#flower-2"/></svg>Floristería</button></li><li><button type="button" class="r-disco" data-e="disco" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#dumbbell"/></svg>Gimnasio</button></li><li><button type="button" class="r-hornada" data-e="hornada" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#croissant"/></svg>Panadería</button></li><li><button type="button" class="r-mechas" data-e="mechas" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#sparkles"/></svg>Peluquería</button></li><li><button type="button" class="r-azulejo" data-e="azulejo" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#beer"/></svg>Bar de tapas</button></li><li><button type="button" class="r-testigo" data-e="testigo" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#car"/></svg>Taller</button></li><li><button type="button" class="r-respira" data-e="respira" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#leaf"/></svg>Yoga</button></li><li><button type="button" class="r-cajon" data-e="cajon" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#apple"/></svg>Frutería</button></li><li><button type="button" class="r-percha" data-e="percha" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#shirt"/></svg>Ropa</button></li><li><button type="button" class="r-formica" data-e="formica" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#coffee"/></svg>Cafetería</button></li><li><button type="button" class="r-consulta" data-e="consulta" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#stethoscope"/></svg>Clínica</button></li><li><button type="button" class="r-cero" data-e="cero" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#zap"/></svg>Barbería moderna</button></li><li><button type="button" class="r-crema" data-e="crema" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#gem"/></svg>Estética</button></li><li><button type="button" class="r-obra" data-e="obra" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#hammer"/></svg>Reformas</button></li></ul>
   <div class="local r-navaja">
-   <div class="toldo" aria-hidden="true"></div>
-   <div class="luna"><div class="vista-pc"></div><div class="persiana" aria-hidden="true"></div></div>
+   <p class="isla" role="status"><i></i><span>Montando la portada</span></p>
+   <div class="luna"><div class="vista-pc"></div><div class="velo" aria-hidden="true"></div></div>
    <div class="vista-movil" aria-hidden="true"></div>
-   <div class="acera"><button type="button" class="btn marca" id="una-asi">Quiero una así</button><a class="btn claro" id="entera" href="muestras/navaja.html" target="_blank" rel="noopener">Verla entera</a><a class="suelto" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Escribirme por WhatsApp</a><p>Muestras con textos y precios inventados. La tuya la diseño desde cero.</p></div>
+   <div class="acera"><button type="button" class="btn marca" id="una-asi"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#sparkles"/></svg>Quiero una así</button><a class="btn claro" id="entera" href="muestras/navaja.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#maximize"/></svg>Verla entera</a><a class="btn wa" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>WhatsApp</a><p>Muestras con textos y precios inventados. La tuya la diseño desde cero.</p></div>
   </div>
  </div>
 
@@ -51,23 +53,23 @@
   <h2 tabindex="-1">¿Qué te hago?</h2>
   <p class="lema">Ves el diseño antes de pagar nada, y los cambios que me pidas son gratis.</p>
   <ul class="lineal">
-   <li><a class="etiqueta" href="#contacto" data-encarga="web"><span class="cifra"><small>desde</small><b>140<i>€</i></b></span><span class="nombre"><b>Web sencilla</b><span>Quién eres, qué haces, dónde estás y cómo llamarte.</span><em>Pedirla</em></span></a></li>
-   <li><a class="etiqueta" href="#contacto" data-encarga="completa"><span class="cifra"><small>desde</small><b>290<i>€</i></b></span><span class="nombre"><b>Web completa</b><span>Varias páginas y un formulario para que te escriban.</span><em>Pedirla</em></span></a><a class="mira" href="ivan#onebase">Mira OneBase, que es mía</a></li>
-   <li><a class="etiqueta" href="#contacto" data-encarga="tienda"><span class="cifra"><small>desde</small><b>490<i>€</i></b></span><span class="nombre"><b>Tienda online</b><span>Tus productos, un carrito y el pago con tarjeta.</span><em>Pedirla</em></span></a></li>
-   <li><a class="etiqueta" href="#contacto" data-encarga="movil"><span class="cifra"><small>desde</small><b>590<i>€</i></b></span><span class="nombre"><b>App de Android</b><span>Para que tus clientes o tu equipo te lleven en el móvil.</span><em>Pedirla</em></span></a><a class="mira" href="ivan#kcalculator">Mira KCALculator, que es mía</a></li>
-   <li><a class="etiqueta" href="#contacto" data-encarga="pc"><span class="cifra"><small>desde</small><b>420<i>€</i></b></span><span class="nombre"><b>Programa de Windows</b><span>Para dejar de repetir a mano lo mismo cada día.</span><em>Pedirlo</em></span></a><a class="mira" href="ivan#lolbits">Mira LOLBITS, que es mía</a></li>
-   <li><a class="etiqueta hecha" href="#webs"><span class="cifra"><small>todo por</small><b>220<i>€</i></b></span><span class="nombre"><b>Web ya hecha</b><span>Le pones tu nombre y tus colores. Con dominio y panel.</span><em>Ver las tres</em></span></a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="web"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#globe"/></svg><span class="cifra"><small>desde</small><b>140<i>€</i></b></span><span class="nombre"><b>Web sencilla</b><span>Quién eres, qué haces, dónde estás y cómo llamarte.</span><em>Pedirla<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#chevron-right"/></svg></em></span></a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="completa"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#panels-top-left"/></svg><span class="cifra"><small>desde</small><b>290<i>€</i></b></span><span class="nombre"><b>Web completa</b><span>Varias páginas y un formulario para que te escriban.</span><em>Pedirla<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#chevron-right"/></svg></em></span></a><a class="mira" href="ivan#onebase">Mira OneBase, que es mía</a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="tienda"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#shopping-cart"/></svg><span class="cifra"><small>desde</small><b>490<i>€</i></b></span><span class="nombre"><b>Tienda online</b><span>Tus productos, un carrito y el pago con tarjeta.</span><em>Pedirla<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#chevron-right"/></svg></em></span></a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="movil"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#smartphone"/></svg><span class="cifra"><small>desde</small><b>590<i>€</i></b></span><span class="nombre"><b>App de Android</b><span>Para que tus clientes o tu equipo te lleven en el móvil.</span><em>Pedirla<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#chevron-right"/></svg></em></span></a><a class="mira" href="ivan#kcalculator">Mira KCALculator, que es mía</a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="pc"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#monitor"/></svg><span class="cifra"><small>desde</small><b>420<i>€</i></b></span><span class="nombre"><b>Programa de Windows</b><span>Para dejar de repetir a mano lo mismo cada día.</span><em>Pedirlo<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#chevron-right"/></svg></em></span></a><a class="mira" href="ivan#lolbits">Mira LOLBITS, que es mía</a></li>
+   <li><a class="etiqueta hecha" href="#webs"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#rocket"/></svg><span class="cifra"><small>todo por</small><b>220<i>€</i></b></span><span class="nombre"><b>Web ya hecha</b><span>Le pones tu nombre y tus colores. Con dominio y panel.</span><em>Ver las tres<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#chevron-right"/></svg></em></span></a></li>
   </ul>
-  <div class="nosabes"><p><b>¿Es otra cosa, o no sabes cuál?</b> Dime cuánto te quieres gastar y te digo qué te puedo hacer.</p><div class="correo"><a class="btn" href="#contacto" data-encarga="">Decirte mi presupuesto</a><a class="btn claro" href="#contacto" data-encarga="otra">Contártelo</a></div></div>
+  <div class="nosabes"><p><b>¿Es otra cosa, o no sabes cuál?</b> Dime cuánto te quieres gastar y te digo qué te puedo hacer.</p><div class="correo"><a class="btn" href="#contacto" data-encarga=""><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#wallet"/></svg>Decirte mi presupuesto</a><a class="btn claro" href="#contacto" data-encarga="otra"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#message-circle"/></svg>Contártelo</a></div></div>
  </div>
 
  <div class="pasos" id="pasos">
   <h2 tabindex="-1">Primero la ves, luego la pagas</h2>
   <ol>
-   <li><div class="obra o1" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>0&nbsp;€</strong><h3>Me lo cuentas</h3><p>Me mandas el tique y cerramos el precio por WhatsApp.</p></li>
-   <li><div class="obra o2" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>0&nbsp;€</strong><h3>Ves el diseño</h3><p>Todavía sin funcionar. Me dices qué cambiarías.</p></li>
-   <li><div class="obra o3" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>25&nbsp;%</strong><h3>Das el visto bueno</h3><p>La hago de verdad, te mando versiones y la retocamos.</p></li>
-   <li><div class="obra o4" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>75&nbsp;%</strong><h3>Es tuya</h3><p>Pagas lo que queda cuando la versión final te guste.</p></li>
+   <li><div class="obra o1" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><div class="pagado" style="--v:0"><strong>0&nbsp;€</strong><i></i></div><h3>Me lo cuentas</h3><p>Me mandas el tique y cerramos el precio por WhatsApp.</p></li>
+   <li><div class="obra o2" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><div class="pagado" style="--v:0"><strong>0&nbsp;€</strong><i></i></div><h3>Ves el diseño</h3><p>Todavía sin funcionar. Me dices qué cambiarías.</p></li>
+   <li><div class="obra o3" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><div class="pagado" style="--v:25"><strong>25&nbsp;%</strong><i></i></div><h3>Das el visto bueno</h3><p>La hago de verdad, te mando versiones y la retocamos.</p></li>
+   <li><div class="obra o4" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><div class="pagado" style="--v:100"><strong>75&nbsp;%</strong><i></i></div><h3>Es tuya</h3><p>Pagas lo que queda cuando la versión final te guste.</p></li>
   </ol>
  </div>
 
@@ -75,9 +77,9 @@
   <div class="junto"><h2 tabindex="-1">¿Con prisa? Estas ya están hechas</h2>
   <p class="lema">220&nbsp;€ con tu nombre, tus fotos, el dominio y un panel para cambiarlas. Ábrelas y pruébalas: los negocios son inventados.</p></div>
   <ul class="escaparate">
-   <li><a class="ventana" href="webs/restaurante.html"><img src="img/web-restaurante.webp" alt="Web de muestra: restaurante" width="720" height="450" loading="lazy"></a><h3>Restaurante</h3><p>Menú del día, carta con precios y pedir mesa.</p><div><a class="btn" href="webs/restaurante.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="restaurante">La quiero</a></div></li>
-   <li><a class="ventana" href="webs/barberia.html"><img src="img/web-barberia.webp" alt="Web de muestra: barbería" width="720" height="450" loading="lazy"></a><h3>Barbería</h3><p>Lista de precios y cita con día, hora y barbero.</p><div><a class="btn" href="webs/barberia.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="barberia">La quiero</a></div></li>
-   <li><a class="ventana" href="webs/gimnasio.html"><img src="img/web-gimnasio.webp" alt="Web de muestra: gimnasio" width="720" height="450" loading="lazy"></a><h3>Gimnasio</h3><p>Precios, horario de clases y apuntarse a la que quieras.</p><div><a class="btn" href="webs/gimnasio.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="gimnasio">La quiero</a></div></li>
+   <li><a class="ventana" href="webs/restaurante.html"><img src="img/web-restaurante.webp" alt="Web de muestra: restaurante" width="720" height="450" loading="lazy"></a><h3>Restaurante</h3><p>Menú del día, carta con precios y pedir mesa.</p><div><a class="btn" href="webs/restaurante.html"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#eye"/></svg>Abrirla</a><a class="btn claro" href="#contacto" data-quiero="restaurante"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#check"/></svg>La quiero</a></div></li>
+   <li><a class="ventana" href="webs/barberia.html"><img src="img/web-barberia.webp" alt="Web de muestra: barbería" width="720" height="450" loading="lazy"></a><h3>Barbería</h3><p>Lista de precios y cita con día, hora y barbero.</p><div><a class="btn" href="webs/barberia.html"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#eye"/></svg>Abrirla</a><a class="btn claro" href="#contacto" data-quiero="barberia"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#check"/></svg>La quiero</a></div></li>
+   <li><a class="ventana" href="webs/gimnasio.html"><img src="img/web-gimnasio.webp" alt="Web de muestra: gimnasio" width="720" height="450" loading="lazy"></a><h3>Gimnasio</h3><p>Precios, horario de clases y apuntarse a la que quieras.</p><div><a class="btn" href="webs/gimnasio.html"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#eye"/></svg>Abrirla</a><a class="btn claro" href="#contacto" data-quiero="gimnasio"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#check"/></svg>La quiero</a></div></li>
   </ul>
  </div>
 
@@ -90,7 +92,7 @@
     <label class="campo"><span>Primer plato de hoy</span><input id="v-plato" maxlength="60" value="Potaje de garbanzos con espinacas"></label>
     <fieldset><legend>Colores</legend><div class="v-colores"></div></fieldset>
    </form>
-   <a class="btn" href="webs/panel.html?web=restaurante">Abrir el panel entero</a>
+   <a class="btn" href="webs/panel.html?web=restaurante"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#sliders-horizontal"/></svg>Abrir el panel entero</a>
   </div>
   <div class="telefono"><iframe title="Así cambia la web del restaurante" tabindex="-1" loading="lazy" src="webs/restaurante.html?marco"></iframe></div>
  </div>
@@ -118,7 +120,7 @@
  </div>
 
  <div class="quien" id="quien">
-  <div><h2 tabindex="-1">Quién te la hace</h2><p class="lema">Soy Iván Ledesma. Vengo de Comercio y Marketing e hice las prácticas en un supermercado, de cara al público. Por eso me fijo en que se entienda a la primera qué vendes, a cuánto y cómo llegar.</p><a class="btn" href="ivan">Ver mis cuatro aplicaciones</a></div>
+  <div><h2 tabindex="-1">Quién te la hace</h2><p class="lema">Soy Iván Ledesma. Vengo de Comercio y Marketing e hice las prácticas en un supermercado, de cara al público. Por eso me fijo en que se entienda a la primera qué vendes, a cuánto y cómo llegar.</p><a class="btn" href="ivan"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#layout-grid"/></svg>Ver mis cuatro aplicaciones</a></div>
   <a class="abanico" href="ivan" tabindex="-1" aria-hidden="true"><img src="img/lolbits.webp" alt="" width="1600" height="1000" loading="lazy"><img src="img/onebase.webp" alt="" width="921" height="728" loading="lazy"><img src="img/kcal.webp" alt="" width="780" height="1688" loading="lazy"></a>
  </div>
 
@@ -176,11 +178,11 @@
    </form>
    <div id="hecho" hidden>
     <h3 tabindex="-1">Aquí tienes tu tique</h3><p class="estado" role="status"></p>
-    <div class="correo"><a class="btn wa" href="https://wa.me/34627000784" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" class="btn claro" id="foto">Copiar la imagen</button></div>
+    <div class="correo"><a class="btn wa" href="https://wa.me/34627000784" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>Abrir WhatsApp</a><button type="button" class="btn claro" id="foto">Copiar la imagen</button></div>
     <p class="copia" role="status"></p>
     <div class="otras"><button type="button" id="guarda">Guardar el tique</button><a id="mail" href="mailto:ivanledesmamartinez2007@gmail.com">Enviarlo por correo</a><button type="button" id="corrige">Corregir algo</button></div>
    </div>
-   <dialog id="pregunta" aria-labelledby="pregunta-t"><h3 id="pregunta-t">¿Quieres enviar el tique por WhatsApp?</h3><p>Se abre mi chat con tu mensaje y tu tique ya puestos. Le das a enviar y hablamos por ahí.</p><div class="correo"><a class="btn wa" id="si" href="https://wa.me/34627000784" target="_blank" rel="noopener">Sí, enviarlo</a><button type="button" class="btn claro" id="ahora-no">Ahora no</button></div></dialog>
+   <dialog id="pregunta" aria-labelledby="pregunta-t"><h3 id="pregunta-t">¿Quieres enviar el tique por WhatsApp?</h3><p>Se abre mi chat con tu mensaje y tu tique ya puestos. Le das a enviar y hablamos por ahí.</p><div class="correo"><a class="btn wa" id="si" href="https://wa.me/34627000784" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#send"/></svg>Sí, enviarlo</a><button type="button" class="btn claro" id="ahora-no">Ahora no</button></div></dialog>
    <div class="tique" id="tique" role="region" aria-label="Tu tique">
     <b class="cab">Iván Ledesma</b><p class="t-num"></p><p class="t-fecha"></p>
     <ul class="t-lineas"></ul>
@@ -193,7 +195,7 @@
    </div>
   </div>
   <div class="directo"><b>¿Prefieres hablarme directamente?</b>
-   <div class="correo"><a class="btn" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20tu%20web" target="_blank" rel="noopener">Escribirme por WhatsApp</a><a class="btn claro" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme un correo</a><button class="btn claro" id="copiar">Copiar mi correo</button><a class="btn claro" href="ivan">Ver mi porfolio</a></div></div>
+   <div class="correo"><a class="btn" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20tu%20web" target="_blank" rel="noopener" ><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>WhatsApp</a><a class="btn claro" href="mailto:ivanledesmamartinez2007@gmail.com"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#mail"/></svg>Correo</a><button class="btn claro" id="copiar"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#copy"/></svg><span>Copiar mi correo</span></button><a class="btn claro" href="ivan"><svg class="ic" aria-hidden="true"><use href="img/iconos.svg#layout-grid"/></svg>Mis aplicaciones</a></div></div>
   <p class="legal"><a href="legal.html">Aviso legal y privacidad</a> <a href="condiciones.html">Condiciones</a></p>
  </div>
 </section>

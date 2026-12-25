@@ -107,7 +107,7 @@ const alEntrar = {}
   })
 
   $('#copiar').onclick = async e => {
-    const b = e.target
+    const b = $('span', e.currentTarget)
     try { await navigator.clipboard.writeText('ivanledesmamartinez2007@gmail.com'); b.textContent = 'Correo copiado' }
     catch { b.textContent = 'No se ha podido copiar' }
     setTimeout(() => b.textContent = 'Copiar mi correo', 2500)
