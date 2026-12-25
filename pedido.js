@@ -2,43 +2,6 @@
 {
   const {correo: CORREO, whatsapp: WHATSAPP} = MIO
 
-  // PRECIOS en euros. Para cambiarlos, toca solo estos números.
-  const COSAS = {
-    web: ['Web sencilla', 'Una página para presentarte', 140],
-    completa: ['Web completa', 'Varias páginas y formulario', 290],
-    tienda: ['Tienda online', 'Catálogo, carrito y pagos', 490],
-    movil: ['App de Android', 'Para el móvil', 590],
-    pc: ['Programa de Windows', 'Para el ordenador', 420],
-    ia: ['Asistente o automatismo', 'Que haga tareas solo', 350],
-    otra: ['Otra cosa', 'Me la cuentas y te digo', 0],
-    hablar: ['Solo hablar', 'Una duda, un trabajo, un café', null]
-  }
-  const EXTRAS = {
-    cuentas: ['Cuentas de usuario', 90],
-    panel: ['Panel para cambiarlo tú', 120],
-    pagos: ['Cobros con tarjeta', 120],
-    ia: ['Inteligencia artificial', 150],
-    avisos: ['Avisos o correos automáticos', 45],
-    reservas: ['Reservas o citas', 90],
-    carta: ['Carta o catálogo', 45],
-    galeria: ['Galería de fotos', 30],
-    mapa: ['Mapa y horario', 20],
-    whatsapp: ['Botón de WhatsApp', 15],
-    idiomas: ['Otro idioma', 45],
-    logo: ['Logo sencillo', 60]
-  }
-  const PLAZOS = {
-    calma: ['Sin prisa', 0],
-    mes: ['En un mes', 0],
-    quincena: ['En dos semanas', 25],
-    ya: ['Lo antes posible', 40]
-  }
-  const USOS = ['Conseguir clientes', 'Vender', 'Dar citas o reservas', 'Enseñar mi trabajo', 'Organizarme por dentro', 'Otra cosa']
-  const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido'}
-  const COLORES = {'#0a7a4a': 'Verde', '#1457d9': 'Azul', '#d3222f': 'Rojo', '#ff7a3d': 'Naranja', '#ffd93b': 'Amarillo', '#e35d9b': 'Rosa', '#6b3fd4': 'Morado', '#17141c': 'Negro'}
-  const TENGO = ['Fotos', 'Textos', 'Dominio', 'Una web antigua']
-
-  const euros = n => n.toLocaleString('es-ES') + ' €'
   const forma = $('#pedido'), tique = $('#tique'), pasos = $$('fieldset', forma), fin = $('#hecho')
   const opcion = (tipo, nombre, valor, titulo, nota, precio) =>
     `<label class="op"><input type="${tipo}" name="${nombre}" value="${valor}"><span><b>${titulo}</b>${nota ? `<small>${nota}</small>` : ''}${precio ? `<em>${precio}</em>` : ''}</span></label>`
@@ -69,34 +32,11 @@
       uso: hablar ? '' : v('uso'), negocio: hablar ? '' : v('negocio'), sector: hablar ? '' : v('sector'),
       detalle: [hablar ? '' : v('detalle'), v('mensaje')].filter(Boolean).join('\n'),
       estilo: hablar || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
-      nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
+      segundo, nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
     }
   }
   // Para hablar basta con el primer paso y el último.
   const ruta = () => lee().hablar ? [0, pasos.length - 1] : pasos.map((_, i) => i)
-  const precio = p => p.hablar ? 'Gratis' : p.cosa === 'otra' ? (p.total ? 'Desde ' + euros(p.total) : 'A medida') : euros(p.total)
-
-  const lineas = p => [
-    p.cosa && [COSAS[p.cosa][0], p.hablar ? '' : p.base ? euros(p.base) : 'a medida'],
-    ...p.extras.map(e => [EXTRAS[e][0], euros(EXTRAS[e][1])]),
-    p.prisa && [`Prisa (${PLAZOS[p.plazo][0].toLowerCase()})`, euros(p.prisa)]
-  ].filter(Boolean)
-  const datos = p => [
-    p.negocio && ['Negocio', p.negocio],
-    p.sector && ['A qué se dedica', p.sector],
-    p.uso && ['Para', p.uso],
-    p.estilo && ['Estilo', p.estilo],
-    p.estilo && ['Colores', [p.color, segundo].filter(Boolean).map(c => COLORES[c] ? `${COLORES[c]} (${c})` : c).join(' y ')],
-    p.logotipo && ['Logo', p.logotipo],
-    p.gusta && ['Le gusta', p.gusta],
-    p.tengo.length && ['Ya tiene', p.tengo.join(', ')],
-    p.plazo && ['Plazo', PLAZOS[p.plazo][0]],
-    p.nombre && ['Cliente', p.nombre],
-    p.correo && ['Correo', p.correo],
-    p.telefono && ['Teléfono', p.telefono],
-    p.nombre && ['Contestar por', p.via]
-  ].filter(Boolean)
-
   const fila = (a, b, clase = '') => {
     const li = document.createElement('li'), s = document.createElement('span'), n = document.createElement('b')
     s.textContent = a
@@ -175,7 +115,15 @@
     p.detalle && `*${p.hablar ? 'Mensaje' : 'Qué necesita'}*\n${p.detalle}`
   ].join('\n').replace(/\n{3,}/g, '\n\n').trim()
 
-  const resumen = p => ({k: p.hablar ? 'Mensaje' : 'Pedido', n: numero, f: fecha, l: lineas(p), t: p.hablar ? '' : precio(p), o: $('.t-nota').textContent, d: datos(p), x: p.detalle})
+
+  // Lo que me llega al chat: corto y como si me lo escribiera el cliente. Lo demás va en el tique.
+  const mensaje = p => [
+    `Hola Iván, soy ${p.nombre}${p.negocio ? `, de ${p.negocio}` : ''}${p.sector ? ` (${p.sector})` : ''}.`,
+    p.detalle,
+    p.gusta && `Me gusta esta: ${p.gusta}`,
+    `Mi contacto: ${[p.correo, p.telefono].filter(Boolean).join(', ')}. Mejor por ${p.via === 'Llamada' ? 'llamada' : p.via === 'Correo' ? 'correo' : 'WhatsApp'}.`,
+    `*Tiquet:* ${enlace}`
+  ].filter(Boolean).join('\n\n')
 
   // Copia de reserva a mi correo. Si no sale, no estorba: el pedido va por WhatsApp.
   const correo = async (p, t) => {
@@ -202,16 +150,15 @@
   const movil = matchMedia('(pointer: coarse)').matches, pregunta = $('#pregunta')
   const copia = () => navigator.clipboard.write([new ClipboardItem({'image/png': foto})])
   const termina = async () => {
-    const p = lee(), q = resumen(p), boton = $('#sigue')
+    const p = lee(), q = resumen(p, numero, fecha), boton = $('#sigue')
     boton.disabled = true
-    enlace = ''
+    enlace = new URL('tique', location.href.split('#')[0]).href + '#' + codigo(p, numero, hoy)
     try {
       foto = await dibujaTique(q, logo)
-      enlace = new URL('tique.html', location.href.split('#')[0]).href + '#' + await guardaTique(q)
     } catch { /* sin imagen, el pedido va igual por escrito */ }
     boton.disabled = false
-    const t = texto(p) + (enlace ? `\n\n*Ver el tique:* ${enlace}` : '')
-    $$('.wa').forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`)
+    const t = `${texto(p)}\n\nTiquet: ${enlace}`
+    $$('.wa').forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje(p))}`)
     $('#mail').href = `mailto:${CORREO}?subject=${encodeURIComponent('Pedido ' + numero)}&body=${encodeURIComponent(t.replaceAll('*', ''))}`
     $('h3', fin).textContent = `Aquí tienes tu tique, ${p.nombre}`
     $('.estado').textContent = 'Mándamelo por WhatsApp y te contesto yo mismo.'
