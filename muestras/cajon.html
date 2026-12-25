@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: frutería, mercado, tienda de barrio</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Londrina Solid";font-weight:400;font-display:block;src:url(letras/londrina-solid-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Grandstander";font-weight:100 900;font-display:block;src:url(letras/grandstander-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#ff9440;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#0b5a2b;--s:#ffffff;--c2:#ffe14a;--s2:#2b1302;--p:#ff9440;--t:#2b1302;--r:12px;--ft:"Londrina Solid";--fw:400;--fl:0;--fx:"Grandstander"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#cajon .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="cajon">
+<style>
+#cajon .demo{
+ & .texto{display:grid;grid-template-columns:1fr auto;gap:10px 48px;align-items:end;padding:34px clamp(18px,4vw,56px) 0}
+ & h3{font-size:clamp(4.6rem,15.4vw,14rem);line-height:.8;text-transform:none;margin-left:-.02em}
+ & .texto p{font-size:1.22rem;line-height:1.35;max-width:20em;margin-bottom:16px}& .lado{padding-bottom:16px;max-width:360px}
+ & .caja{position:relative;margin-top:14px}& .caja>svg{width:100%;height:clamp(390px,35vw,500px)}
+ & ul{position:absolute;inset:auto clamp(18px,4vw,56px) 22px;display:flex;justify-content:space-between;gap:14px}
+ & li{flex:0 1 210px;padding:12px 16px 14px;background:#f3e0b8;color:var(--t);rotate:var(--g);clip-path:polygon(0 4%,12% 0,55% 3%,100% 0,98% 52%,100% 97%,60% 100%,30% 97%,2% 100%,1% 50%);font-weight:600;line-height:1.2;font-size:1.05rem}& li b{display:block;font:400 2.9rem/1 var(--ft)}
+ & .pega{transform-box:fill-box;transform-origin:center;transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}& .pega:hover{rotate:25deg}
+ @media(max-width:760px){& .texto{grid-template-columns:1fr;padding-top:24px}& h3{font-size:27vw}& .lado{padding:0;max-width:none}& .caja{padding-bottom:84px;margin-top:-34px;background:linear-gradient(#0000 calc(100% - 86px),#cf9c5a 0)}& .caja>svg{width:660px;height:440px}& ul{display:grid;grid-template-columns:1fr 1fr;inset:auto 14px 16px;gap:12px}& li{padding:9px 13px 12px}}
+}
+</style>
+<div class="demo"><div class="texto"><h3>Frutas<br>Quini</h3><div class="lado"><p>Lo bueno de hoy está en la puerta. Di qué quieres y te lo preparamos para recoger.</p><button type="button" class="b">Hacer el pedido</button></div></div>
+<div class="caja"><svg viewBox="0 0 1280 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><ul><li style="--g:-2deg">Mandarina<b>1,60 €</b></li><li style="--g:1.5deg">Tomate de pera<b>1,90 €</b></li><li style="--g:-1deg">Limón<b>1,40 €</b></li><li style="--g:2deg">Sandía, media<b>3,20 €</b></li></ul></div></div>
+<script>
+{
+  const v = document.querySelector('#cajon .caja svg'), z = azar(77)
+  const grupo = (x, y, g = 0, e = 1) => S('g', {transform: `translate(${x} ${y}) rotate(${g}) scale(${e})`}, v)
+  const pega = (k, x, y, t, fondo = '#1c4fa8') => { const g = S('g', {transform: `translate(${x} ${y})`}, k), q = S('g', {class: 'pega'}, g); S('ellipse', {rx: 27, ry: 20, fill: '#fff'}, q); S('ellipse', {rx: 23, ry: 16, fill: fondo}, q); const l = S('text', {'text-anchor': 'middle', y: 6, fill: '#fff', 'font-size': 18, 'font-family': 'Londrina Solid'}, q); l.textContent = t }
+  const mandarina = (x, y, p) => { const k = grupo(x, y, z() * 50 - 25); S('ellipse', {rx: 66, ry: 60, fill: '#e85d04'}, k); S('path', {d: 'M-54 -10Q-44 -48 -4 -50', fill: 'none', stroke: '#ffa552', 'stroke-width': 11, 'stroke-linecap': 'round'}, k); for (let i = 0; i < 14; i++) S('circle', {cx: z() * 84 - 42, cy: z() * 74 - 30, r: 2, fill: '#a83c00'}, k); S('path', {d: 'M0 -56Q18 -92 58 -82Q46 -52 0 -56Z', fill: '#0b5a2b'}, k); S('path', {d: 'M0 -56Q26 -66 50 -79', fill: 'none', stroke: '#7fc06b', 'stroke-width': 3}, k); if (p) pega(k, 14, 6, 'QUINI') }
+  const tomate = (x, y, g) => { const k = grupo(x, y, g); S('path', {d: 'M-46 -30Q-30 -64 0 -60Q34 -64 46 -28Q56 24 24 66Q0 84 -24 66Q-56 24 -46 -30Z', fill: '#d1201f'}, k); S('path', {d: 'M-32 -20Q-36 20 -18 48', fill: 'none', stroke: '#ff7d6b', 'stroke-width': 10, 'stroke-linecap': 'round'}, k); S('path', {d: 'M0 -62L-32 -48L-10 -46L-14 -24L4 -44L24 -26L18 -48L38 -52Z', fill: '#0b5a2b'}, k) }
+  const limon = (x, y, g, p) => { const k = grupo(x, y, g); S('path', {d: 'M-80 2Q-76 -10 -64 -14Q-44 -48 0 -48Q46 -46 62 -14Q76 -12 80 0Q78 12 64 16Q44 48 -2 48Q-46 46 -62 16Q-76 14 -80 2Z', fill: '#ffdf2e'}, k); S('path', {d: 'M-48 -12Q-30 -34 2 -35', fill: 'none', stroke: '#fff6b0', 'stroke-width': 9, 'stroke-linecap': 'round'}, k); if (p) pega(k, 8, 8, 'QUINI', '#c22a1c') }
+  const sandia = (x, y, g, r) => { const k = grupo(x, y, g), a = q => `M${-r * q} 0A${r * q} ${r * q} 0 0 1 ${r * q} 0Z`; S('path', {d: a(1), fill: '#0b5a2b'}, k); S('path', {d: a(.95), fill: '#d8efb4'}, k); S('path', {d: a(.88), fill: '#e8293b'}, k); for (const [q, n] of [[.32, 3], [.55, 5], [.73, 7]]) for (let i = 0; i < n; i++) { const t = Math.PI * (i + .6) / (n + .2); S('ellipse', {cx: -Math.cos(t) * r * q, cy: -Math.sin(t) * r * q, rx: 4.5, ry: 8.5, fill: '#2b1302', transform: `rotate(${(t - Math.PI / 2) * 57.3} ${-Math.cos(t) * r * q} ${-Math.sin(t) * r * q})`}, k) } }
+  // De atrás hacia delante
+  sandia(1010, 318, -12, 230)
+  for (const [x, y] of [[70, 196], [190, 170], [310, 206]]) mandarina(x, y)
+  for (const [x, y, g] of [[440, 210, 14], [540, 182, -22], [636, 214, 30]]) tomate(x, y, g)
+  limon(740, 196, -24)
+  mandarina(20, 292); mandarina(132, 276, 1); mandarina(254, 284); mandarina(370, 296, 1)
+  tomate(486, 296, -30); tomate(590, 300, 12); limon(706, 290, 14, 1); limon(822, 310, -16); limon(920, 330, 20, 1)
+  limon(1200, 326, -30)
+  // Cajón de listones
+  S('path', {d: 'M0 350H1280V480H0Z', fill: '#5c3a12'}, v)
+  for (const [y, h, k] of [[340, 62, '#d9a868'], [410, 80, '#cf9c5a']]) { S('path', {d: `M0 ${y}H1280V${y + h}H0Z`, fill: k}, v); for (let i = 0; i < 16; i++) { const x = z() * 1200, q = y + 8 + z() * (h - 16); S('path', {d: `M${x} ${q}q${60 + z() * 60} ${z() * 8 - 4} ${130 + z() * 130} 0`, fill: 'none', stroke: '#b98343', 'stroke-width': 2.5}, v) } }
+  for (const x of [0, 426, 853, 1250]) { S('path', {d: `M${x} 326h30v160h-30Z`, fill: '#b98343'}, v); for (const y of [360, 385, 430, 460]) S('circle', {cx: x + 15, cy: y, r: 4, fill: '#5c3a12'}, v) }
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'cajon', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

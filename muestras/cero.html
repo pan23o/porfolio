@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: barbería moderna, tatuaje, tienda de zapatillas</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Unbounded";font-weight:200 900;font-display:block;src:url(letras/unbounded-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-weight:100 800;font-display:block;src:url(letras/sora-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#c9bbf7;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#1c1138;--s:#ffffff;--c2:#ff6b35;--s2:#1c1138;--p:#c9bbf7;--t:#1c1138;--r:14px;--ft:"Unbounded";--fw:800;--fl:-.04em;--fx:"Sora"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#cero .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="cero">
+<style>
+#cero .demo{min-height:680px;display:grid;align-content:end;
+ & canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+ & .abajo{display:grid;grid-template-columns:1.35fr 1fr;gap:26px clamp(28px,5vw,80px);align-items:end;padding:0 clamp(18px,4vw,56px) 44px}
+ & h3{font-size:clamp(2.9rem,8.3vw,7.6rem);line-height:.9}
+ & .abajo p{font-size:1.2rem;line-height:1.4;margin:16px 0 20px;max-width:24em}
+ & .mando{padding:22px 24px 18px;background:var(--c);color:var(--s);border-radius:var(--r)}
+ & label{display:block;font-weight:600}
+ & output{display:flex;align-items:baseline;gap:14px;margin:6px 0 2px;font-weight:500}& output b{font:800 3.6rem/1 var(--ft);color:var(--c2);letter-spacing:-.06em}
+ & input{appearance:none;width:100%;height:48px;margin:0;background:linear-gradient(#c9bbf7,#c9bbf7) center/100% 6px no-repeat;cursor:grab}
+ & input::-webkit-slider-thumb{appearance:none;width:34px;height:44px;border-radius:8px;background:var(--c2);border:0}& input::-moz-range-thumb{width:34px;height:44px;border-radius:8px;background:var(--c2);border:0}
+ @media(max-width:860px){min-height:800px;& .abajo{grid-template-columns:1fr;padding-bottom:26px}& h3{font-size:13.4vw}& .mando{padding:18px}}
+}
+</style>
+<div class="demo"><canvas aria-hidden="true"></canvas><div class="abajo"><div><h3>Barbería Norte</h3><p>Degradados, líneas y barba. Eliges el número, traes foto o te dejas llevar.</p><button type="button" class="b dos">Pedir cita</button></div>
+<div class="mando"><label for="numero-maquina">¿A qué número te lo dejo?</label><output for="numero-maquina"><b>3</b><span>unos 10 mm</span></output><input id="numero-maquina" type="range" min="0" max="5" step="1" value="4"></div></div></div>
+<script>
+{
+  // Número de la máquina y milímetros que deja, según las guías habituales
+  const N = [['0', 'casi al ras', .7], ['0,5', '1,5 mm', 1.5], ['1', 'unos 3 mm', 3], ['2', 'unos 6 mm', 6], ['3', 'unos 10 mm', 10], ['4', 'unos 13 mm', 13]]
+  const d = document.querySelector('#cero .demo'), v = d.querySelector('canvas'), r = d.querySelector('input'), ctx = v.getContext('2d')
+  let mm = 10, cuadro
+  const pinta = () => {
+    const w = d.clientWidth, h = d.clientHeight, q = Math.min(2, devicePixelRatio || 1), z = azar(99), hasta = h * (w > 860 ? .5 : .41)
+    if (v.width !== w * q || v.height !== h * q) { v.width = w * q; v.height = h * q }
+    ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, w, h); ctx.strokeStyle = '#1c1138'; ctx.lineCap = 'round'
+    for (let y = -70; y < hasta; y += 9) { const t = Math.max(0, y / hasta), largo = mm * 6.4 * (1 - t) ** 1.25; ctx.lineWidth = 1 + 1.5 * (1 - t); ctx.beginPath()
+      for (let x = -20; x < w + 30; x += 8) { const a = x + z() * 8, b = y + z() * 9, g = 1.45 + Math.sin(x / 170 + y / 120) * .3 + (z() - .5) * .3, l = largo * (.75 + z() * .5) + .6; if (z() < t * .75) continue
+        ctx.moveTo(a, b); ctx.quadraticCurveTo(a + Math.cos(g) * l * .5 + l * .08, b + Math.sin(g) * l * .5, a + Math.cos(g) * l, b + Math.sin(g) * l) }
+      ctx.stroke() }
+  }
+  const va = fin => { cancelAnimationFrame(cuadro); if (quieto) { mm = fin; return pinta() } const paso = () => { mm += (fin - mm) * .22; if (Math.abs(fin - mm) < .05) mm = fin; pinta(); if (mm !== fin) cuadro = requestAnimationFrame(paso) }; paso() }
+  r.oninput = () => { const n = N[r.value]; d.querySelector('output b').textContent = n[0]; d.querySelector('output span').textContent = n[1]; r.setAttribute('aria-valuetext', `Número ${n[0]}, ${n[1]}`); va(n[2]) }
+  r.setAttribute('aria-valuetext', 'Número 3, unos 10 mm')
+  new ResizeObserver(pinta).observe(d)
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'cero', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: peluquería, colorista</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Sansita Swashed";font-weight:700;font-display:block;src:url(letras/sansita-swashed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:block;src:url(letras/figtree-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#f9c9d4;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#7b1335;--s:#ffffff;--c2:#1d5a50;--s2:#ffffff;--p:#f9c9d4;--t:#3c0a1c;--r:22px;--ft:"Sansita Swashed";--fw:700;--fl:-.02em;--fx:"Figtree"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#mechas .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="mechas">
+<style>
+#mechas .demo{display:grid;grid-template-columns:1fr minmax(0,min(620px,49vw));gap:20px clamp(24px,4vw,60px);min-height:680px;padding-left:clamp(18px,4vw,56px);
+ & .texto{align-self:center;padding:40px 0}
+ & h3{color:var(--c);font-size:clamp(3.4rem,6.7vw,7rem);line-height:.92}
+ & .texto p{font-size:1.25rem;line-height:1.45;margin:20px 0;max-width:22em}
+ & .tono{display:flex;align-items:center;gap:14px;margin:22px 0 0;font-size:1.12rem}& .tono i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--k)}& .tono b{display:block;font:700 1.5rem/1.15 var(--ft);color:var(--c)}
+ & .mechones{display:flex;align-items:flex-start;gap:0;padding-right:clamp(8px,2vw,28px)}
+ & .mechones button{position:relative;flex:1;height:var(--l);transition:height .45s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 5px 0 #3c0a1c22)}& .mechones button[aria-pressed=true]{height:calc(var(--l) + 76px)}
+ & .mechones svg{position:absolute;inset:0;width:100%;height:100%}
+ & .mechones span{position:absolute;left:50%;top:22px;translate:-50%;padding:4px 8px;border-radius:6px;background:#fff;color:var(--t);font-weight:700;font-size:16px;line-height:1.3}
+ & .mechones button:focus-visible{outline-offset:-4px;outline-color:#fff}
+ @media(max-width:940px){grid-template-columns:1fr;padding-left:0;& .mechones{order:-1;height:350px;padding:0 6px}& .mechones button{height:calc(var(--l)*.52)}& .mechones button[aria-pressed=true]{height:calc(var(--l)*.52 + 44px)}& .texto{padding:0 18px 34px}& h3{font-size:min(16vw,7rem)}& .mechones span{padding:3px 4px}}
+}
+</style>
+<div class="demo"><div class="texto"><h3>Peluquería Rosario</h3><p>Trae una foto o toca un mechón. Antes de teñir probamos el tono en tu pelo.</p><div class="fila"><button type="button" class="b">Pedir cita</button><button type="button" class="b dos">Ver precios</button></div><div class="tono" role="status"><i></i><div><b></b><span></span></div></div></div>
+<div class="mechones" role="group" aria-label="Carta de color"></div></div>
+<script>
+{
+  const T = [['1.0', 'Negro', '#1d1719', '#4a3d44', 'Sin reflejo'], ['4.65', 'Castaño caoba', '#4d1622', '#8e3140', 'Reflejo rojizo oscuro'], ['5.3', 'Castaño dorado', '#5a3820', '#96653c', 'Reflejo cálido'], ['7.44', 'Rubio cobrizo', '#b04a17', '#e98a45', 'Cobre intenso'], ['8.3', 'Rubio claro dorado', '#c08a35', '#eec678', 'Reflejo cálido'], ['10.1', 'Rubio muy claro ceniza', '#c9bda6', '#f1eadb', 'Reflejo frío']]
+  const L = [560, 500, 590, 520, 570, 480], caja = document.querySelector('#mechas .mechones'), z = azar(23), t = document.querySelector('#mechas .tono')
+  const b = T.map(([n, nombre, os, cl], i) => {
+    const e = document.createElement('button'); e.type = 'button'; e.style.setProperty('--l', L[i] + 'px'); e.setAttribute('aria-label', `${n}, ${nombre}`)
+    const v = S('svg', {viewBox: '0 0 100 560', preserveAspectRatio: 'none', 'aria-hidden': 'true'}, e)
+    // Cada mechón: una onda ancha que acaba en punta y hebras que la siguen
+    const x = (y, k) => { const q = y / 560, a = 41 * (q < .62 ? 1 : Math.max(.02, 1 - ((q - .62) / .38) ** 1.7)); return 50 + Math.sin(q * 9 + i * 1.3) * 9 * Math.min(1, q * 2) + k * a }
+    const linea = k => [...Array(29)].map((_, j) => `${x(j * 20, k).toFixed(1)} ${j * 20}`)
+    S('path', {d: 'M' + linea(-1).join('L') + 'L' + linea(1).reverse().join('L') + 'Z', fill: os}, v)
+    for (let h = 0; h < 15; h++) S('path', {d: 'M' + linea(z() * 1.8 - .9).join('L'), fill: 'none', stroke: h % 3 ? cl : os, 'stroke-width': 1.5 + z() * 5, opacity: h % 3 ? .3 + z() * .6 : .8}, v)
+    const s = document.createElement('span'); s.textContent = n; e.append(s); caja.append(e); return e
+  })
+  const pon = i => { unaDe(b, b[i]); t.style.setProperty('--k', T[i][2]); t.querySelector('b').textContent = T[i][1]; t.querySelector('span').textContent = T[i][4] }
+  b.forEach((e, i) => e.onclick = () => pon(i)); pon(3)
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'mechas', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

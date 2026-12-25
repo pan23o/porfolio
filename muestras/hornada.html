@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: panadería, pastelería, obrador</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Bagel Fat One";font-weight:400;font-display:block;src:url(letras/bagel-fat-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Gabarito";font-weight:400 900;font-display:block;src:url(letras/gabarito-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#f6bd3b;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#5b2410;--s:#fff3d6;--c2:#fff3d6;--s2:#3a1609;--p:#f6bd3b;--t:#3a1609;--r:18px;--ft:"Bagel Fat One";--fw:400;--fl:0;--fx:"Gabarito"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#hornada .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="hornada">
+<style>
+#hornada .demo{text-align:center;
+ & .alto{padding:42px 18px 0}
+ & h3{font-size:clamp(4.4rem,16.5vw,15rem);line-height:.9;padding-bottom:.14em}& h3 small{display:block;font-size:.3em;margin-bottom:.1em}
+ & .alto p{margin:18px auto 20px;font-size:1.25rem;line-height:1.4;max-width:26em}
+ & .hogaza{position:relative;margin:34px -7% 0;padding:118px calc(7% + 18px) 44px;background:#7a3a14;color:#fff3d6;border-radius:50% 50% 0 0/250px 250px 0 0;box-shadow:inset 0 16px 0 #c7762f,inset 0 34px 0 #9d541f}
+ & .hogaza svg{position:absolute;inset:0 0 auto;width:100%;height:150px}
+ & .hogaza h4{margin:0 0 16px;font:600 1.3rem var(--fx)}
+ & ol{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:auto;text-align:left}
+ & li{padding:14px 18px 18px;border-top:5px solid #c7762f;font-size:1.1rem;line-height:1.35}& li b{display:block;font:400 2.5rem/1 var(--ft);margin-bottom:6px}
+ & li[aria-current]{background:var(--c2);color:var(--s2);border-color:var(--c2);border-radius:var(--r)}
+ @media(max-width:760px){& .hogaza{padding-top:96px;margin-inline:-14%;padding-inline:calc(14% + 14px);border-radius:50% 50% 0 0/130px 130px 0 0}& .hogaza svg{height:100px}& ol{grid-template-columns:1fr 1fr;gap:12px 0}& li{padding-inline:12px}}
+}
+</style>
+<div class="demo"><div class="alto"><h3><small>Panadería</small>Espiga</h3><p>Pan de horno de piedra. Si te guardamos la barra, no hace falta que madrugues.</p><button type="button" class="b">Encargar pan</button></div>
+<div class="hogaza"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><g fill="#f0c27a"><path d="M330 62Q400 26 440 92Q386 60 330 62Z"/><path d="M470 40Q548 14 580 96Q530 50 470 40Z"/><path d="M620 32Q698 20 716 96Q676 48 620 32Z"/><path d="M768 40Q838 42 846 100Q816 60 768 40Z"/></g></svg>
+<h4>A qué hora sale cada pan</h4><ol><li data-h="7"><b>7:00</b>Barra y bollos</li><li data-h="8.5"><b>8:30</b>Molletes</li><li data-h="11"><b>11:00</b>Hogaza y centeno</li><li data-h="17.5"><b>17:30</b>Barra de la tarde</li></ol></div></div>
+<script>
+{
+  const a = new Date(), h = a.getHours() + a.getMinutes() / 60, l = [...document.querySelectorAll('#hornada li')]
+  // La que viene ahora; si ya no quedan, la primera de mañana
+  ;(l.find(x => +x.dataset.h >= h) || l[0]).setAttribute('aria-current', 'time')
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'hornada', oficio = 'Panadería'
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: barbería clásica, sastre, zapatero</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Federo";font-weight:400;font-display:block;src:url(letras/federo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:100 900;font-display:block;src:url(letras/jost-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#4f1220;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#e6b450;--s:#2b0a10;--c2:#f1e9dd;--s2:#2b0a10;--p:#4f1220;--t:#fff6ea;--r:0px;--ft:"Federo";--fw:400;--fl:0;--fx:"Jost"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#navaja .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="navaja">
+<style>
+#navaja .demo{padding:34px clamp(92px,11vw,170px) 44px;text-align:center;
+ & .poste{position:absolute;inset:34px auto 44px clamp(28px,3.6vw,56px);width:44px;border-radius:22px;background:repeating-linear-gradient(-45deg,#f1e9dd 0 18px,#c2243a 18px 36px,#f1e9dd 36px 54px,#24478f 54px 72px);background-size:101.823px 101.823px;animation:poste 5s linear infinite;box-shadow:0 0 0 4px var(--p),0 0 0 7px var(--c)}
+ & .poste:after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(90deg,#2b0a1066,#fff6 30%,#0000 55%,#2b0a1080)}
+ & .poste+.poste{left:auto;right:clamp(28px,3.6vw,56px)}
+ & .rotulo{width:100%;max-width:900px;margin:auto}
+ & .rotulo text{font-family:var(--ft);text-anchor:middle}
+ & .fila{justify-content:center;margin-top:22px}& p{font-size:1.2rem;max-width:30em;margin:auto}
+ & ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;max-width:760px;margin:26px auto 0;text-align:left;font-size:1.15rem}
+ & li{display:flex;align-items:baseline;gap:10px;padding:7px 0}& li i{flex:1;border-bottom:3px dotted var(--c);translate:0 -4px}& li b{font:400 1.6rem/1.2 var(--ft);color:var(--c)}
+ @media(max-width:760px){padding:26px 18px 34px 72px;& .poste{left:18px;width:34px;inset-block:26px 34px}& .poste+.poste{display:none}& ul{grid-template-columns:1fr}& .b{flex:1 1 100%}& .rotulo{margin-left:-6px;width:calc(100% + 12px)}}
+}
+@keyframes poste{to{background-position:0 -101.823px}}
+</style>
+<div class="demo"><div class="poste" aria-hidden="true"></div><div class="poste" aria-hidden="true"></div>
+<h3><svg class="rotulo" viewBox="0 0 800 372" role="img" aria-label="Barbería Molina"><defs><path id="arco-navaja" d="M50 214Q400 -26 750 214"/><linearGradient id="oro-navaja" x2="0" y2="1"><stop stop-color="#fbe3a2"/><stop offset=".52" stop-color="#e6b450"/><stop offset=".54" stop-color="#c98f2c"/><stop offset="1" stop-color="#f3cf7d"/></linearGradient></defs>
+<g font-size="146" fill="#220509" transform="translate(6 8)"><text textLength="700"><textPath href="#arco-navaja" startOffset="50%">Barbería</textPath></text></g>
+<g font-size="146" fill="url(#oro-navaja)"><text textLength="700"><textPath href="#arco-navaja" startOffset="50%">Barbería</textPath></text></g>
+<text x="406" y="318" font-size="164" fill="#220509">Molina</text><text x="400" y="310" font-size="164" fill="url(#oro-navaja)">Molina</text>
+<path d="M60 344H360M440 344H740" stroke="#e6b450" stroke-width="4"/><path d="M400 330l14 14-14 14-14-14Z" fill="#e6b450"/></svg></h3>
+<p>Corte a tijera y afeitado con toalla caliente. Con cita o esperando en el sillón.</p>
+<div class="fila"><button type="button" class="b">Pedir cita</button><button type="button" class="b dos">Llamar</button></div>
+<ul><li>Corte<i></i><b>12 €</b></li><li>Afeitado a navaja<i></i><b>11 €</b></li><li>Corte y barba<i></i><b>19 €</b></li><li>Arreglo de cuello<i></i><b>5 €</b></li></ul></div>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'navaja', oficio = 'Barbería'
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

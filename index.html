@@ -14,10 +14,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#064e2f">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icono.svg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="preload" href="letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="muestras/rotulos.css">
 <link rel="stylesheet" href="estilo.css">
 <script>if (/^#(proyectos|sobre-mi|trabajo|kcalculator|alfred|lolbits|onebase)$/.test(location.hash)) location.replace('ivan' + location.hash) // enlaces de antes</script>
 </head>
@@ -25,7 +25,7 @@
 
 <header class="barra">
  <a class="yo" href="#inicio">Iván Ledesma</a>
- <nav class="partes" aria-label="Secciones"><a href="#encargos">A medida</a><a href="#webs">Ya hechas</a><a href="#panel">El panel</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a><a class="otra" href="ivan">Mi porfolio</a></nav>
+ <nav class="partes" aria-label="Secciones"><a href="#encargos">Precios</a><a href="#pasos">Cómo va</a><a href="#webs">Ya hechas</a><a href="#panel">El panel</a><a href="#dudas">Dudas</a><a class="otra" href="ivan">Mi porfolio</a></nav>
  <a class="contacto" href="#contacto">Contacto</a>
 </header>
 
@@ -33,36 +33,47 @@
 <section class="vista" id="v-inicio">
 
  <div class="calle" id="negocios">
-  <div class="oferta">
-   <h1 tabindex="-1">Webs, tiendas y apps para tu negocio</h1>
-   <p>Soy Iván. Te lo hago a medida desde 140&nbsp;€, o eliges una web ya hecha por 220&nbsp;€ y le pones tu nombre.</p>
-   <div class="correo"><a class="btn sol" href="#encargos">Ver lo que hago</a><a class="btn claro" href="#webs">Webs ya hechas</a></div>
-   <p class="wasa"><a href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">O escríbeme por WhatsApp</a></p>
+  <div class="rotula">
+   <h1 tabindex="-1">La web de <span class="oculto">tu negocio</span></h1>
+   <label class="tunombre"><span class="oculto">Nombre de tu negocio</span><input maxlength="40" autocomplete="organization" placeholder="tu negocio" enterkeyhint="done"></label>
   </div>
-  <div class="local" data-tipo="restaurante">
-   <label class="tunombre"><span>Escribe en el cartel cómo se llama tu negocio</span><input maxlength="40" autocomplete="organization" placeholder="Bar Manolo"></label>
+  <p class="entrada">Escribe el nombre, elige a qué te dedicas y mira por dónde empezaríamos. Soy Iván y te la hago desde 140&nbsp;€.</p>
+  <ul class="rotulos" aria-label="A qué te dedicas"><li><button type="button" class="r-navaja" data-e="navaja" aria-pressed="false">Barbería</button></li><li><button type="button" class="r-lonja" data-e="lonja" aria-pressed="false">Marisquería</button></li><li><button type="button" class="r-ramo" data-e="ramo" aria-pressed="false">Floristería</button></li><li><button type="button" class="r-disco" data-e="disco" aria-pressed="false">Gimnasio</button></li><li><button type="button" class="r-hornada" data-e="hornada" aria-pressed="false">Panadería</button></li><li><button type="button" class="r-mechas" data-e="mechas" aria-pressed="false">Peluquería</button></li><li><button type="button" class="r-azulejo" data-e="azulejo" aria-pressed="false">Bar de tapas</button></li><li><button type="button" class="r-testigo" data-e="testigo" aria-pressed="false">Taller</button></li><li><button type="button" class="r-respira" data-e="respira" aria-pressed="false">Yoga</button></li><li><button type="button" class="r-cajon" data-e="cajon" aria-pressed="false">Frutería</button></li><li><button type="button" class="r-percha" data-e="percha" aria-pressed="false">Ropa</button></li><li><button type="button" class="r-formica" data-e="formica" aria-pressed="false">Cafetería</button></li><li><button type="button" class="r-consulta" data-e="consulta" aria-pressed="false">Clínica</button></li><li><button type="button" class="r-cero" data-e="cero" aria-pressed="false">Barbería moderna</button></li><li><button type="button" class="r-crema" data-e="crema" aria-pressed="false">Estética</button></li><li><button type="button" class="r-obra" data-e="obra" aria-pressed="false">Reformas</button></li></ul>
+  <div class="local r-navaja">
    <div class="toldo" aria-hidden="true"></div>
-   <a class="luna" href="webs/restaurante.html" aria-label="Entrar en la web de muestra del restaurante"><img src="img/web-restaurante.webp" alt="" width="720" height="450"><b>Entrar</b></a>
-   <div class="tipos" role="group" aria-label="Tipo de negocio"><button type="button" data-tipo="restaurante" aria-pressed="true">Restaurante</button><button type="button" data-tipo="barberia" aria-pressed="false">Barbería</button><button type="button" data-tipo="gimnasio" aria-pressed="false">Gimnasio</button></div>
+   <div class="luna"><div class="vista-pc"></div><div class="persiana" aria-hidden="true"></div></div>
+   <div class="vista-movil" aria-hidden="true"></div>
+   <div class="acera"><button type="button" class="btn marca" id="una-asi">Quiero una así</button><a class="btn claro" id="entera" href="muestras/navaja.html" target="_blank" rel="noopener">Verla entera</a><a class="suelto" href="https://wa.me/34627000784?text=Hola%20Iv%C3%A1n%2C%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Escribirme por WhatsApp</a><p>Muestras con textos y precios inventados. La tuya la diseño desde cero.</p></div>
   </div>
  </div>
 
  <div class="encargos" id="encargos">
   <h2 tabindex="-1">¿Qué te hago?</h2>
-  <p class="lema">Hecho desde cero para tu negocio. Ves el diseño antes de pagar nada, y los cambios que me pidas son gratis.</p>
-  <ul class="folleto">
-   <li class="e-web"><div class="dib" aria-hidden="true"><div class="hoja"><i></i><b></b><b></b><u></u></div></div><div class="que"><h3>Web sencilla</h3><p>Una página con quién eres, qué haces, dónde estás y cómo llamarte.</p><p class="desde"><small>desde</small> <b>140&nbsp;€</b></p><a class="btn" href="#contacto" data-encarga="web" aria-label="Pedirla: Web sencilla">Pedirla</a></div></li>
-   <li class="e-completa"><div class="dib" aria-hidden="true"><img src="img/onebase.webp" alt="" width="921" height="728" loading="lazy"></div><div class="que"><h3>Web completa</h3><p>Varias páginas diseñadas desde cero y un formulario para que te escriban. <a href="ivan#onebase">Mira OneBase, que es mía</a></p><p class="desde"><small>desde</small> <b>290&nbsp;€</b></p><a class="btn" href="#contacto" data-encarga="completa" aria-label="Pedirla: Web completa">Pedirla</a></div></li>
-   <li class="e-tienda"><div class="dib" aria-hidden="true"><div class="hoja puesto"><i></i><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="que"><h3>Tienda online</h3><p>Tus productos, un carrito y el pago con tarjeta. Vendes con la persiana bajada.</p><p class="desde"><small>desde</small> <b>490&nbsp;€</b></p><a class="btn" href="#contacto" data-encarga="tienda" aria-label="Pedirla: Tienda online">Pedirla</a></div></li>
-   <li class="e-movil"><div class="dib" aria-hidden="true"><img src="img/kcal.webp" alt="" width="780" height="1688" loading="lazy"></div><div class="que"><h3>App de Android</h3><p>Para que tus clientes o tu equipo te lleven en el móvil. <a href="ivan#kcalculator">Mira KCALculator, que es mía</a></p><p class="desde"><small>desde</small> <b>590&nbsp;€</b></p><a class="btn" href="#contacto" data-encarga="movil" aria-label="Pedirla: App de Android">Pedirla</a></div></li>
-   <li class="e-pc"><div class="dib" aria-hidden="true"><img src="img/lolbits.webp" alt="" width="1600" height="1000" loading="lazy"></div><div class="que"><h3>Programa de Windows</h3><p>Para dejar de hacer a mano lo que repites cada día en el ordenador. <a href="ivan#lolbits">Mira LOLBITS, que es mía</a></p><p class="desde"><small>desde</small> <b>420&nbsp;€</b></p><a class="btn" href="#contacto" data-encarga="pc" aria-label="Pedirlo: Programa de Windows">Pedirlo</a></div></li>
-   <li class="e-otra"><div class="que"><h3>¿No sabes cuál o es otra cosa?</h3><p>Dime cuánto te quieres gastar y te digo qué te puedo hacer. O cuéntamelo y ya está.</p></div><div class="correo"><a class="btn sol" href="#contacto" data-encarga="">Decirte mi presupuesto</a><a class="btn claro" href="#contacto" data-encarga="otra">Contártelo</a></div></li>
+  <p class="lema">Ves el diseño antes de pagar nada, y los cambios que me pidas son gratis.</p>
+  <ul class="lineal">
+   <li><a class="etiqueta" href="#contacto" data-encarga="web"><span class="cifra"><small>desde</small><b>140<i>€</i></b></span><span class="nombre"><b>Web sencilla</b><span>Quién eres, qué haces, dónde estás y cómo llamarte.</span><em>Pedirla</em></span></a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="completa"><span class="cifra"><small>desde</small><b>290<i>€</i></b></span><span class="nombre"><b>Web completa</b><span>Varias páginas y un formulario para que te escriban.</span><em>Pedirla</em></span></a><a class="mira" href="ivan#onebase">Mira OneBase, que es mía</a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="tienda"><span class="cifra"><small>desde</small><b>490<i>€</i></b></span><span class="nombre"><b>Tienda online</b><span>Tus productos, un carrito y el pago con tarjeta.</span><em>Pedirla</em></span></a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="movil"><span class="cifra"><small>desde</small><b>590<i>€</i></b></span><span class="nombre"><b>App de Android</b><span>Para que tus clientes o tu equipo te lleven en el móvil.</span><em>Pedirla</em></span></a><a class="mira" href="ivan#kcalculator">Mira KCALculator, que es mía</a></li>
+   <li><a class="etiqueta" href="#contacto" data-encarga="pc"><span class="cifra"><small>desde</small><b>420<i>€</i></b></span><span class="nombre"><b>Programa de Windows</b><span>Para dejar de repetir a mano lo mismo cada día.</span><em>Pedirlo</em></span></a><a class="mira" href="ivan#lolbits">Mira LOLBITS, que es mía</a></li>
+   <li><a class="etiqueta hecha" href="#webs"><span class="cifra"><small>todo por</small><b>220<i>€</i></b></span><span class="nombre"><b>Web ya hecha</b><span>Le pones tu nombre y tus colores. Con dominio y panel.</span><em>Ver las tres</em></span></a></li>
   </ul>
+  <div class="nosabes"><p><b>¿Es otra cosa, o no sabes cuál?</b> Dime cuánto te quieres gastar y te digo qué te puedo hacer.</p><div class="correo"><a class="btn" href="#contacto" data-encarga="">Decirte mi presupuesto</a><a class="btn claro" href="#contacto" data-encarga="otra">Contártelo</a></div></div>
+ </div>
+
+ <div class="pasos" id="pasos">
+  <h2 tabindex="-1">Primero la ves, luego la pagas</h2>
+  <ol>
+   <li><div class="obra o1" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>0&nbsp;€</strong><h3>Me lo cuentas</h3><p>Me mandas el tique y cerramos el precio por WhatsApp.</p></li>
+   <li><div class="obra o2" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>0&nbsp;€</strong><h3>Ves el diseño</h3><p>Todavía sin funcionar. Me dices qué cambiarías.</p></li>
+   <li><div class="obra o3" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>25&nbsp;%</strong><h3>Das el visto bueno</h3><p>La hago de verdad, te mando versiones y la retocamos.</p></li>
+   <li><div class="obra o4" aria-hidden="true"><i></i><b></b><b></b><u></u><s></s></div><strong>75&nbsp;%</strong><h3>Es tuya</h3><p>Pagas lo que queda cuando la versión final te guste.</p></li>
+  </ol>
  </div>
 
  <div class="hechas" id="webs">
-  <h2 tabindex="-1">O elige una ya hecha, 220&nbsp;€</h2>
-  <p class="lema">Ábrelas y pruébalas. Los negocios de muestra son inventados.</p>
+  <div class="junto"><h2 tabindex="-1">¿Con prisa? Estas ya están hechas</h2>
+  <p class="lema">220&nbsp;€ con tu nombre, tus fotos, el dominio y un panel para cambiarlas. Ábrelas y pruébalas: los negocios son inventados.</p></div>
   <ul class="escaparate">
    <li><a class="ventana" href="webs/restaurante.html"><img src="img/web-restaurante.webp" alt="Web de muestra: restaurante" width="720" height="450" loading="lazy"></a><h3>Restaurante</h3><p>Menú del día, carta con precios y pedir mesa.</p><div><a class="btn" href="webs/restaurante.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="restaurante">La quiero</a></div></li>
    <li><a class="ventana" href="webs/barberia.html"><img src="img/web-barberia.webp" alt="Web de muestra: barbería" width="720" height="450" loading="lazy"></a><h3>Barbería</h3><p>Lista de precios y cita con día, hora y barbero.</p><div><a class="btn" href="webs/barberia.html">Abrirla</a><a class="btn claro" href="#contacto" data-quiero="barberia">La quiero</a></div></li>
@@ -73,7 +84,7 @@
  <div class="vivo" id="panel">
   <div class="mando">
    <h2 tabindex="-1">Cambias el precio y ya está</h2>
-   <p class="lema">Esto es la web del restaurante, de verdad. Toca algo y mírala.</p>
+   <p class="lema">Toca algo aquí y mira el móvil: es la web del restaurante, de verdad.</p>
    <form>
     <label class="campo"><span>Precio del menú</span><input id="v-precio" inputmode="decimal" maxlength="6" value="12"></label>
     <label class="campo"><span>Primer plato de hoy</span><input id="v-plato" maxlength="60" value="Potaje de garbanzos con espinacas"></label>
@@ -85,19 +96,17 @@
  </div>
 
  <div class="porque" id="precio">
-  <h2 tabindex="-1">Por qué cuesta 220&nbsp;€</h2>
-  <p class="lema">Es lo que cobro por cada cosa cuando hago una web desde cero. La base de estas ya está hecha, y eso te lo descuento.</p>
+  <h2 tabindex="-1">De dónde salen los 220&nbsp;€</h2>
   <div class="cuentas">
    <div class="cuenta"><b>Web para tu negocio</b><ul></ul><p class="suma"><span>Total</span><strong></strong></p><small>Desde el segundo año, <span class="cuota"></span> al año</small></div>
    <div class="donde-va">
-    <h3>Dónde está puesta tu web</h3>
-    <p>En Cloudflare, una empresa que tiene ordenadores encendidos día y noche por todo el mundo. Así tu web se abre rápido y no depende de mi ordenador ni del tuyo. La subo yo y lleva el candado de web segura.</p>
-    <h3>Cómo se compra tu dominio</h3>
-    <ol><li>Me dices el nombre que quieres, como barmanolo.es, y miro si está libre.</li><li>Lo registro a tu nombre, con tus datos, en una empresa autorizada para vender dominios.</li><li>Lo conecto con tu web. Un dominio se paga cada año: un .es sale por unos 10&nbsp;€. Si quieres otro, como .com, te digo antes si cambia el precio.</li></ol>
-    <h3>Por qué pagas 30&nbsp;€ desde el segundo año</h3>
-    <p>La web no sube: se paga una vez. Lo que se renueva es el dominio, que es como un alquiler y vence cada año. El primero va dentro de los 220&nbsp;€. Después, unos 10&nbsp;€ pagan el dominio, y el resto, que yo lo renueve a tiempo, mire que la web siga funcionando y te atienda si algo falla.</p>
-    <ol class="anos"><li><span>Primer año</span><b>220&nbsp;€</b><small>La web y el dominio</small></li><li><span>Segundo año</span><b>30&nbsp;€</b><small>Dominio y mantenimiento</small></li><li><span>Los siguientes</span><b>30&nbsp;€</b><small>Lo mismo cada año</small></li></ol>
-    <p>Si un año no quieres seguir, no pagas: te doy una copia y el dominio sigue siendo tuyo.</p>
+    <p class="lema">Es lo que cobro por cada cosa cuando parto de cero. La base de estas ya está hecha, y eso te lo descuento.</p>
+    <ol class="anos"><li><span>Primer año</span><b>220&nbsp;€</b><small>La web y el dominio</small></li><li><span>Segundo</span><b>30&nbsp;€</b><small>Dominio y mantenimiento</small></li><li><span>Los siguientes</span><b>30&nbsp;€</b><small>Lo mismo cada año</small></li></ol>
+    <div class="pliegues">
+     <details name="precio"><summary>Por qué pagas 30&nbsp;€ desde el segundo año</summary><p>La web se paga una vez. Lo que se renueva es el dominio, que es como un alquiler y vence cada año. Unos 10&nbsp;€ son del dominio; el resto, que yo lo renueve a tiempo, mire que la web siga funcionando y te atienda si algo falla.</p><p>Si un año no quieres seguir, me lo dices: la web se quita, te doy una copia y el dominio sigue siendo tuyo.</p></details>
+     <details name="precio"><summary>Cómo se compra tu dominio</summary><ol><li>Me dices el nombre que quieres, como barmanolo.es, y miro si está libre.</li><li>Lo registro a tu nombre, con tus datos, en una empresa autorizada para vender dominios.</li><li>Lo conecto con tu web.</li></ol><p>Un .es sale por unos 10&nbsp;€ al año. Si quieres otro, como .com, te digo antes si cambia el precio.</p></details>
+     <details name="precio"><summary>Dónde está puesta tu web</summary><p>En Cloudflare, una empresa que tiene ordenadores encendidos día y noche por todo el mundo. Así se abre rápido y no depende de mi ordenador ni del tuyo. La subo yo y lleva el candado de web segura.</p></details>
+    </div>
    </div>
   </div>
  </div>
@@ -109,8 +118,8 @@
  </div>
 
  <div class="quien" id="quien">
-  <div><h2 tabindex="-1">Quién te la hace</h2><p class="lema">Soy Iván Ledesma. Vengo de Comercio y Marketing e hice las prácticas en un supermercado, de cara al público. Por eso me fijo en que se entienda a la primera qué vendes, a cuánto y cómo llegar.</p><p class="lema">También he hecho cuatro aplicaciones que puedes probar.</p><a class="btn sol" href="ivan">Ver mi porfolio</a></div>
-  <a class="cuatro" href="ivan" tabindex="-1" aria-hidden="true"><img src="img/kcal.webp" alt="" loading="lazy"><img src="img/alfred.webp" alt="" loading="lazy"><img src="img/lolbits.webp" alt="" loading="lazy"><img src="img/onebase.webp" alt="" loading="lazy"></a>
+  <div><h2 tabindex="-1">Quién te la hace</h2><p class="lema">Soy Iván Ledesma. Vengo de Comercio y Marketing e hice las prácticas en un supermercado, de cara al público. Por eso me fijo en que se entienda a la primera qué vendes, a cuánto y cómo llegar.</p><a class="btn" href="ivan">Ver mis cuatro aplicaciones</a></div>
+  <a class="abanico" href="ivan" tabindex="-1" aria-hidden="true"><img src="img/lolbits.webp" alt="" width="1600" height="1000" loading="lazy"><img src="img/onebase.webp" alt="" width="921" height="728" loading="lazy"><img src="img/kcal.webp" alt="" width="780" height="1688" loading="lazy"></a>
  </div>
 
  <div class="dudas" id="dudas">
@@ -119,7 +128,6 @@
    <details name="duda"><summary>¿Cuánto tardas?</summary><p>Tú eliges al pedirla: sin prisa, en un mes o en dos semanas, que son 25&nbsp;€ más. Cuanto antes me mandes las fotos y los precios, antes está.</p></details>
    <details name="duda"><summary>¿Cuándo se paga?</summary><p>Ves la primera versión sin pagar nada. Si te gusta, pagas el 25&nbsp;%, y el 75&nbsp;% que queda cuando esté terminada.</p></details>
    <details name="duda"><summary>¿Los 220&nbsp;€ son el precio final?</summary><p>Te doy por escrito el precio exacto, con los impuestos, antes de que pagues nada. Si añades algo, como un logo, se suma y lo ves en el tique.</p></details>
-   <details name="duda"><summary>¿Por qué hay que pagar 30&nbsp;€ al año?</summary><p>Porque un dominio vence cada año y hay que renovarlo. El primero va incluido; desde el segundo pagas el dominio y que yo mantenga la web en marcha. Si un año no quieres seguir, me lo dices: la web se quita, te doy una copia y el dominio sigue siendo tuyo.</p></details>
    <details name="duda"><summary>¿De quién son la web y el dominio?</summary><p>Tuyos. El dominio se registra a tu nombre, y la web es tuya cuando está pagada.</p></details>
    <details name="duda"><summary>¿Tengo que saber de ordenadores?</summary><p>No. Entras en tu panel con una contraseña, cambias el precio o la foto desde el móvil y le das a guardar.</p></details>
    <details name="duda"><summary>¿Saldré en Google?</summary><p>La dejo preparada con tu horario, tu dirección y tu teléfono, y la doy de alta. En qué puesto sales lo decide Google, y nadie te lo puede prometer.</p></details>
@@ -131,13 +139,6 @@
  <div class="cobro" id="contacto">
   <h2 tabindex="-1">¿Qué te pongo?</h2>
   <p class="lema">Elige lo que necesitas y te sale el tique con el precio. Me lo mandas por WhatsApp y te contesto.</p>
-  <ol class="proceso">
-   <li><b>Me lo cuentas</b><p>Me mandas el tique y cerramos el precio por WhatsApp.</p></li>
-   <li><b>Ves la primera versión</b><p>El diseño, todavía sin funcionar. Me dices qué cambiarías. Aún no pagas nada.</p></li>
-   <li><b>Me das el visto bueno</b><p>Pagas el 25&nbsp;% y la hago de verdad. Te voy enviando versiones y la retocamos.</p></li>
-   <li><b>Es tuyo</b><p>Cuando la versión final te guste, pagas el 75&nbsp;% que queda y te la entrego.</p></li>
-  </ol>
-  <p class="gratis"><span>Las revisiones y los cambios que me pidas son gratis.</span></p>
   <div class="mostrador">
    <form id="pedido" novalidate>
     <div class="cabeza"><span class="avance" aria-live="polite">Paso 1 de 6</span><span class="barra-paso" aria-hidden="true"><i></i></span><span class="mini">Total <b>0 €</b></span></div>
@@ -205,6 +206,7 @@
 const otra = () => { try { if (!sessionStorage.getItem('recargada')) { sessionStorage.setItem('recargada', 1); location.reload() } } catch { /* sin memoria: se queda como esté */ } }
 </script>
 <script src="comun.js" onerror="otra()"></script>
+<script src="calle.js" onerror="otra()"></script>
 <script src="clientes.js" onerror="otra()"></script>
 <script src="tique.js" onerror="otra()"></script>
 <script src="prueba.js" onerror="otra()"></script>

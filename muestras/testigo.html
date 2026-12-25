@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: taller mecánico, chapa, neumáticos</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Krona One";font-weight:400;font-display:block;src:url(letras/krona-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Overpass";font-weight:100 900;font-display:block;src:url(letras/overpass-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#8fb5a5;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#12251f;--s:#ffffff;--c2:#ffb414;--s2:#12251f;--p:#8fb5a5;--t:#12251f;--r:8px;--ft:"Krona One";--fw:400;--fl:-.05em;--fx:"Overpass"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#testigo .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="testigo">
+<style>
+#testigo .demo{
+ & .arriba{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;padding:42px clamp(18px,4vw,56px) 30px}
+ & h3{font-size:clamp(2.1rem,6.7vw,6.3rem);line-height:1}
+ & .matricula{display:flex;align-items:stretch;height:74px;padding:0;border:4px solid #12251f;border-radius:9px;background:#fff;color:#12251f;font:700 2.2rem/1 var(--fx);letter-spacing:.02em}& .matricula i{width:34px;background:#1f45a8;border-radius:4px 0 0 4px;display:grid;place-items:end center;padding-bottom:7px;color:#fff;font:700 16px/1 var(--fx)}& .matricula span{padding:4px 18px 0;align-self:center;white-space:nowrap}
+ & .cuadro{display:grid;grid-template-columns:290px 1fr 1.05fr;gap:clamp(20px,3vw,44px);align-items:center;margin:0 clamp(0px,2.4vw,32px);padding:34px clamp(18px,3vw,44px) 40px;background:var(--c);color:#eaf4ef;border-radius:170px 170px 0 0/110px 110px 0 0}
+ & .reloj{width:100%}& .aguja{transform-origin:150px 150px;rotate:var(--a);transition:rotate .7s cubic-bezier(.3,1.4,.5,1)}
+ & .luces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}& .luces button{display:grid;justify-items:center;gap:5px;padding:14px 1px 11px;letter-spacing:-.02em;border-radius:var(--r);background:#1c362e;color:#c5d6ce;font-size:16px;line-height:1.2;font-weight:600}& .luces svg{width:52px;height:44px;fill:none;stroke:#7f9a8f;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+ & .luces [aria-pressed=true]{background:#2a4a40;color:#fff}& .luces [aria-pressed=true] svg{stroke:var(--k);filter:drop-shadow(0 0 7px var(--k))}
+ & .que b{display:block;font:400 1.55rem/1.25 var(--ft);letter-spacing:-.04em;margin-bottom:10px}& .que p{font-size:1.15rem;line-height:1.45;margin-bottom:18px;min-height:5.8em}
+ @media(max-width:1080px){& .cuadro{grid-template-columns:1fr;border-radius:0;margin:0}& .reloj{display:none}& .que p{min-height:0}}
+ @media(max-width:620px){& h3{font-size:9.6vw}& .matricula{height:64px;font-size:1.7rem}& .matricula i{width:32px}& .cuadro{padding-top:22px}}
+}
+</style>
+<div class="demo"><div class="arriba"><h3>Talleres<br>Los Pinos</h3><button type="button" class="b matricula" aria-label="Llamar al 956 00 00 00"><i>E</i><span>956 00 00 00</span></button></div>
+<div class="cuadro"><svg class="reloj" viewBox="0 0 300 236" aria-hidden="true"></svg><div class="luces" role="group" aria-label="¿Qué luz se te ha encendido?"></div><div class="que" role="status"><b></b><p></p><button type="button" class="b dos">Contárselo al taller</button></div></div></div>
+<script>
+{
+  const ROJO = '#ff5a4d', AMBAR = '#ffb414'
+  const L = [
+    ['Aceite', ROJO, 'Para ya', 'Es la presión del aceite. Apaga el motor en cuanto puedas parar seguro y llámanos. Seguir puede romperlo.', 'M8 20h9l6 6h14l13-7 3 4-14 17H17V28L8 26ZM52 34q5 7 0 9-5-2 0-9M25 26v-6M20 20h10', 60],
+    ['Temperatura', ROJO, 'Para y espera', 'El motor se ha calentado de más. Para, déjalo enfriar y no abras el tapón del agua en caliente.', 'M26 30V8q4-5 8 0v22M26 14h-6M26 21h-6M30 14v20M30 36m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M6 38q5-4 10 0M44 38q5-4 10 0M6 46q5-4 10 0t10 0 10 0 10 0 8 0', 128],
+    ['Frenos', ROJO, 'No sigas', 'Mira que no esté echado el freno de mano. Si la luz sigue, falta líquido o hay una avería: no conduzcas.', 'M30 25m-15 0a15 15 0 1 0 30 0a15 15 0 1 0-30 0M10 10q-9 15 0 30M50 10q9 15 0 30M30 16v11M30 34v.5', 20],
+    ['Batería', ROJO, 'Ven cuanto antes', 'No está cargando. Apaga la radio y el aire y ven directo: si paras, puede que no arranque.', 'M8 16h44v24H8ZM15 16v-6h8v6M37 16v-6h8v6M15 28h9M36 28h9M40.500 23.500v9', -30],
+    ['Motor', AMBAR, 'Pide cita', 'Puedes seguir con calma si el coche va normal. Si da tirones o la luz parpadea, para y llámanos.', 'M16 18h8l4-4h12v5h6l5 6v14h-6l-5 5H24l-7-7h-5V24h4ZM4 22v16M4 30h8M24 9h14', 5],
+    ['Ruedas', AMBAR, 'Mira la presión', 'Alguna rueda ha perdido aire. Hínchala en la gasolinera; si vuelve a bajar, está pinchada.', 'M14 40Q2 22 14 8M46 40Q58 22 46 8M10 40h40M18 40v5M26 40v5M34 40v5M42 40v5M30 14v12M30 32v.5', -52]]
+  const v = document.querySelector('#testigo .reloj'), caja = document.querySelector('#testigo .luces'), q = document.querySelector('#testigo .que')
+  S('path', {d: 'M34 230A140 140 0 1 1 266 230', fill: 'none', stroke: '#2f5145', 'stroke-width': 14}, v)
+  S('path', {d: 'M286 110A140 140 0 0 1 266 230', fill: 'none', stroke: ROJO, 'stroke-width': 14}, v)
+  for (let i = 0; i <= 8; i++) { const g = -120 + i * 30; S('path', {d: i % 2 ? 'M150 32V44' : 'M150 30V52', stroke: '#eaf4ef', 'stroke-width': i % 2 ? 3 : 6, transform: `rotate(${g} 150 150)`}, v); if (!(i % 2)) { const a = (g - 90) / 57.3, t = S('text', {x: 150 + Math.cos(a) * 80, y: 157 + Math.sin(a) * 80, 'text-anchor': 'middle', fill: '#eaf4ef', 'font-size': 23, 'font-weight': 600}, v); t.textContent = i } }
+  const g = S('g', {class: 'aguja'}, v); S('path', {d: 'M144 166L148 46H152L156 166Z', fill: AMBAR}, g); S('circle', {cx: 150, cy: 150, r: 17, fill: '#eaf4ef'}, g)
+  const b = L.map(([n, k, , , d]) => { const e = document.createElement('button'); e.type = 'button'; e.style.setProperty('--k', k); S('path', {d}, S('svg', {viewBox: '0 0 60 52', 'aria-hidden': 'true'}, e)); e.append(n); caja.append(e); return e })
+  const pon = i => { unaDe(b, b[i]); q.querySelector('b').textContent = L[i][2]; q.querySelector('p').textContent = L[i][3]; v.style.setProperty('--a', L[i][5] + 'deg') }
+  b.forEach((e, i) => e.onclick = () => pon(i)); pon(4)
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'testigo', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

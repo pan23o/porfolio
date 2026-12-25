@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: gimnasio de barrio, box, artes marciales</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Rubik Mono One";font-weight:400;font-display:block;src:url(letras/rubik-mono-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:300 900;font-display:block;src:url(letras/rubik-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#0b3fa3;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#ffd21c;--s:#0a1a3c;--c2:#d41f30;--s2:#ffffff;--p:#0b3fa3;--t:#ffffff;--r:10px;--ft:"Rubik Mono One";--fw:400;--fl:-.06em;--fx:"Rubik"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#disco .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="disco">
+<style>
+#disco .demo{
+ & .texto{padding:42px clamp(18px,4vw,56px) 0}
+ & h3{font-size:clamp(2.2rem,9.4vw,9rem);line-height:.95}
+ & .linea{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-top:20px}& .linea p{font-size:1.25rem;line-height:1.4;max-width:25em}
+ & .barra{position:relative;height:300px;margin:18px 0;display:flex;align-items:center;justify-content:flex-end}
+ & .barra:before{content:"";position:absolute;left:0;right:0;height:18px;background:linear-gradient(#f4f6f9,#aab4c4)}
+ & .barra:after{content:"";position:absolute;right:0;width:min(25vw,300px);height:42px;background:linear-gradient(#f4f6f9,#8f9bb0)}
+ & .discos{position:relative;z-index:1;display:flex;align-items:center;gap:5px;margin-right:min(25vw,300px)}
+ & .discos i{display:grid;place-items:center;width:var(--a);height:var(--h);border-radius:11px;background:var(--k);color:var(--n);box-shadow:inset 9px 0 0 #0003,inset -5px 0 0 #fff3;font:400 1.1rem/1 var(--ft);transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .25s;transition-delay:calc(var(--i)*60ms)}
+ & .discos i.fuera{transform:translateX(100vw);opacity:0}
+ & .discos u{width:16px;height:86px;border-radius:5px;background:#dfe5ee}
+ & .cuotas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#072c78}
+ & .cuotas button{display:grid;gap:3px;padding:20px clamp(18px,4vw,56px) 24px;text-align:left;font-size:1.12rem;line-height:1.3;transition:background .2s}& .cuotas b{font:400 clamp(1.6rem,3vw,2.3rem)/1.1 var(--ft);letter-spacing:var(--fl)}
+ & .cuotas u{text-decoration:none;margin-left:.15em}& .cuotas [aria-pressed=true]{background:var(--c);color:var(--s)}& .cuotas button:focus-visible{outline-offset:-6px}
+ @media(max-width:760px){& h3{font-size:10.6vw}& .barra{height:220px}& .barra:after,& .discos{--q:14vw}& .barra:after{width:14vw;height:32px}& .discos{margin-right:14vw;gap:3px}& .discos i{width:calc(var(--a)*.72);height:calc(var(--h)*.74);font-size:16px}& .cuotas{grid-template-columns:1fr}& .cuotas button{grid-template-columns:6.4rem 1fr;align-items:center;padding-block:14px}}
+}
+</style>
+<div class="demo"><div class="texto"><h3>Gimnasio Cuesta</h3><div class="linea"><p>Sala de pesas, seis clases al día y un monitor que te mira la espalda cuando levantas.</p><button type="button" class="b">Probar un día</button></div></div>
+<div class="barra" aria-hidden="true"><div class="discos"></div></div>
+<div class="cuotas" role="group" aria-label="Cuotas al mes"><button type="button" aria-pressed="false"><b>19<u>€</u></b>Mañanas, hasta las dos</button><button type="button" aria-pressed="false"><b>28<u>€</u></b>Sala todo el día</button><button type="button" aria-pressed="false"><b>36<u>€</u></b>Sala y todas las clases</button></div></div>
+<script>
+{
+  // Colores de los discos olímpicos
+  const caja = document.querySelector('#disco .discos'), tipos = [[25, '#d41f30', '#fff', 280, 74], [20, '#4f92f7', '#0a1a3c', 280, 64], [15, '#ffd21c', '#0a1a3c', 244, 56], [10, '#1d9a55', '#0a1a3c', 206, 46], [5, '#ffffff', '#0a1a3c', 150, 42]]
+  const lleva = [[3, 4], [1, 3, 4], [0, 1, 2, 3, 4]]
+  caja.append(document.createElement('u'))
+  const discos = tipos.map(([kg, k, n, h, a], i) => { const d = document.createElement('i'); d.textContent = kg; d.style.cssText = `--k:${k};--n:${n};--h:${h}px;--a:${a}px;--i:${i}`; d.className = 'fuera'; caja.append(d); return d })
+  const b = [...document.querySelectorAll('#disco .cuotas button')], pon = i => { unaDe(b, b[i]); discos.forEach((d, j) => { const si = lleva[i].includes(j); d.classList.toggle('fuera', !si); d.style.marginRight = si ? '' : `calc(var(--a) * -1)` }) }
+  b.forEach((x, i) => x.onclick = () => pon(i)); pon(2)
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'disco', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

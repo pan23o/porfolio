@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: cafetería de barrio, churrería, heladería</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Oleo Script";font-weight:700;font-display:block;src:url(letras/oleo-script-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:300 700;font-display:block;src:url(letras/red-hat-text-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#b9dccb;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#8f1d2c;--s:#ffffff;--c2:#2b2320;--s2:#ffffff;--p:#b9dccb;--t:#2a1a17;--r:999px;--ft:"Oleo Script";--fw:700;--fl:0;--fx:"Red Hat Text"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#formica .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="formica">
+<style>
+#formica .demo{
+ & .sala{display:grid;grid-template-columns:1fr minmax(380px,560px);gap:30px clamp(32px,6vw,90px);align-items:start;padding:52px clamp(18px,4vw,56px) 0;min-height:730px}
+ & h3{color:var(--c);font-size:clamp(4.2rem,9.3vw,9.2rem);line-height:.84;margin-left:-.03em}& h3 span{display:block;font-size:.48em;margin-bottom:.06em}
+ & .dicho>p{margin:20px 0;font-size:1.25rem;line-height:1.4;max-width:23em}
+ & .tablero{padding:34px 32px 40px;border:13px solid #e8eeee;border-radius:22px;box-shadow:0 0 0 3px #7fa392,0 16px 0 -4px #86b39e;background:repeating-linear-gradient(#2b2320 0 9px,#1c1614 9px 11px);color:#fff;font:700 1.3rem/2.05 var(--fx);letter-spacing:.09em;text-transform:uppercase}
+ & .tablero li{display:flex;justify-content:space-between;gap:14px;line-height:1.5;padding:11px 0}& .tablero i{display:inline-block;font-style:normal;rotate:var(--g);translate:0 var(--y)}
+ & .barra{position:absolute;inset:auto 0 0;z-index:-1;height:118px;background:linear-gradient(#e8eeee 0 12px,#a3b6b3 12px 18px,#e8eeee 18px 28px,var(--c) 28px)}
+ & .taza{position:absolute;left:clamp(18px,4vw,56px);bottom:100px;width:min(410px,38vw)}
+ & .humo path{animation:humo 4s ease-in-out infinite alternate}& .humo path+path{animation-delay:-2s}
+ @media(max-width:860px){& .sala{grid-template-columns:1fr;padding-top:32px;padding-bottom:340px}& h3{font-size:21vw}& .tablero{padding:16px 14px;border-width:10px;font-size:16px;& li{padding:7px 0};letter-spacing:.05em}& .taza{width:310px;left:50%;margin-left:-155px}}
+}
+@keyframes humo{from{transform:translateX(-6px);opacity:.35}to{transform:translateX(7px);opacity:.95}}
+</style>
+<div class="demo"><div class="sala"><div class="dicho"><h3><span>Cafetería</span>Florida</h3><p>Desayunos desde las siete y media, en la barra o en la mesa de la ventana.</p><button type="button" class="b">Ver los desayunos</button></div>
+<ul class="tablero"><li><span>Café con leche</span><span>1,50</span></li><li><span>Mollete con aceite</span><span>2,20</span></li><li><span>Tostada y zurrapa</span><span>2,80</span></li><li><span>Zumo de naranja</span><span>2,60</span></li><li><span>Churros, sábado</span><span>2,00</span></li></ul></div>
+<svg class="taza" viewBox="0 0 420 250" aria-hidden="true"><g class="humo" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M112 88q-18-20 0-38t0-38"/><path d="M146 88q-18-20 0-38t0-38"/></g><ellipse cx="128" cy="232" rx="112" ry="13" fill="#fff"/><ellipse cx="128" cy="228" rx="76" ry="7" fill="#b7cfc6"/><path d="M196 122q48-6 44 30t-58 38" fill="none" stroke="#fff" stroke-width="15"/><path d="M52 98H206Q206 200 162 226H96Q52 200 52 98Z" fill="#fff"/><path d="M52 98H206Q206 112 205 124H53Q52 112 52 98Z" fill="#8f1d2c"/><ellipse cx="129" cy="98" rx="77" ry="10" fill="#6b3f24"/><path d="M176 134q0 50-24 80" stroke="#d6e5de" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="326" cy="234" rx="92" ry="11" fill="#fff"/><path d="M242 226Q236 204 262 200H352Q376 204 370 226Z" fill="#e2a95c"/><path d="M240 210Q238 196 262 193Q306 188 352 193Q376 197 372 211Q340 204 306 212Q270 204 240 210Z" fill="#d8432e"/><path d="M264 199q30-6 50-4" stroke="#ff9d7c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M322 222Q316 186 352 158Q386 136 402 156Q414 180 398 222Z" fill="#e2a95c"/><path d="M318 214Q312 180 346 154Q372 136 388 146Q352 164 342 190Q336 204 340 222Z" fill="#d8432e"/><path d="M328 192q6-18 20-28" stroke="#ff9d7c" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="barra"></div></div>
+<script>
+{
+  const z = azar(7)
+  document.querySelectorAll('#formica .tablero span').forEach(s => { const t = s.textContent, v = document.createElement('span'); v.ariaHidden = 'true'
+    for (const p of t.split(' ')) { const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; for (const l of p) { const i = document.createElement('i'); i.textContent = l; i.style.setProperty('--g', (z() * 5 - 2.5).toFixed(1) + 'deg'); i.style.setProperty('--y', (z() * 2.4 - 1.2).toFixed(1) + 'px'); w.append(i) } v.append(w, ' ') }
+    const o = document.createElement('span'); o.textContent = t; o.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'; s.replaceChildren(v, o) })
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'formica', oficio = 'Cafetería'
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

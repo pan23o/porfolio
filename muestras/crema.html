@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: centro de estética, uñas, masajes</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Tenor Sans";font-weight:400;font-display:block;src:url(letras/tenor-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:block;src:url(letras/albert-sans-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#e3edbd;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#34491a;--s:#ffffff;--c2:#f5a3b5;--s2:#26330f;--p:#e3edbd;--t:#26330f;--r:30px;--ft:"Tenor Sans";--fw:400;--fl:-.02em;--fx:"Albert Sans"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#crema .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="crema">
+<style>
+#crema .demo{padding:48px clamp(18px,4vw,56px) 52px;
+ & .arriba{display:grid;grid-template-columns:1.3fr 1fr;gap:18px 60px;align-items:end;margin-bottom:34px}
+ & h3{font-size:clamp(3.2rem,8.4vw,7.8rem);line-height:.95}
+ & .arriba p{font-size:1.2rem;line-height:1.45;margin-bottom:18px;max-width:24em}
+ & li{position:relative;display:grid;grid-template-columns:minmax(200px,1fr) 3.2fr 5rem;gap:24px;align-items:center;min-height:86px;border-top:1px solid #34491a66}
+ & li b{font:400 1.6rem/1.15 var(--ft)}& li em{font:400 1.6rem/1 var(--ft);text-align:right}
+ & .pegote{position:relative;height:74px;width:var(--w)}& .pegote svg{width:100%;height:100%;overflow:visible;animation:unta 1s calc(var(--i)*.14s) cubic-bezier(.2,.8,.3,1) backwards}
+ & .pegote span{position:absolute;left:30px;top:50%;translate:0 -50%;font-weight:600;color:var(--s2);white-space:nowrap}
+ @media(max-width:760px){padding-top:32px;& .arriba{grid-template-columns:1fr;margin-bottom:26px}& h3{font-size:15vw}& li{grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0}& li .pegote{grid-column:1/-1;grid-row:2;height:62px;min-width:128px}}
+}
+@keyframes unta{from{clip-path:inset(-20% 100% -20% -5%)}to{clip-path:inset(-20% -8% -20% -5%)}}
+</style>
+<div class="demo"><div class="arriba"><h3>Estética Clara Luna</h3><div><p>Una cabina, una persona cada vez y el tiempo que hace falta. Aquí ves cuánto dura cada cosa.</p><button type="button" class="b">Pedir cita</button></div></div>
+<ul></ul></div>
+<script>
+{
+  const u = document.querySelector('#crema ul'), z = azar(5)
+  ;[['Cejas', 20, 9, '#e88ba2', '#f9c3cf'], ['Manicura', 45, 18, '#f2d58d', '#fcecc0'], ['Limpieza de cara', 60, 35, '#f5a3b5', '#fdd3dc'], ['Masaje de espalda', 75, 40, '#b7cf7a', '#d8e8ad']].forEach(([n, m, p, os, cl], i) => {
+    const li = document.createElement('li'), b = document.createElement('b'), d = document.createElement('div'), s = document.createElement('span'), e = document.createElement('em')
+    b.textContent = n; s.textContent = m + ' minutos'; e.textContent = p + ' €'; d.className = 'pegote'; d.style.cssText = `--w:${m / 75 * 100}%;--i:${i}`
+    // Untada: arranca gorda y se deshace en rayas al final
+    const W = m * 9, v = S('svg', {viewBox: `0 0 ${W} 74`, preserveAspectRatio: 'none', 'aria-hidden': 'true'}, d), f = [...Array(9)].map((_, k) => [W - 6 - z() * 70, 7 + k * 7.5])
+    let c = `M10 40Q-4 12 26 6Q60 -4 ${W * .5} 4L${f[0][0]} ${f[0][1]}`; f.slice(1).forEach(([x, y], k) => { const h = Math.min(f[k][0], x) - 24 - z() * 34; c += `Q${f[k][0] + 8} ${f[k][1] + 4} ${h} ${y - 3.5}L${x} ${y}` }); c += `L${W * .45} 72Q50 76 28 69Q2 62 10 40Z`
+    S('path', {d: c, fill: os}, v)
+    for (let k = 0; k < 5; k++) { const y = 15 + k * 11.5; S('path', {d: `M${22 + z() * 14} ${y}Q${W * .3} ${y - 5 + z() * 10} ${W * (.62 + z() * .2)} ${y - 1 + z() * 3}`, fill: 'none', stroke: cl, 'stroke-width': 3 + z() * 4, 'stroke-linecap': 'round'}, v) }
+    d.append(s); li.append(b, d, e); u.append(li)
+  })
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'crema', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

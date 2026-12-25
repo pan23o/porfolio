@@ -1,9 +1,9 @@
-// La portada: cajas que se giran, PDA, comparaciones y tique.
+// El porfolio: la cinta de la caja, la acreditación, las comparaciones y Alfred.
 {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)')
 
-  // Cajas
-  $$('.hueco').forEach(hueco => {
+  // Cajas: se giran arrastrando. Devuelve cómo darles la vuelta desde fuera.
+  const gira = $$('.tren li').map(hueco => {
     const caja = $('.caja', hueco), REPOSO = -24
     let y = REPOSO, x = 0, metaY = REPOSO, metaX = 0, vel = 0, cogida = null, movida = false, marcha = 0
     const pinta = () => { caja.style.setProperty('--ry', y + 'deg'); caja.style.setProperty('--rx', x + 'deg') }
@@ -58,58 +58,125 @@
       arranca()
     })
     hueco.addEventListener('pointerleave', () => { metaY = cara(metaY); metaX = 0; arranca() })
-    $('button', hueco).onclick = () => { metaY = cara(metaY) + 180; metaX = 0; arranca() }
+    return () => { metaY = cara(metaY) + 180; metaX = 0; arranca() }
   })
 
-  // PDA
+  // La cinta: cada caja pasa por el láser y sale apuntada en el tique
   {
-    const pda = $('.pda'), etiquetas = $$('.etiquetas button'), sonido = $('.sonido')
-    let audio, turno = 0, espera
+    const cinta = $('.cinta'), tren = $('.tren'), goma = $('.goma'), huecos = $$('.tren li'), apuntes = $$('.apunte'), papel = $('.papel'), pie = $('.pie-tique'), sonido = $('.sonido'), pasa = $('#pasa')
+    let actual = 0, audio, turno = 0
     const pita = () => {
       if (sonido.getAttribute('aria-pressed') !== 'true') return
       audio ||= new AudioContext()
       const o = audio.createOscillator(), g = audio.createGain()
-      o.type = 'square'
-      o.frequency.value = 1850
-      g.gain.value = .04
+      o.type = 'square'; o.frequency.value = 1850; g.gain.value = .04
       o.connect(g).connect(audio.destination)
-      o.start()
-      o.stop(audio.currentTime + .09)
+      o.start(); o.stop(audio.currentTime + .09)
     }
-    const lee = i => {
-      const b = etiquetas[i]
-      turno = i + 1
-      clearTimeout(espera)
-      etiquetas.forEach(e => e.classList.remove('leyendo'))
-      void b.offsetWidth
-      b.classList.add('leyendo')
-      pda.classList.add('lee')
-      espera = setTimeout(() => {
-        b.classList.remove('leyendo')
-        b.classList.add('vista-ya')
-        pda.classList.remove('lee')
-        $('.pantalla small').textContent = b.textContent
-        $('.pantalla b').textContent = b.dataset.t
-        $('.pantalla p').textContent = b.dataset.d
-        const vistas = $$('.etiquetas .vista-ya').length
-        $$('.puntos i').forEach((p, n) => p.classList.toggle('si', n < vistas))
-        $('.gatillo').textContent = vistas === etiquetas.length ? 'Volver a empezar' : 'Escanear la siguiente'
-        pita()
-      }, quieto.matches ? 0 : 420)
+    const hechas = () => apuntes.filter(a => !a.hidden).length
+    const apunta = i => {
+      const a = apuntes[i]
+      a.classList.remove('sale')
+      void a.offsetWidth
+      a.hidden = false
+      a.classList.add('sale')
+      papel.firstElementChild.prepend(a)
+      apuntes.forEach(x => x.classList.toggle('viejo', x !== a))
+      const n = hechas()
+      papel.classList.toggle('todo', n === apuntes.length)
+      $('b', pie).textContent = n === apuntes.length ? 'Las cuatro, hechas por mí' : `${n} de ${apuntes.length}`
+      pasa.textContent = n === apuntes.length ? 'Volver a pasarlas' : 'Pasar la siguiente'
+      pita()
     }
-    etiquetas.forEach((b, i) => b.onclick = () => lee(i))
-    $('.gatillo').onclick = () => {
-      const libre = etiquetas.findIndex((b, i) => i >= turno % etiquetas.length && !b.classList.contains('vista-ya'))
-      const otra = etiquetas.findIndex(b => !b.classList.contains('vista-ya'))
-      if (otra < 0) etiquetas.forEach(b => b.classList.remove('vista-ya'))
-      lee(libre >= 0 ? libre : Math.max(otra, 0))
+    const mueve = i => {
+      actual = i
+      tren.style.setProperty('--va', i)
+      goma.style.setProperty('--rueda', -i * huecos[0].offsetWidth + 'px')
+      huecos.forEach((h, j) => h.classList.toggle('lejos', Math.abs(j - i) > 1))
+      huecos.forEach((h, j) => $('.caja', h).setAttribute('aria-label', (j === i ? 'Abrir ' : 'Pasar por caja ') + $('.frente b', h).textContent))
+      const mio = ++turno, luego = (f, ms) => quieto.matches ? f() : setTimeout(() => mio === turno && f(), ms)
+      luego(() => {
+        cinta.classList.remove('lee')
+        void cinta.offsetWidth
+        cinta.classList.add('lee')
+        luego(() => apunta(i), 480)
+      }, 640)
     }
+    // Con la caja delante del láser, tocarla abre la aplicación. Las demás, primero pasan.
+    huecos.forEach((h, i) => $('.caja', h).addEventListener('click', e => { if (!e.defaultPrevented && i !== actual) { e.preventDefault(); mueve(i) } }))
+    pasa.onclick = () => {
+      if (hechas() === apuntes.length) { apuntes.forEach(a => a.hidden = true); papel.classList.remove('todo'); return mueve(0) }
+      const libre = apuntes.findIndex(a => a.hidden)
+      mueve(libre)
+    }
+    $('#gira').onclick = () => gira[actual]()
     sonido.onclick = () => {
       const si = sonido.getAttribute('aria-pressed') !== 'true'
       sonido.setAttribute('aria-pressed', si)
       sonido.textContent = 'Pitido: ' + (si ? 'sí' : 'no')
       pita()
     }
+    // La primera pasa sola; el resto, cuando quieras
+    mueve(0)
+  }
+
+  // La acreditación cuelga de una cinta: se puede coger y soltar
+  {
+    const sitio = $('.colgador'), chapa = $('.chapa'), svg = $('svg', sitio), N = 9
+    const via = c => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); for (const k in c) p.setAttribute(k, c[k]); svg.append(p); return p }
+    const cinta = via({fill: 'none', stroke: '#17141c', 'stroke-width': 17, 'stroke-linejoin': 'round'}), dentro = via({fill: 'none', stroke: '#ffd93b', 'stroke-width': 12, 'stroke-linejoin': 'round'})
+    let puntos = [], cogida = null, vista = false, marcha = 0, giro = 0
+    const largo = () => (sitio.clientHeight - chapa.offsetHeight - 40) / (N - 1)
+    const pinta = () => {
+      const d = 'M' + puntos.map(p => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('L'), f = puntos[N - 1], a = puntos[N - 3]
+      cinta.setAttribute('d', d); dentro.setAttribute('d', d)
+      giro += (Math.atan2(a.x - f.x, f.y - a.y) - giro) * .25
+      chapa.style.transform = `translate(${f.x}px,${f.y - 14}px) rotate(${giro}rad)`
+    }
+    const coloca = () => { const x = sitio.clientWidth / 2, l = largo(); puntos = Array.from({length: N}, (_, i) => ({x, y: i * l, ax: x, ay: i * l})); pinta() }
+    const paso = () => {
+      const l = largo()
+      let mueve = 0
+      puntos.forEach((p, i) => {
+        if (!i) return
+        const vx = (p.x - p.ax) * .985, vy = (p.y - p.ay) * .985
+        p.ax = p.x; p.ay = p.y; p.x += vx; p.y += vy + .7
+        mueve += Math.abs(vx) + Math.abs(vy)
+      })
+      for (let k = 0; k < 14; k++) {
+        if (cogida) { puntos[N - 1].x = cogida.x; puntos[N - 1].y = cogida.y }
+        for (let i = 1; i < N; i++) {
+          const a = puntos[i - 1], b = puntos[i], dx = b.x - a.x, dy = b.y - a.y, m = Math.hypot(dx, dy) || 1, e = (m - l) / m
+          const q = i === 1 ? 0 : .5
+          a.x += dx * e * q; a.y += dy * e * q; b.x -= dx * e * (1 - q); b.y -= dy * e * (1 - q)
+        }
+      }
+      pinta()
+      marcha = vista && (cogida || mueve > .05) ? requestAnimationFrame(paso) : 0
+    }
+    const anda = () => { if (!quieto.matches || cogida) marcha ||= requestAnimationFrame(paso) }
+    coloca()
+    new ResizeObserver(coloca).observe(sitio)
+    new IntersectionObserver(([e]) => {
+      vista = e.isIntersecting
+      if (vista && !quieto.matches) { puntos.forEach((p, i) => p.ax = p.x - i * 1.1); anda() }
+    }, {threshold: .3}).observe(sitio)
+    const donde = e => { const r = sitio.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top} }
+    chapa.addEventListener('pointerdown', e => {
+      const p = donde(e), f = puntos[N - 1]
+      cogida = {x: f.x, y: f.y, dx: f.x - p.x, dy: f.y - p.y}
+      chapa.setPointerCapture(e.pointerId)
+      anda()
+    })
+    chapa.addEventListener('pointermove', e => {
+      if (!cogida) return
+      const p = donde(e), max = largo() * (N - 1), x0 = sitio.clientWidth / 2
+      let x = p.x + cogida.dx - x0, y = p.y + cogida.dy
+      const m = Math.hypot(x, y)
+      if (m > max) { x *= max / m; y *= max / m }
+      cogida.x = x0 + x; cogida.y = y
+    })
+    for (const t of ['pointerup', 'pointercancel']) chapa.addEventListener(t, () => { cogida = null; anda() })
   }
 
   // Antes y ahora

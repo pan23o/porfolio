@@ -33,26 +33,6 @@ const CLIENTES = []
   }
   pintaClientes(CLIENTES)
 
-  // El nombre que se escribe en el cartel es el que sale luego dentro de cada web de muestra.
-  const caja = $('.tunombre input')
-  const marca = () => { try { return JSON.parse(localStorage.getItem('muestra')) || {} } catch { return {} } }
-  const cabe = () => caja.style.setProperty('--letra', Math.max(.9, Math.min(2.6, 34 / (caja.value.length || 1))) + 'rem')
-  caja.value = marca().nombre || ''
-  cabe()
-  caja.oninput = () => { cabe(); try { localStorage.setItem('muestra', JSON.stringify({...marca(), nombre: caja.value.trim()})) } catch { /* sin sitio donde guardarlo */ } }
-  caja.onkeydown = e => { if (e.key === 'Enter') $('.luna').click() }
-
-  // El local cambia de negocio
-  const TIPOS = {restaurante: 'del restaurante', barberia: 'de la barbería', gimnasio: 'del gimnasio'}
-  $$('.tipos button').forEach(b => b.onclick = () => {
-    const t = b.dataset.tipo, luna = $('.luna')
-    $('.local').dataset.tipo = t
-    $$('.tipos button').forEach(x => x.setAttribute('aria-pressed', x === b))
-    luna.href = `webs/${t}.html`
-    luna.setAttribute('aria-label', `Entrar en la web de muestra ${TIPOS[t]}`)
-    $('img', luna).src = `img/web-${t}.webp`
-  })
-
   // El tique sale de la caja la primera vez que se ve
   new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { l[0].target.classList.add('sale'); o.disconnect() } }, {threshold: .35}).observe($('#tique'))
 }

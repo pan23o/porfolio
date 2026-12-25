@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: floristería, jardinería, eventos</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Cormorant Upright";font-weight:600;font-display:block;src:url(letras/cormorant-upright-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:block;src:url(letras/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:block;src:url(letras/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#143d2c;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#ffa0bd;--s:#143d2c;--c2:#cfa06a;--s2:#143d2c;--p:#143d2c;--t:#f4f7ea;--r:40px 6px 40px 6px;--ft:"Cormorant Upright";--fw:600;--fl:-.02em;--fx:"Alegreya Sans"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#ramo .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="ramo">
+<style>
+#ramo .demo{display:grid;grid-template-columns:1fr minmax(0,640px);gap:0 40px;align-items:end;padding:0 clamp(18px,4vw,56px);min-height:740px;
+ & .texto{align-self:center;padding:40px 0}
+ & h3{color:var(--c);font-size:clamp(4.4rem,10.6vw,10rem);line-height:.8}
+ & .texto p{font-size:1.32rem;line-height:1.4;margin:26px 0 20px;max-width:22em}
+ & .epocas{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}& .epocas button{min-height:48px;padding:4px 18px;border:2px solid #7ba18c;border-radius:var(--r);font-size:1.15rem;font-weight:700}& .epocas [aria-pressed=true]{background:var(--t);color:var(--p);border-color:var(--t)}
+ & .lleva{min-height:3.2em;margin:14px 0 0!important}
+ & .flores{width:100%;height:min(740px,96vw)}
+ & .flor{animation:abre .7s calc(var(--i)*45ms) cubic-bezier(.3,1.4,.5,1) backwards;transform-box:fill-box;transform-origin:50% 50%}
+ @media(max-width:1060px){grid-template-columns:1fr;& .texto{padding:30px 0 0}& h3{font-size:min(23vw,10rem)}& .flores{height:min(112vw,640px);margin-top:-6px}}
+}
+@keyframes abre{from{scale:0;rotate:-50deg}}
+</style>
+<div class="demo"><div class="texto"><h3>Flores Amparo</h3><p>Dinos para quién es y cuánto quieres gastar. Del resto se encarga la temporada.</p><button type="button" class="b">Encargar un ramo</button>
+<div class="epocas" role="group" aria-label="Época del año"></div><p class="lleva" role="status"></p></div>
+<svg class="flores" viewBox="0 0 640 740" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
+<script>
+{
+  const v = document.querySelector('#ramo .flores'), caja = document.querySelector('#ramo .epocas')
+  const petalos = (g, n, d, k, giro = 0, e = 1) => { for (let i = 0; i < n; i++) S('path', {d, fill: Array.isArray(k) ? k[i % k.length] : k, transform: `rotate(${giro + i * 360 / n}) scale(${e})`}, g) }
+  const F = {
+    ranunculo: (g, a, b) => { petalos(g, 9, 'M0 0C-34 -20 -30 -66 0 -68C30 -66 34 -20 0 0Z', a); petalos(g, 8, 'M0 0C-28 -16 -26 -52 0 -54C26 -52 28 -16 0 0Z', b, 20); petalos(g, 7, 'M0 0C-20 -10 -20 -38 0 -40C20 -38 20 -10 0 0Z', a, 8); petalos(g, 5, 'M0 0C-13 -8 -13 -25 0 -26C13 -25 13 -8 0 0Z', b, 30); S('circle', {r: 8, fill: '#8fae5a'}, g) },
+    girasol: (g, a, b) => { petalos(g, 18, 'M0 -30C-17 -50 -9 -80 0 -90C9 -80 17 -50 0 -30Z', b); petalos(g, 18, 'M0 -28C-15 -46 -8 -72 0 -80C8 -72 15 -46 0 -28Z', a, 10); S('circle', {r: 37, fill: '#4a2611'}, g); for (let i = 0; i < 60; i++) { const r = 4.4 * Math.sqrt(i), t = i * 2.39996; S('circle', {cx: Math.cos(t) * r, cy: Math.sin(t) * r, r: 2.1, fill: i < 22 ? '#a8763a' : '#8a5424'}, g) } },
+    dalia: (g, a, b) => { [[16, 1, 0], [14, .8, 11], [12, .6, 4], [9, .42, 15], [6, .25, 0]].forEach(([n, e, r], i) => petalos(g, n, 'M0 0C-20 -34 -14 -64 0 -76C14 -64 20 -34 0 0Z', i % 2 ? b : a, r, e)) },
+    tulipan: (g, a, b) => { S('path', {d: 'M-34 -44Q-44 20 0 42Q44 20 34 -44Q18 -30 14 -14Q8 -46 0 -58Q-8 -46 -14 -14Q-18 -30 -34 -44Z', fill: a}, g); S('path', {d: 'M0 -58Q-24 -20 0 42Q24 -20 0 -58Z', fill: b}, g) },
+    anemona: (g, a, b) => { petalos(g, 7, 'M0 0C-40 -20 -30 -72 0 -70C30 -72 40 -20 0 0Z', [a, b]); S('circle', {r: 16, fill: '#1b1430'}, g); for (let i = 0; i < 22; i++) { const t = i / 22 * 6.283; S('circle', {cx: Math.cos(t) * 26, cy: Math.sin(t) * 26, r: 2.6, fill: '#1b1430'}, g) } },
+    camelia: (g, a, b) => { petalos(g, 8, 'M0 0C-40 -18 -36 -66 -8 -66Q0 -58 8 -66C36 -66 40 -18 0 0Z', [a, b]); petalos(g, 6, 'M0 0C-28 -14 -26 -46 -6 -46Q0 -40 6 -46C26 -46 28 -14 0 0Z', [b, a], 20); petalos(g, 10, 'M-2 0L-2 -20H2V0Z', '#f4c542'); for (let i = 0; i < 10; i++) S('circle', {cx: Math.cos(i * .628) * 20, cy: Math.sin(i * .628) * 20, r: 4, fill: '#f7d774'}, g) },
+    crisantemo: (g, a, b) => { [[24, 1, 0], [20, .8, 8], [16, .58, 3], [10, .34, 9]].forEach(([n, e, r], i) => petalos(g, n, 'M0 0C-9 -30 -10 -66 0 -72C10 -66 9 -30 0 0Z', i % 2 ? b : a, r, e)) }
+  }
+  const E = [
+    ['Primavera', 'Ranúnculos, tulipanes y camelias tardías.', [['ranunculo', '#ff8a6b', '#ffb29c'], ['tulipan', '#f7c23c', '#ffdc7a'], ['ranunculo', '#ffe3ea', '#ffa0bd'], ['tulipan', '#d6336c', '#f0709c'], ['camelia', '#fff3ee', '#ffd9d2']], '#7fae6e'],
+    ['Verano', 'Girasoles y las primeras dalias.', [['girasol', '#ffc61a', '#f29a0c'], ['dalia', '#e8453c', '#ff8168'], ['girasol', '#ffc61a', '#f29a0c'], ['dalia', '#ffd9b8', '#ffb27d'], ['dalia', '#c22a6b', '#ea6a9e']], '#6fa05c'],
+    ['Otoño', 'Crisantemos y dalias de final de temporada.', [['crisantemo', '#d9571e', '#f58a3c'], ['dalia', '#7d1d3f', '#b23a62'], ['crisantemo', '#f3c14b', '#ffe08a'], ['dalia', '#f08a5d', '#ffc09c'], ['crisantemo', '#fbeee0', '#f1d3b4']], '#a3a35a'],
+    ['Invierno', 'Anémonas y camelias, con mucho eucalipto.', [['anemona', '#ffffff', '#efe9f7'], ['camelia', '#d42a4b', '#ec5a74'], ['anemona', '#7a5bc7', '#9a7fe0'], ['camelia', '#ffd3dc', '#ffeaf0'], ['anemona', '#c2255c', '#df4d82']], '#9dbfb0']]
+  const sitios = [[320, 118, 1], [208, 156, .95], [434, 152, .98], [128, 250, .9], [516, 246, .92], [262, 236, 1.05], [384, 238, 1.05], [186, 338, 1], [456, 334, 1], [320, 336, 1.15], [250, 420, .86], [392, 418, .86]]
+  const pinta = n => {
+    const [, , fl, hoja] = E[n], z = azar(n + 12); v.replaceChildren()
+    for (let i = 0; i < 17; i++) { const a = -168 + i * 9.8, l = 262 + z() * 70, g = S('g', {transform: `translate(320 420) rotate(${a + 90})`}, v); S('path', {d: `M0 0V${-l}`, stroke: hoja, 'stroke-width': 4}, g); for (let j = 0; j < 7; j++) for (const s of [-1, 1]) n === 3 ? S('circle', {cx: s * 15, cy: -l + 6 + j * 27, r: 15 - Math.abs(j - 3), fill: hoja, opacity: s > 0 ? 1 : .82}, g) : S('path', {d: `M0 ${-l + j * 26}q${s * 30} -8 ${s * 34} -36q${s * -28} 2 ${s * -34} 36`, fill: hoja, opacity: s > 0 ? 1 : .78}, g) }
+    // Papel: detrás de las flores bajas va el tallo, delante el cono
+    S('path', {d: 'M296 560L264 740H376L344 560Z', fill: '#5c8a4c'}, v)
+    sitios.forEach(([x, y, e], i) => { const f = fl[i % fl.length], g = S('g', {transform: `translate(${x} ${y}) rotate(${z() * 40 - 20}) scale(${e})`}, v), q = S('g', {class: 'flor'}, g); q.style.setProperty('--i', i); F[f[0]](q, f[1], f[2]) })
+    S('path', {d: 'M96 330Q180 470 320 470T548 322L390 672H250Z', fill: '#cfa06a'}, v); S('path', {d: 'M96 330Q150 520 250 672L320 470Q190 466 96 330Z', fill: '#b98850'}, v); S('path', {d: 'M548 322L390 672L352 672Q420 520 548 322Z', fill: '#dfb685'}, v)
+    S('path', {d: 'M252 610Q320 634 392 608V640Q320 664 252 642Z', fill: '#ffa0bd'}, v); S('path', {d: 'M318 626Q262 566 238 600Q232 634 318 632Q398 640 402 602Q380 566 318 626ZM312 632L276 716L300 706L322 640L350 712L368 696Z', fill: '#ffa0bd'}, v); S('ellipse', {cx: 319, cy: 629, rx: 15, ry: 13, fill: '#e5739a'}, v)
+  }
+  const b = E.map(([n]) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = n; caja.append(e); return e })
+  const pon = i => { unaDe(b, b[i]); document.querySelector('#ramo .lleva').textContent = E[i][1]; pinta(i) }
+  b.forEach((e, i) => e.onclick = () => pon(i)); const m = new Date().getMonth(); pon(m < 2 || m === 11 ? 3 : m < 5 ? 0 : m < 8 ? 1 : 2)
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'ramo', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

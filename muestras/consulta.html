@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Muestra: clínica dental, fisioterapia, podología</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Lexend";font-weight:100 900;font-display:block;src:url(letras/lexend-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#ffffff;-webkit-text-size-adjust:100%}html.dentro{overflow:hidden}
+body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{--c:#2a3bd6;--s:#ffffff;--c2:#ffd6c2;--s2:#14173a;--p:#ffffff;--t:#14173a;--r:16px;--ft:"Lexend";--fw:600;--fl:-.03em;--fx:"Lexend"}
+/* Base de las portadas */
+.demo{position:relative;isolation:isolate;overflow:hidden;background:var(--p);color:var(--t);font:500 17px/1.5 var(--fx),sans-serif}
+.demo h3{font-family:var(--ft);font-weight:var(--fw);letter-spacing:var(--fl);line-height:1}
+.demo .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:var(--r);background:var(--c);color:var(--s);font-weight:700;font-size:1.05rem;text-align:center;transition:transform .15s}.demo .b:hover{transform:translateY(-2px)}.demo .b:active{transform:scale(.97)}.demo .b.dos{background:var(--c2);color:var(--s2)}
+.demo .fila{display:flex;flex-wrap:wrap;gap:10px}
+#consulta .demo{min-height:100svh}
+#dicho{position:fixed;inset:auto 12px 12px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:12px 18px;border-radius:8px;background:#fff;color:#1b1b1f;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 0 0 2px #1b1b1f;translate:0 90px;visibility:hidden;transition:translate .25s,visibility .25s}#dicho.si{translate:0;visibility:visible}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Ayudas para dibujar las ilustraciones
+const S = (t, a = {}, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e }
+const azar = s => () => (s = s * 16807 % 2147483647) / 2147483647
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const unaDe = (grupo, elegido) => grupo.forEach(b => b.setAttribute('aria-pressed', b === elegido))
+if (self !== top) document.documentElement.classList.add('dentro')
+</script>
+</head>
+<body>
+<main id="consulta">
+<style>
+#consulta .demo{padding:44px clamp(18px,4vw,56px) 52px;
+ & .centro{display:grid;grid-template-columns:1fr minmax(0,560px);gap:30px clamp(32px,6vw,100px);align-items:center;max-width:1240px;margin:auto}
+ & h3{font-size:clamp(2.7rem,6vw,5.4rem);line-height:1.02}
+ & .texto>p{font-size:1.22rem;line-height:1.5;margin:18px 0 22px;max-width:25em}
+ & .pide{padding:20px 22px 22px;background:var(--c2);color:var(--s2);border-radius:var(--r);max-width:480px}& .pide p{font-size:1.15rem;margin-bottom:14px;min-height:3em}& .pide .b{width:100%}
+ & svg{width:100%;height:auto;overflow:visible}& svg g[data-z]{cursor:pointer}& svg g[data-z] path{fill:#e8ebfb;stroke:#8a93cf;stroke-width:2.5;transition:fill .2s}& svg g[data-z]:hover path{fill:#cfd5f8}& svg g[data-z].si path{fill:var(--c);stroke:#fff}
+ & .zonas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:62%}& .boca{position:relative}
+ & .zonas button{min-height:52px;padding:6px 8px;border:2px solid var(--c);border-radius:12px;background:#fff;font-size:16px;font-weight:500;line-height:1.15}& .zonas [aria-pressed=true]{background:var(--c);color:var(--s)}
+ @media(max-width:900px){& .centro{grid-template-columns:1fr}& h3{font-size:11.6vw}& .boca{max-width:560px}}
+ @media(max-width:560px){& .zonas{position:static;translate:none;width:auto;margin-top:14px}& .boca svg{width:86%;margin:auto}}
+}
+</style>
+<div class="demo"><div class="centro"><div class="texto"><h3>Clínica dental Vera</h3><p>Señala dónde te molesta. Así, cuando nos escribas, ya sabemos por dónde empezar.</p><div class="pide"><p role="status"></p><button type="button" class="b">Pedir cita con este mensaje</button></div></div>
+<div class="boca"><svg viewBox="0 0 560 640" aria-hidden="true"></svg><div class="zonas" role="group" aria-label="¿Dónde te molesta?"></div></div></div></div>
+<script>
+{
+  const d = document.querySelector('#consulta .demo'), v = d.querySelector('svg')
+  // Vista de frente: la derecha del paciente queda a la izquierda del dibujo
+  const Z = [['Arriba, a la derecha', 'arriba, a la derecha'], ['Arriba, delante', 'arriba, delante'], ['Arriba, a la izquierda', 'arriba, a la izquierda'], ['Abajo, a la derecha', 'abajo, a la derecha'], ['Abajo, delante', 'abajo, delante'], ['Abajo, a la izquierda', 'abajo, a la izquierda']]
+  const g = Z.map((_, i) => S('g', {'data-z': i}, v)), ancho = [56, 56, 52, 42, 42, 44, 40, 48]
+  for (const abajo of [0, 1]) for (const lado of [-1, 1]) for (let i = 0; i < 8; i++) {
+    const t = [.09, .27, .46, .64, .81, 1, 1.21, 1.42][7 - i] / 1.42 * 1.36, a = lado * t, x = 280 + Math.sin(a) * 226, y = abajo ? 372 + Math.cos(a) * 218 : 268 - Math.cos(a) * 218
+    const w = ancho[i] * (abajo && i > 5 ? .84 : 1) * (i > 5 ? 1 : 1.02), h = i < 3 ? 62 : i < 5 ? 58 : 46, r = i < 3 ? 17 : i < 5 ? 19 : 14
+    const k = S('g', {transform: `translate(${x} ${y}) rotate(${(abajo ? 180 - a * 57.3 : a * 57.3)})`}, g[abajo * 3 + (i > 4 ? 1 : lado < 0 ? 0 : 2)])
+    S('path', {d: `M${-w / 2 + r} ${-h / 2}H${w / 2 - r}Q${w / 2} ${-h / 2} ${w / 2} ${-h / 2 + r}V${h / 2 - r}Q${w / 2} ${h / 2} ${w / 2 - r} ${h / 2}H${-w / 2 + r}Q${-w / 2} ${h / 2} ${-w / 2} ${h / 2 - r}V${-h / 2 + r}Q${-w / 2} ${-h / 2} ${-w / 2 + r} ${-h / 2}Z`}, k)
+    if (i < 5) S('path', {d: i < 3 ? 'M-13 -9Q0 4 13 -9M-13 11Q0 0 13 11' : 'M-9 0H9', style: 'fill:none;stroke-linecap:round'}, k)
+  }
+  const b = Z.map(([n]) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = n; d.querySelector('.zonas').append(e); return e })
+  const pon = i => { unaDe(b, b[i]); g.forEach((x, j) => x.classList.toggle('si', i === j)); d.querySelector('.pide p').textContent = `«Hola, quiero cita. Me molesta ${Z[i][1]}.»` }
+  b.forEach((e, i) => { e.onclick = g[i].onclick = () => pon(i) }); pon(2)
+}
+</script>
+</main>
+<div id="dicho" role="status"></div>
+<script>
+{
+  // El nombre del negocio, encajado en el rótulo
+  const h = document.querySelector('h3'), inicial = h.innerHTML, id = 'consulta', oficio = ''
+  let puesto = null
+  const parte = n => { const p = n.split(/\s+/); return p.length > 1 ? [p[0], p.slice(1).join(' ')] : [oficio, n] }
+  const cabe = () => {
+    if (id === 'azulejo' || id === 'navaja') return
+    h.style.fontSize = ''
+    let t = parseFloat(getComputedStyle(h).fontSize)
+    const alto = () => h.clientHeight / (parseFloat(getComputedStyle(h).lineHeight) || t)
+    for (let i = 0; i < 40 && t > 24 && (h.scrollWidth > h.clientWidth + 1 || alto() > (h.querySelector('small,span') ? 3.4 : 2.6)); i++) h.style.fontSize = (t *= .94) + 'px'
+  }
+  const losetas = n => {
+    const limon = h.querySelector('svg')?.parentElement.cloneNode(true), filas = []
+    for (const p of n.toUpperCase().split(/\s+/).slice(0, 4)) filas.length && (filas.at(-1) + ' ' + p).length <= 6 ? filas[filas.length - 1] += ' ' + p : filas.push(p.slice(0, 11))
+    const ancho = Math.max(4, ...filas.map(f => f.length))
+    h.replaceChildren(...filas.flatMap((f, y) => [...f.padEnd(ancho)].map((l, x) => {
+      if (limon && x === f.length) return limon.cloneNode(true)
+      const s = document.createElement('span'); s.ariaHidden = 'true'; s.textContent = l.trim(); return s
+    })))
+    h.setAttribute('aria-label', n)
+    const hueco = innerWidth > 860 ? innerWidth * .52 : innerWidth - Math.max(36, innerWidth * .08)
+    h.style.setProperty('--l', Math.min(142, (hueco - 3 * (ancho + 1)) / ancho) + 'px')
+    h.style.gridTemplateColumns = `repeat(${ancho},var(--l))`
+  }
+  const arco = n => {
+    const [a, b] = parte(n), t = h.querySelectorAll('text')
+    t[0].firstElementChild.textContent = t[1].firstElementChild.textContent = a
+    const largo = Math.min(700, a.length * 92)
+    t[0].setAttribute('textLength', largo); t[1].setAttribute('textLength', largo)
+    for (const x of [t[2], t[3]]) { x.textContent = b; x.setAttribute('font-size', 164); const m = x.getComputedTextLength(); if (m > 720) x.setAttribute('font-size', 164 * 720 / m) }
+    h.querySelector('svg').setAttribute('aria-label', a + ' ' + b)
+  }
+  const pon = n => {
+    n = String(n || '').trim().slice(0, 40)
+    if (n === puesto) return
+    puesto = n
+    if (id === 'azulejo') { if (n) losetas(n); else { h.innerHTML = inicial; h.removeAttribute('style'); h.setAttribute('aria-label', 'Bar Peña') } return }
+    if (!n) h.innerHTML = inicial
+    else if (id === 'navaja') { arco(n) }
+    else if (oficio) { const [a, b] = parte(n), s = document.createElement(id === 'hornada' ? 'small' : 'span'); s.textContent = a; h.replaceChildren(s, b) }
+    else h.textContent = n
+    cabe()
+  }
+  addEventListener('message', e => { if (e.data && typeof e.data.nombre === 'string') pon(e.data.nombre) })
+  let ancho = innerWidth
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; const n = puesto; puesto = null; pon(n) })
+  let reloj
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.b')) return
+    const d = document.querySelector('#dicho')
+    d.textContent = 'Es una muestra. En tu web, este botón funciona.'; d.classList.add('si')
+    clearTimeout(reloj); reloj = setTimeout(() => d.classList.remove('si'), 2600)
+  })
+  const deLaDireccion = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  document.fonts.ready.then(() => { const n = puesto ?? deLaDireccion(); puesto = null; pon(n); if (self !== top) parent.postMessage({muestra: id}, '*') })
+}
+</script>
+</body>
+</html>

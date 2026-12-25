@@ -1,0 +1,32 @@
+@font-face{font-family:r-navaja;src:url(letras/rotulos/navaja.woff2) format("woff2")}
+@font-face{font-family:r-lonja;src:url(letras/rotulos/lonja.woff2) format("woff2")}
+@font-face{font-family:r-ramo;src:url(letras/rotulos/ramo.woff2) format("woff2")}
+@font-face{font-family:r-disco;src:url(letras/rotulos/disco.woff2) format("woff2")}
+@font-face{font-family:r-hornada;src:url(letras/rotulos/hornada.woff2) format("woff2")}
+@font-face{font-family:r-mechas;src:url(letras/rotulos/mechas.woff2) format("woff2")}
+@font-face{font-family:r-azulejo;src:url(letras/rotulos/azulejo.woff2) format("woff2")}
+@font-face{font-family:r-testigo;src:url(letras/rotulos/testigo.woff2) format("woff2")}
+@font-face{font-family:r-respira;src:url(letras/rotulos/respira.woff2) format("woff2")}
+@font-face{font-family:r-cajon;src:url(letras/rotulos/cajon.woff2) format("woff2")}
+@font-face{font-family:r-percha;src:url(letras/rotulos/percha.woff2) format("woff2")}
+@font-face{font-family:r-formica;src:url(letras/rotulos/formica.woff2) format("woff2")}
+@font-face{font-family:r-consulta;src:url(letras/rotulos/consulta.woff2) format("woff2")}
+@font-face{font-family:r-cero;src:url(letras/rotulos/cero.woff2) format("woff2")}
+@font-face{font-family:r-crema;src:url(letras/rotulos/crema.woff2) format("woff2")}
+@font-face{font-family:r-obra;src:url(letras/rotulos/obra.woff2) format("woff2")}
+.r-navaja{--marca:#e6b450;--sobre:#2b0a10;--p:#4f1220;--t:#fff6ea;--ft:r-navaja;--fw:400}
+.r-lonja{--marca:#123f8c;--sobre:#ffffff;--p:#dcebf0;--t:#0c1f3f;--ft:r-lonja;--fw:400}
+.r-ramo{--marca:#ffa0bd;--sobre:#143d2c;--p:#143d2c;--t:#f4f7ea;--ft:r-ramo;--fw:600}
+.r-disco{--marca:#ffd21c;--sobre:#0a1a3c;--p:#0b3fa3;--t:#ffffff;--ft:r-disco;--fw:400}
+.r-hornada{--marca:#5b2410;--sobre:#fff3d6;--p:#f6bd3b;--t:#3a1609;--ft:r-hornada;--fw:400}
+.r-mechas{--marca:#7b1335;--sobre:#ffffff;--p:#f9c9d4;--t:#3c0a1c;--ft:r-mechas;--fw:700}
+.r-azulejo{--marca:#1a3fa0;--sobre:#ffffff;--p:#fbfaf4;--t:#1c1a3a;--ft:r-azulejo;--fw:400}
+.r-testigo{--marca:#12251f;--sobre:#ffffff;--p:#8fb5a5;--t:#12251f;--ft:r-testigo;--fw:400}
+.r-respira{--marca:#ffb37c;--sobre:#2e2a66;--p:#2e2a66;--t:#f7efff;--ft:r-respira;--fw:400}
+.r-cajon{--marca:#0b5a2b;--sobre:#ffffff;--p:#ff9440;--t:#2b1302;--ft:r-cajon;--fw:400}
+.r-percha{--marca:#000000;--sobre:#ffffff;--p:#ffffff;--t:#000000;--ft:r-percha;--fw:800}
+.r-formica{--marca:#8f1d2c;--sobre:#ffffff;--p:#b9dccb;--t:#2a1a17;--ft:r-formica;--fw:700}
+.r-consulta{--marca:#2a3bd6;--sobre:#ffffff;--p:#ffffff;--t:#14173a;--ft:r-consulta;--fw:600}
+.r-cero{--marca:#1c1138;--sobre:#ffffff;--p:#c9bbf7;--t:#1c1138;--ft:r-cero;--fw:800}
+.r-crema{--marca:#34491a;--sobre:#ffffff;--p:#e3edbd;--t:#26330f;--ft:r-crema;--fw:400}
+.r-obra{--marca:#b8330f;--sobre:#ffffff;--p:#cfd2cc;--t:#1d1e1c;--ft:r-obra;--fw:900}
