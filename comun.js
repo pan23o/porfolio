@@ -7,20 +7,27 @@ const alEntrar = {}
   const vistas = $$('.vista').map(v => v.id.slice(2))
   const quieto = matchMedia('(prefers-reduced-motion: reduce)')
 
+  const partes = $$('#v-inicio>div').map(d => d.id)
+
   const pinta = v => {
     vistas.forEach(x => $('#v-' + x).hidden = x !== v)
     document.body.dataset.v = v
-    $$('.barra a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
-    scrollTo(0, 0)
+    $$('.apps a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
+    scrollTo({top: 0, behavior: 'instant'})
     alEntrar[v]?.()
   }
+  // Las secciones viven en la portada; cada aplicación tiene su propia pantalla.
   const ruta = primera => {
     const pedido = location.hash.slice(1)
-    const v = vistas.includes(pedido) ? pedido : 'inicio'
-    if (primera === true) return pinta(v)
-    const foco = () => $('#v-' + v + ' :is(h1,h2)').focus({preventScroll: true})
-    if (!document.startViewTransition || quieto.matches) { pinta(v); foco(); return }
-    document.startViewTransition(() => pinta(v)).updateCallbackDone.then(foco)
+    const parte = partes.includes(pedido) ? pedido : ''
+    const v = !parte && vistas.includes(pedido) ? pedido : 'inicio'
+    const va = suave => parte && parte !== 'proyectos' ? $('#' + parte).scrollIntoView({behavior: suave && !quieto.matches ? 'smooth' : 'instant'}) : scrollTo({top: 0, behavior: suave && !quieto.matches ? 'smooth' : 'instant'})
+    const foco = () => $(parte ? '#' + parte + ' :is(h1,h2)' : '#v-' + v + ' :is(h1,h2)').focus({preventScroll: true})
+    if (primera === true) { pinta(v); if (parte) va(); return }
+    if (v === 'inicio' && document.body.dataset.v === 'inicio') { va(true); foco(); return }
+    const cambia = () => { pinta(v); if (parte) va() }
+    if (!document.startViewTransition || quieto.matches) { cambia(); foco(); return }
+    document.startViewTransition(cambia).updateCallbackDone.then(foco)
   }
   addEventListener('pointerdown', e => {
     document.documentElement.style.setProperty('--x', e.clientX + 'px')
@@ -102,9 +109,15 @@ const alEntrar = {}
   $('#copiar').onclick = async e => {
     const b = e.target
     try { await navigator.clipboard.writeText('ivanledesmamartinez2007@gmail.com'); b.textContent = 'Correo copiado' }
-    catch { b.textContent = 'Cópialo a mano' }
+    catch { b.textContent = 'No se ha podido copiar' }
     setTimeout(() => b.textContent = 'Copiar correo', 2500)
   }
+
+  // En la portada, el menú marca la sección que se está viendo.
+  const ojo = new IntersectionObserver(l => l.forEach(e => {
+    if (e.isIntersecting) $$('.partes a').forEach(a => a.classList.toggle('aqui', a.hash === '#' + e.target.id))
+  }), {rootMargin: '-45% 0px -50%'})
+  partes.forEach(p => ojo.observe($('#' + p)))
 
   addEventListener('DOMContentLoaded', () => ruta(true))
 }

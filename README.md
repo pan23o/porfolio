@@ -2,10 +2,10 @@
 
 https://pan23o.github.io/porfolio/
 
-Cuatro aplicaciones propias, con su explicación y la web real al lado:
+Una estantería con cuatro aplicaciones: KCALculator, Alfred, LOLBITS y OneBase. Las cajas se giran y, al abrirlas, se usa la web real de cada una.
 
-- **Alfred** y **LOLBITS**: su web publicada, en directo.
-- **KCALculator** (`kcalculator/`): la interfaz de la app de Android con un diario de ejemplo, sin los modelos de IA ni servidor.
-- **OneBase** (`onebase/`): copia de https://onebase-six.vercel.app con una biblioteca de ejemplo, sin cuentas ni base de datos.
-
-HTML, CSS y JavaScript sin dependencias. Las portadas de anime se cargan desde AniList.
+- `index.html`, `estilo.css`: la página.
+- `comun.js`: cambio de pantalla, pestañas y marcos con las webs.
+- `tienda.js`: cajas, PDA, comparaciones y tique de la portada.
+- `kcalculator/` y `onebase/`: copias con datos de ejemplo, sin cuenta ni servidor.
+- `herramientas/copia-onebase.py`: refresca la copia de OneBase a partir de su carpeta `dist`.

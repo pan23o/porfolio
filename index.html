@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iván Ledesma, porfolio</title>
-<meta name="description" content="Cuatro aplicaciones creadas por Iván Ledesma: KCALculator, Alfred, LOLBITS y OneBase.">
+<meta name="description" content="Iván Ledesma hace aplicaciones. Gira las cajas, ábrelas y usa KCALculator, Alfred, LOLBITS y OneBase en la misma web.">
 <meta property="og:title" content="Iván Ledesma, porfolio">
 <meta property="og:description" content="Cuatro aplicaciones propias que puedes ver y usar en la misma web.">
 <meta property="og:url" content="https://pan23o.github.io/porfolio/">
 <meta property="og:image" content="https://pan23o.github.io/porfolio/img/portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17141c">
+<meta name="theme-color" content="#064e2f">
 <link rel="icon" href="img/icono.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
@@ -20,7 +20,9 @@
 
 <header class="barra">
  <a class="yo" href="#inicio">Iván Ledesma</a>
- <nav aria-label="Aplicaciones">
+ <nav class="partes" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#trabajo">Cómo trabajo</a></nav>
+ <nav class="apps" aria-label="Aplicaciones">
+  <a class="vuelta" href="#proyectos">Volver a la estantería</a>
   <a class="k" href="#kcalculator"><i>K</i><span>KCALculator</span></a>
   <a class="a" href="#alfred"><i>A</i><span>Alfred</span></a>
   <a class="l" href="#lolbits"><i>L</i><span>LOLBITS</span></a>
@@ -31,15 +33,109 @@
 
 <main>
 <section class="vista" id="v-inicio">
- <div class="hola">
-  <h1 tabindex="-1">Hago aplicaciones. Entra a verlas.</h1>
-  <p>Soy Iván. Estas cuatro las he creado yo. Aquí las tienes de verdad, por dentro y por fuera.</p>
+
+ <div class="tienda" id="proyectos">
+  <div class="hola">
+   <h1 tabindex="-1">Soy Iván. Esta estantería la he llenado yo.</h1>
+   <p>En mis prácticas reponía un supermercado. Ahora hago aplicaciones. Coge una caja, gírala y ábrela.</p>
+  </div>
+  <ul class="estante">
+  <li class="hueco k">
+   <div class="fondo"><a class="caja" href="#kcalculator" aria-label="Abrir KCALculator: Calorías con una foto del plato" draggable="false">
+    <span class="cara frente"><b>KCALculator</b><em>Calorías con una foto del plato</em><img src="img/kcal.webp" alt="" draggable="false"><strong>80.000 códigos de barras</strong></span>
+    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Android</b></span><span><i>Hecha con</i><b>Java, JavaScript, Python, Supabase</b></span><span><i>Códigos de barras</i><b>+80.000</b></span><span><i>Grupos de alimentos</i><b>63</b></span><span><i>Platos acertados</i><b>73 de 100</b></span><small>La IA va dentro del móvil.</small></span>
+    <span class="cara lado izq"><b>KCALculator</b></span><span class="cara lado der"><b>KCALculator</b></span><span class="cara tapa"></span>
+   </a></div>
+   <div class="precio"><b>KCALculator</b><p>Calorías con una foto del plato</p><div><a href="#kcalculator" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de KCALculator">Girar</button></div></div>
+  </li>
+  <li class="hueco a">
+   <div class="fondo"><a class="caja" href="#alfred" aria-label="Abrir Alfred: Un mayordomo para el PC y el móvil" draggable="false">
+    <span class="cara frente"><b>Alfred</b><em>Un mayordomo para el PC y el móvil</em><img src="img/alfred.webp" alt="" draggable="false"><strong>Con oído andaluz</strong></span>
+    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Windows y Android</b></span><span><i>Hecho con</i><b>Python y Kotlin</b></span><span><i>Pruebas automáticas</i><b>672</b></span><span><i>Idioma</i><b>Español, con oído andaluz</b></span><span><i>Estado</i><b>En desarrollo</b></span><small>Pide permiso antes de lo delicado.</small></span>
+    <span class="cara lado izq"><b>Alfred</b></span><span class="cara lado der"><b>Alfred</b></span><span class="cara tapa"></span>
+   </a></div>
+   <div class="precio"><b>Alfred</b><p>Un mayordomo para el PC y el móvil</p><div><a href="#alfred" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de Alfred">Girar</button></div></div>
+  </li>
+  <li class="hueco l">
+   <div class="fondo"><a class="caja" href="#lolbits" aria-label="Abrir LOLBITS: Te equipa en League of Legends" draggable="false">
+    <span class="cara frente"><b>LOLBITS</b><em>Te equipa en League of Legends</em><img src="img/lolbits.webp" alt="" draggable="false"><strong>173 campeones</strong></span>
+    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Windows</b></span><span><i>Hecho con</i><b>Python e interfaz web</b></span><span><i>Campeones</i><b>173</b></span><span><i>Nota por partida</i><b>0 a 10</b></span><span><i>Actualizar baja</i><b>1,6 MB</b></span><small>Runas y objetos puestos sin tocar nada.</small></span>
+    <span class="cara lado izq"><b>LOLBITS</b></span><span class="cara lado der"><b>LOLBITS</b></span><span class="cara tapa"></span>
+   </a></div>
+   <div class="precio"><b>LOLBITS</b><p>Te equipa en League of Legends</p><div><a href="#lolbits" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de LOLBITS">Girar</button></div></div>
+  </li>
+  <li class="hueco o">
+   <div class="fondo"><a class="caja" href="#onebase" aria-label="Abrir OneBase: Tus series, por donde las dejaste" draggable="false">
+    <span class="cara frente"><b>OneBase</b><em>Tus series, por donde las dejaste</em><img src="img/onebase.webp" alt="" draggable="false"><strong>Capítulos nuevos cada 6 h</strong></span>
+    <span class="cara detras"><b>Información técnica</b><span><i>Se usa en</i><b>Web</b></span><span><i>Hecha con</i><b>JavaScript, Supabase, Vercel</b></span><span><i>Busca capítulos</i><b>Cada 6 horas</b></span><span><i>Cambios guardados</i><b>+600</b></span><span><i>Pruebas automáticas</i><b>74</b></span><small>Cada persona solo ve sus datos.</small></span>
+    <span class="cara lado izq"><b>OneBase</b></span><span class="cara lado der"><b>OneBase</b></span><span class="cara tapa"></span>
+   </a></div>
+   <div class="precio"><b>OneBase</b><p>Tus series, por donde las dejaste</p><div><a href="#onebase" tabindex="-1" aria-hidden="true">Abrir</a><button type="button" aria-label="Dar la vuelta a la caja de OneBase">Girar</button></div></div>
+  </li>
+  </ul>
  </div>
- <div class="puertas">
-  <a class="k" href="#kcalculator"><div><b>KCALculator</b><p>Calorías con una foto del plato</p><span class="btn">Entrar</span></div><img src="img/kcal.webp" alt=""></a>
-  <a class="a" href="#alfred"><div><b>Alfred</b><p>Un mayordomo para el PC y el móvil</p><span class="btn">Entrar</span></div><img src="img/alfred.webp" alt=""></a>
-  <a class="l" href="#lolbits"><div><b>LOLBITS</b><p>Te equipa en League of Legends</p><span class="btn">Entrar</span></div><img src="img/lolbits.webp" alt=""></a>
-  <a class="o" href="#onebase"><div><b>OneBase</b><p>Tus series, por donde las dejaste</p><span class="btn">Entrar</span></div><img src="img/onebase.webp" alt=""></a>
+
+ <div class="yo-soy" id="sobre-mi">
+  <div class="texto">
+   <h2 tabindex="-1">Vengo de la tienda</h2>
+   <p class="lema">Mi formación es de Comercio y Marketing. Programar vino después, para arreglar cosas que me hacían falta a mí.</p>
+   <p>En el supermercado trabajaba con una PDA como esta. Pasa las etiquetas y te cuento quién soy.</p>
+   <ul class="etiquetas">
+    <li><button type="button" data-t="Comercio y Marketing" data-d="Grado Medio, desde 2024. Por eso me fijo en que las cosas se entiendan a la primera."><b>Estudios</b></button></li>
+    <li><button type="button" data-t="Tres meses en un súper" data-d="Prácticas en 2025: reponer, revisar precios y ofertas, controlar caducidades y ayudar a los clientes."><b>Prácticas</b></button></li>
+    <li><button type="button" data-t="Con inteligencia artificial" data-d="Uso Claude Code y Codex. Yo decido qué se construye, cómo debe comportarse y cuándo está listo."><b>Cómo programo</b></button></li>
+    <li><button type="button" data-t="De lo que me falta" data-d="Parto de algo que necesito, lo uso a diario y corrijo lo que falla. Así han salido las cuatro."><b>De dónde salen las ideas</b></button></li>
+    <li><button type="button" data-t="Español e inglés" data-d="Español nativo, con acento andaluz. Inglés medio."><b>Idiomas</b></button></li>
+   </ul>
+  </div>
+  <div class="pda">
+   <div class="pantalla" aria-live="polite"><small>Preparada</small><b>Pasa una etiqueta</b><p>Pulsa cualquiera de las cinco.</p><span class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+   <button type="button" class="gatillo">Escanear la siguiente</button>
+   <button type="button" class="sonido" aria-pressed="false">Pitido: no</button>
+  </div>
+  <ol class="camino">
+   <li><time>2024</time><b>Comercio y Marketing</b><p>Empiezo el Grado Medio.</p></li>
+   <li><time>2025</time><b>Prácticas</b><p>Tres meses en un supermercado, con PDA y cara al público.</p></li>
+   <li><time>Septiembre de 2026</time><b>OneBase</b><p>Subo la primera versión. Hoy lleva más de 600 cambios.</p></li>
+   <li><time>Diciembre de 2026</time><b>Cuatro aplicaciones</b><p>Alfred y LOLBITS estrenan web, y KCALculator va por la 5.6.</p></li>
+  </ol>
+ </div>
+
+ <div class="taller" id="trabajo">
+  <h2 tabindex="-1">Si algo falla, lo rehago</h2>
+  <div class="caso o">
+   <div><h3>OneBase se veía apretada en el móvil</h3>
+    <p>Había siete botones en el menú y cada tarjeta llevaba seis datos. Dejé cinco botones y lo que de verdad se mira: portada, estado, título y capítulo.</p>
+    <p class="pista">Arrastra la línea para comparar.</p></div>
+   <div class="compara"><img src="img/onebase-ahora.webp" alt="La biblioteca de OneBase ahora, con tarjetas limpias" width="390" height="844" loading="lazy"><img class="antes" src="img/onebase-antes.webp" alt="La misma pantalla antes, más cargada" width="390" height="844" loading="lazy"><span>Antes</span><span>Ahora</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y ahora"></div>
+  </div>
+  <div class="caso k">
+   <div><h3>KCALculator fallaba demasiados platos</h3>
+    <p>Cada punto es una foto de móvil de mis pruebas. En amarillo, las que acierta con el plato completo.</p>
+    <div class="cambia"><button type="button" data-n="62" aria-pressed="true">Antes</button><button type="button" data-n="73" aria-pressed="false">Ahora</button></div></div>
+   <div class="platos"><div class="granos" aria-hidden="true"></div><p role="status"><b>62</b> de cada 100</p></div>
+  </div>
+  <div class="caso a">
+   <div><h3>Alfred no manda nada sin tu permiso</h3>
+    <p>Un asistente que se equivoca de mensaje es peor que no tener ninguno. Pruébalo: pídeselo.</p></div>
+   <div class="charla" aria-live="polite"><button type="button" class="btn" data-paso="pide">«Dile a Marta que llego tarde»</button></div>
+  </div>
+ </div>
+
+ <div class="cobro" id="contacto">
+  <div>
+   <h2 tabindex="-1">¿Te lo pongo para llevar?</h2>
+   <p class="lema">Escríbeme y te enseño cualquiera de las cuatro funcionando en mi ordenador y en mi móvil.</p>
+   <div class="correo"><a class="btn" href="mailto:ivanledesmamartinez2007@gmail.com">Escribirme</a><button class="btn claro" id="copiar">Copiar correo</button><a class="btn claro" href="https://github.com/pan23o" target="_blank" rel="noopener">Ver mi GitHub</a></div>
+  </div>
+  <div class="tique" aria-label="Resumen de tu visita">
+   <b class="cab">Iván Ledesma</b><p>Aplicaciones hechas en casa</p>
+   <ul></ul>
+   <p class="total"><span>Has abierto</span><b>0 de 4</b></p>
+   <p class="dire">ivanledesmamartinez2007@gmail.com</p>
+   <i class="barras" aria-hidden="true"></i><p>Gracias por su visita</p>
+  </div>
+  <small>LOLBITS es un proyecto independiente, sin respaldo ni patrocinio de Riot Games. League of Legends y su arte pertenecen a Riot Games. Las fichas y portadas de anime de la muestra vienen de AniList y pertenecen a sus autores. OneBase usa la API de TMDB, pero no está avalado ni certificado por TMDB.</small>
  </div>
 </section>
 
@@ -119,23 +215,10 @@
  </div>
 </section>
 
-<section class="vista" id="v-contacto" hidden>
- <div class="hablar">
-  <h2 tabindex="-1">Hablemos</h2>
-  <p class="lema">Te enseño cualquiera de las cuatro funcionando en mi ordenador y en mi móvil.</p>
-  <div class="correo"><a href="mailto:ivanledesmamartinez2007@gmail.com">ivanledesmamartinez2007@gmail.com</a>
-   <button class="btn" id="copiar">Copiar correo</button><a class="btn" href="https://github.com/pan23o" target="_blank" rel="noopener">Ver mi GitHub</a></div>
-  <div class="sobre">
-   <details open><summary>Cómo trabajo</summary><p>Parto de algo que me hace falta, lo uso a diario y corrijo lo que falla. Programo con inteligencia artificial, con Claude Code y Codex: yo decido qué se construye, cómo debe comportarse y cuándo está listo.</p></details>
-   <details><summary>De dónde vengo</summary><p>De Comercio y Marketing, con prácticas en un supermercado. Por eso me fijo en que las cosas se entiendan a la primera.</p></details>
-   <details><summary>Idiomas</summary><p>Español nativo e inglés medio.</p></details>
-  </div>
-  <small>LOLBITS es un proyecto independiente, sin respaldo ni patrocinio de Riot Games. League of Legends y su arte pertenecen a Riot Games. Las fichas y portadas de anime de la muestra vienen de AniList y pertenecen a sus autores. OneBase usa la API de TMDB, pero no está avalado ni certificado por TMDB.</small>
- </div>
-</section>
 </main>
 
 <noscript><p style="padding:20px">Esta web necesita JavaScript.</p></noscript>
 <script src="comun.js"></script>
+<script src="tienda.js"></script>
 </body>
 </html>
