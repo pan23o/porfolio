@@ -311,6 +311,16 @@
     ve(0, false)
     if (/^data:image\//.test(m.logo)) try { const c = await ponLogo(m.logo); if (c && !m.color) ponColor(c); pinta() } catch { /* se lo pide luego */ }
   }
+  // «Pedirla» desde el folleto: llega con el encargo elegido y pasa a contar qué necesita.
+  const encarga = cosa => {
+    fin.hidden = true
+    forma.hidden = false
+    const op = cosa && $(`[name=cosa][value=${cosa}]`)
+    if (op) op.checked = true
+    ajusta()
+    ve(op ? 1 : 0, false)
+    requestAnimationFrame(() => forma.scrollIntoView({block: 'start', behavior: 'instant'}))
+  }
   // Barra de presupuesto: de cada tipo de trabajo, lo más completo que cabe
   const barra = $('#presupuesto')
   const vale = ([cosa, extras]) => COSAS[cosa][2] + extras.reduce((s, e) => s + EXTRAS[e][1], 0)
@@ -342,6 +352,7 @@
   barra.oninput = () => { presupuesto = +barra.value; recomienda() }
   recomienda()
 
+  $$('[data-encarga]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (location.hash !== '#contacto') history.pushState(null, '', '#contacto'); encarga(a.dataset.encarga); $('legend', pasos[paso]).focus({preventScroll: true}) }))
   $$('[data-quiero]').forEach(a => a.addEventListener('click', () => quiere(a.dataset.quiero)))
 
   ajusta()
