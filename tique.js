@@ -72,7 +72,7 @@ const PACKS = [
   ['movil', ['cuentas', 'avisos'], 'Una app para Android donde cada cliente entra con su cuenta y recibe avisos.']
 ]
 const USOS = ['Conseguir clientes', 'Vender', 'Dar citas o reservas', 'Enseñar mi trabajo', 'Organizarme por dentro', 'Otra cosa']
-const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido', retro: 'Retro', natural: 'Natural'}
+const ESTILOS = {limpio: 'Limpio', alegre: 'Alegre', elegante: 'Elegante', atrevido: 'Atrevido', retro: 'Retro', natural: 'Natural', app: 'Como mis apps', neon: 'Neón', artesano: 'Artesano', industrial: 'Industrial', nose: 'No lo sé', propio: 'Mi propio estilo'}
 const COLORES = {'#0a7a4a': 'Verde', '#1457d9': 'Azul', '#d3222f': 'Rojo', '#ff7a3d': 'Naranja', '#ffd93b': 'Amarillo', '#e35d9b': 'Rosa', '#6b3fd4': 'Morado', '#17141c': 'Negro'}
 const TENGO = ['Fotos', 'Textos', 'Dominio', 'Una web antigua']
 

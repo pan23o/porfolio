@@ -6,7 +6,7 @@
   // Cada opción lleva su dibujo: la clave es el valor de la opción
   const DIBUJOS = {lista: 'rocket', web: 'globe', completa: 'panels-top-left', tienda: 'shopping-cart', movil: 'smartphone', pc: 'monitor', otra: 'lightbulb', hablar: 'message-circle',
     'Conseguir clientes': 'users', Vender: 'shopping-cart', 'Dar citas o reservas': 'calendar-check', 'Enseñar mi trabajo': 'images', 'Organizarme por dentro': 'briefcase', 'Otra cosa': 'lightbulb',
-    limpio: 'sparkles', alegre: 'smile', elegante: 'gem', atrevido: 'zap', retro: 'radio', natural: 'leaf',
+    nose: 'circle-help', propio: 'pen-line',
     cuentas: 'user', panel: 'sliders-horizontal', pagos: 'credit-card', avisos: 'bell', reservas: 'calendar-days', carta: 'book-open', galeria: 'images', mapa: 'map-pin', whatsapp: 'whatsapp', idiomas: 'languages', logo: 'palette', dominio: 'globe',
     Fotos: 'camera', Textos: 'file-text', Dominio: 'globe', 'Una web antigua': 'app-window', calma: 'coffee', mes: 'calendar-days', quincena: 'clock', ya: 'rocket', Bizum: 'smartphone', Transferencia: 'wallet', 'Lo hablamos': 'message-circle'}
   const dibujo = v => DIBUJOS[v] ? `<svg class="ic" aria-hidden="true"><use href="img/iconos.svg#${DIBUJOS[v]}"/></svg>` : ''
@@ -16,14 +16,16 @@
   $('[data-op=cosa]').innerHTML = ['lista', ...Object.keys(COSAS).filter(k => k !== 'lista' && !YA_NO.includes(k))].map(k => [k, COSAS[k]]).map(([k, [t, n, p]]) => opcion('radio', 'cosa', k, t, n, p ? 'desde ' + euros(p) : p === 0 ? 'a medida' : 'gratis')).join('')
   $('[data-op=plantilla]').innerHTML = A_LA_VENTA.map(k => [k, PLANTILLAS[k]]).map(([k, [t]]) => `<label class="op foto"><input type="radio" name="plantilla" value="${k}"><span><img src="img/web-${k}.webp" alt="" width="720" height="450" loading="lazy"><b>${t}</b></span></label>`).join('')
   $('[data-op=uso]').innerHTML = USOS.map(u => opcion('radio', 'uso', u, u)).join('')
-  $('[data-op=estilo]').innerHTML = Object.entries(ESTILOS).map(([k, t]) => opcion('radio', 'estilo', k, t)).join('')
+  // Cada estilo se enseña con una web en pequeño, que coge los colores y el nombre que va poniendo
+  const MINI = '<span class="m-barra"><b class="m-nombre"></b><i></i><i></i></span><span class="m-portada"><b class="m-titulo"></b><span class="m-boton"></span></span><span class="m-fotos"><i></i><i></i><i></i></span>'
+  $('[data-op=estilo]').innerHTML = Object.entries(ESTILOS).map(([k, t]) => `<label class="op est"><input type="radio" name="estilo" value="${k}"><span><span class="mini" aria-hidden="true">${dibujo(k) || `<span class="maqueta" data-estilo="${k}">${MINI}</span>`}</span><b>${t}</b></span></label>`).join('')
   $('[data-op=color]').innerHTML = Object.entries(COLORES).map(([c, t]) => `<label class="bote" style="--b:${c}"><input type="radio" name="color" value="${c}" aria-label="${t}"><span></span></label>`).join('') +
     '<label class="bote otro"><input type="color" id="otro-color" value="#00a3a3" aria-label="Elegir otro color"><span>Otro</span></label>'
   $('[data-op=extra]').innerHTML = Object.entries(EXTRAS).filter(([k]) => !YA_NO.includes(k)).map(([k, [t, p]]) => opcion('checkbox', 'extra', k, t, '', '+' + euros(p))).join('')
   $('[data-op=tengo]').innerHTML = TENGO.map(t => opcion('checkbox', 'tengo', t, t)).join('')
   $('[data-op=plazo]').innerHTML = Object.entries(PLAZOS).map(([k, [t, p]]) => opcion('radio', 'plazo', k, t, '', p ? `+${p} %` : 'sin recargo')).join('')
   $('[data-op=pago]').innerHTML = PAGOS.map(t => opcion('radio', 'pago', t, t)).join('')
-  $('[name=estilo]').checked = $('[name=color]').checked = true
+  $('[name=estilo][value=nose]').checked = $('[name=color]').checked = true
 
   const hoy = new Date()
   const numero = `${String(hoy.getFullYear()).slice(2)}${String(hoy.getMonth() + 1).padStart(2, 0)}${String(hoy.getDate()).padStart(2, 0)}-${Math.floor(1000 + Math.random() * 9000)}`
@@ -39,7 +41,7 @@
     return {
       cosa, hablar, plantilla: cosa === 'lista' ? v('plantilla') : '', extras, plazo, pago: hablar ? '' : v('pago'), primero: PRIMERO, permiso: !hablar && d.has('permiso'), base, prisa, total: suma + prisa,
       uso: hablar ? '' : v('uso'), negocio: hablar ? '' : v('negocio'), sector: hablar ? '' : v('sector'),
-      detalle: [hablar ? '' : v('detalle'), v('mensaje')].filter(Boolean).join('\n'),
+      detalle: [hablar ? '' : v('detalle'), !hablar && cosa !== 'lista' && v('estilo') === 'propio' && v('mio') ? 'Mi estilo: ' + v('mio') : '', v('mensaje')].filter(Boolean).join('\n'),
       estilo: hablar || cosa === 'lista' || vistos < 2 ? '' : ESTILOS[v('estilo')], color: colorSuelto || v('color'), logotipo: hablar || vistos < 2 ? '' : v('logotipo'), gusta: hablar ? '' : v('gusta'), tengo: hablar ? [] : d.getAll('tengo'),
       dominio: hablar ? '' : v('dominio'), segundo, nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'), via: v('via'), trampa: v('_honey')
     }
@@ -57,15 +59,18 @@
 
   // Vista previa con su nombre, su color y su estilo
   const maqueta = p => {
-    const m = $('.maqueta'), [r, g, b] = [1, 3, 5].map(i => parseInt(p.color.slice(i, i + 2), 16))
-    m.dataset.estilo = new FormData(forma).get('estilo')
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(p.color.slice(i, i + 2), 16))
+    const elegido = new FormData(forma).get('estilo'), m = $('.diseno>.maqueta'), otro = ['nose', 'propio'].includes(elegido)
+    m.dataset.estilo = otro ? 'limpio' : elegido
+    $('.mio').hidden = elegido !== 'propio'
     m.dataset.forma = p.cosa === 'movil' ? 'movil' : 'web'
-    m.style.setProperty('--col', p.color)
-    m.style.setProperty('--col2', segundo || p.color)
-    m.style.setProperty('--sobre', r * .299 + g * .587 + b * .114 > 150 ? '#17141c' : '#fff')
-    $('.m-nombre').textContent = p.negocio || 'Tu negocio'
-    $('.m-titulo').textContent = p.sector || 'Lo que haces, dicho claro'
-    $('.m-boton').textContent = p.cosa === 'tienda' || p.uso === 'Vender' ? 'Comprar' : p.extras.includes('reservas') || p.uso === 'Dar citas o reservas' ? 'Pedir cita' : 'Escríbenos'
+    forma.style.setProperty('--col', p.color)
+    forma.style.setProperty('--col2', segundo || p.color)
+    forma.style.setProperty('--encima', r * .299 + g * .587 + b * .114 > 150 ? '#17141c' : '#fff')
+    const pon = (clase, texto) => $$(clase, forma).forEach(e => e.textContent = texto)
+    pon('.m-nombre', p.negocio || 'Tu negocio')
+    pon('.m-titulo', p.sector || 'Lo que haces, dicho claro')
+    pon('.m-boton', p.cosa === 'tienda' || p.uso === 'Vender' ? 'Comprar' : p.extras.includes('reservas') || p.uso === 'Dar citas o reservas' ? 'Pedir cita' : 'Escríbenos')
   }
 
   const pinta = () => {
