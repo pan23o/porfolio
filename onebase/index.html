@@ -221,7 +221,7 @@
 // Dentro del porfolio no se gastan pasos del historial: «atrás» vuelve a la estantería a la primera.
 if (self !== top) history.pushState = history.replaceState
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-8InXIy69lds8KgJ6K6YYCA9VMdOCkpE6SVNAW6XaJWw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-RnfNCjJgU/Tyuuad+P619m3iSaWJ6cLyJ+bZMj3f69w='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style id="onebase-startup-css">
 body>main>.dashboard,body>main>.toolbar,body>main>.table,body>main>.hint,body>main>.footerNote,body>main>.onebase-home-panel,body>header>.controls{display:none!important}
 #onebaseBoot{display:none}
@@ -272,7 +272,16 @@ window.OneBaseRecovery={ready:finish,recover};
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONEBASE</title>
+<title>OneBase: tus animes, series y películas al día</title>
+<meta name="description" content="Apunta por qué capítulo vas, guarda tus animes, series y películas y sigue desde el móvil o el ordenador.">
+<link rel="canonical" href="https://onebase-six.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OneBase: tus animes, series y películas al día">
+<meta property="og:description" content="Apunta por qué capítulo vas y sigue desde cualquier aparato.">
+<meta property="og:url" content="https://onebase-six.vercel.app/">
+<meta property="og:image" content="https://onebase-six.vercel.app/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080808">
 <style>
 
 :root{
@@ -4939,7 +4948,7 @@ window.__ONEBASE_CORE_READY__=true;
         <button id="cloudCloseAlt" type="button">Continuar sin cuenta</button>
       </div>
       <div class="cloud-status" id="cloudStatus" role="status" aria-live="polite"></div>
-      <div class="authTrust">🔒 <span><strong>Sesión persistente</strong> · tus datos se mantienen sincronizados.</span></div>
+      <div class="authTrust">🔒 <span><strong>Sesión persistente</strong> · tus datos se mantienen sincronizados. <a href="https://onebase-six.vercel.app/privacidad" style="color:inherit">Privacidad</a></span></div>
     </section>
   </div>
 </div>
@@ -7162,12 +7171,20 @@ try{
     }
     return [...merged.values()];
   }
-  function copyTitleOnOpen(link,name,title) {
+  const placeOf = ({type,season,episode})=>type==='movie'?'':season?'T'+season+(episode?' · E'+episode:''):episode?'E'+episode:'';
+  // Ninguna plataforma deja abrir un capítulo desde fuera ni TMDB dice sus idiomas:
+  // al volver a OneBase se recuerda cuál toca y que el audio se elige allí.
+  function openNote(name,context,copied) {
+    const place=placeOf(context);
+    const first=copied===true?'Título copiado. Pégalo en '+name:copied===false?'Busca «'+context.title+'» en '+name:'';
+    if (first) return first+(place?' y ve a '+place:'')+'. El audio se elige en el reproductor.';
+    return 'En '+name+(place?', ve a '+place+' y':',')+' elige el audio en español si lo tiene.';
+  }
+  function guideOnOpen(link,name,context,copy) {
     link.addEventListener('click',()=>{
-      const say=text=>{if(active)updateStatus(text)};
-      Promise.resolve().then(()=>navigator.clipboard.writeText(title))
-        .then(()=>say('Título copiado. Pégalo en '+name+'.'))
-        .catch(()=>say('Busca «'+title+'» en '+name+'.'));
+      const say=copied=>{if(active===context)updateStatus(openNote(name,context,copied))};
+      if (!copy) {say();return;}
+      Promise.resolve().then(()=>navigator.clipboard.writeText(context.title)).then(()=>say(true)).catch(()=>say(false));
     });
   }
   const CACHE_KEY = 'onebase_watch_es_v1';
@@ -7292,7 +7309,7 @@ try{
         const locate=officialSearch(p);
         const link=external(locate?locate.url(context.title):data.link,'');
         if (!link) continue;
-        if(locate?.copy)copyTitleOnOpen(link,p.name,context.title);
+        if(locate)guideOnOpen(link,p.name,context,locate.copy);
         const included=p.modes.some(x=>['flatrate','free','ads'].includes(x));
         const free=p.modes.some(x=>['free','ads'].includes(x));
         const [label,channel]=p.name.split(/ \((canal en .+)\)$/);
@@ -7320,7 +7337,7 @@ try{
       const locate=officialSearch(site);
       const link=external(locate?locate.url(active.title):site.homepage,'');
       if(!link)continue;
-      if(locate?.copy)copyTitleOnOpen(link,site.name,active.title);
+      if(locate)guideOnOpen(link,site.name,active,locate.copy);
       tile(link,{name:site.name,logo:logoUrl(LOGOS[webHost(site.homepage)]),detail:locate?.copy?'Copia el título y abre la web':locate?'Busca el título':'Abre la web'});
       list.append(link);
     }
@@ -7372,7 +7389,7 @@ try{
     active={...options,title:String(title).trim(),kind:options.kind||options.type||'anime',
       type:options.type==='movie'?'movie':'tv',id:Number(options.id)||0,episode:Number(options.episode)||0,season:Number(options.season)||0};
     modal.querySelector('#sourceAnime').textContent=active.title;
-    const place=active.season?'T'+active.season+(active.episode?' · E'+active.episode:''):active.episode?'E'+active.episode:'';
+    const place=placeOf(active);
     const hint=modal.querySelector('#sourceHint');
     hint.textContent=place;
     hint.hidden=!place;

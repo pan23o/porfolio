@@ -18,7 +18,7 @@ t = re.sub(r'<link rel="preload"[^>]*>\n?', '', t)
 t = re.sub(r'<script src="https://cdn\.jsdelivr[^>]*></script>\n?', '', t)
 t = re.sub(r'<link id="onebaseCurrentStyles"[^>]*href="/(assets/[^"]+)">', lambda m: '<style id="onebaseCurrentStyles">' + pieza(m) + '</style>', t)
 t = re.sub(r'<script src="/(assets/[^"]+)"></script>', lambda m: '<script>' + pieza(m) + '</script>', t)
-t = t.replace('"/favicon.svg', '"favicon.svg')
+t = t.replace('"/favicon.svg', '"favicon.svg').replace('href="/privacidad"', 'href="https://onebase-six.vercel.app/privacidad"')
 t = re.sub(r'<head>', lambda _: '<head>\n<meta name="robots" content="noindex">\n' + muestra, t, count=1)
 assert 'ob-ref-' not in t and '/assets/' not in t, 'Ha quedado algo que no debe ir en la copia'
 
