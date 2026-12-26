@@ -7,12 +7,18 @@ lee = lambda p: p.read_text(encoding='utf8')
 muestra = re.search(r'<script>\n// Copia de muestra.*?</script>', lee(destino), re.S).group(0)
 t = lee(dist / 'index.html')
 
+def sin_torrents(c):
+    """La copia pública no lleva los buscadores de EXT.to ni Nyaa. La aplicación de verdad no cambia."""
+    c = re.sub(r"[ \t]*\{name:'(?:EXT\.to|Nyaa)',[^\n]*\n", '', c)
+    c = re.sub(r"    if \(name === '(?:ext\.to|nyaa\.si)'\) \{\n.*?\n    \}\n", '', c, flags=re.S)
+    return c.replace("site === 'ext' ? 'sub' : site === 'nyaa' ? '' : ", '')
+
 def pieza(m):
     c = lee(dist / m.group(1))
     c, n = re.subn(r"Object\.freeze\(\[\{id:'ob-ref-ext'.*?\}\]\)", 'Object.freeze([])', c, flags=re.S)
     c = c.replace('Ej.: AnimeFLV', 'Ej.: Mi web').replace('https://animeflv.or.at', 'https://ejemplo.com')
     c = re.sub(r'(["\'`(])/favicon\.svg', r'\1favicon.svg', c).replace("'/backup/index.html", "'index.html")
-    return c.replace('</script', '<\\/script')
+    return sin_torrents(c).replace('</script', '<\\/script')
 
 t = re.sub(r'<link rel="preload"[^>]*>\n?', '', t)
 t = re.sub(r'<script src="https://cdn\.jsdelivr[^>]*></script>\n?', '', t)
@@ -20,6 +26,7 @@ t = re.sub(r'<link id="onebaseCurrentStyles"[^>]*href="/(assets/[^"]+)">', lambd
 t = re.sub(r'<script src="/(assets/[^"]+)"></script>', lambda m: '<script>' + pieza(m) + '</script>', t)
 t = t.replace('"/favicon.svg', '"favicon.svg')
 t = re.sub(r'<head>', lambda _: '<head>\n<meta name="robots" content="noindex">\n' + muestra, t, count=1)
+assert not re.search(r'nyaa|ext\.to', t, re.I), 'Han vuelto los buscadores de torrents'
 assert 'ob-ref-' not in t and '/assets/' not in t, 'Ha quedado algo que no debe ir en la copia'
 
 # La protección de la web se conserva: solo se permiten los guiones que van dentro del archivo.

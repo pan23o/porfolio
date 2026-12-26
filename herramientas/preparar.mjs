@@ -1,6 +1,6 @@
 // Saca la web de un cliente con su panel de administración, lista para subir, a partir del enlace que manda en su pedido («Así la he dejado: …»).
 //   node herramientas/preparar.mjs "<enlace>" <carpeta nueva> [logo.png]
-// Lo que el cliente no haya puesto se queda vacío (no se cuela ningún dato de la muestra) y sale avisado al final.
+// Lo que el cliente no haya puesto se queda vacío. Lo que no puede ir vacío (carta, precios, clases, horario y festivos) sale de ejemplo, y se avisa al final y en su panel.
 import fs from 'node:fs'
 import path from 'node:path'
 import {randomInt} from 'node:crypto'
@@ -34,6 +34,9 @@ if (datos.carta) {
   const deMuestra = new Set(Object.values(muestra.carta).flat().map(p => JSON.stringify(p)))
   for (const l of Object.values(datos.carta)) l.forEach((p, i) => { if (deMuestra.has(JSON.stringify(p))) l[i] = [p[0], p[1], p[2], '', ''] })
 }
+
+// Ni los monitores de las clases de la muestra
+if (datos.clases) { const suyos = new Set(muestra.clases.map(c => c[2])); datos.clases = datos.clases.map(c => suyos.has(c[2]) && !suyo.clases ? c.with(2, '') : c) }
 
 const web = path.join(destino, 'web'), pon = (f, t) => fs.writeFileSync(path.join(web, f), t)
 fs.mkdirSync(web, {recursive: true})
