@@ -221,7 +221,7 @@
 // Dentro del porfolio no se gastan pasos del historial: «atrás» vuelve a la estantería a la primera.
 if (self !== top) history.pushState = history.replaceState
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-xSW2VGIjKfKZAmQGbOCwG4kgzdNrtPiKBsN/e+oYpho='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-8InXIy69lds8KgJ6K6YYCA9VMdOCkpE6SVNAW6XaJWw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style id="onebase-startup-css">
 body>main>.dashboard,body>main>.toolbar,body>main>.table,body>main>.hint,body>main>.footerNote,body>main>.onebase-home-panel,body>header>.controls{display:none!important}
 #onebaseBoot{display:none}
@@ -7019,7 +7019,7 @@ try{
     if (kind === 'anime') {
       const number = Number(absoluteEpisode || episode) || 0;
       const chapter = number ? String(number).padStart(2,'0') : '';
-      const language = 'sub español';
+      const language = site === 'ext' ? 'sub' : site === 'nyaa' ? '' : 'sub español';
       parts = [title, chapter, language];
     } else if (kind === 'tv') {
       const chapter = episode ? 'S'+String(season||1).padStart(2,'0')+'E'+String(episode).padStart(2,'0') : '';
@@ -7034,6 +7034,18 @@ try{
     const home = validUrl(site.homepage);
     if (!home) return null;
     const name = host(home);
+    if (name === 'ext.to') {
+      const url = new URL('https://ext.to/browse/');
+      url.searchParams.set('q',queryFor(context,'ext'));
+      url.searchParams.set('cat',String({anime:7,tv:2,movie:1}[context.kind]||7));
+      return {url:url.href};
+    }
+    if (name === 'nyaa.si') {
+      const url = new URL('https://nyaa.si/');
+      url.searchParams.set('q',queryFor(context,'nyaa'));
+      url.searchParams.set('c','1_3');
+      return {url:url.href};
+    }
     if (name === 'subsplease.org'||name === 'subplease.org') {
       return {url:'https://subsplease.org/shows/', discover:true};
     }
@@ -7074,6 +7086,8 @@ try{
     {name:'Mitele', homepage:'https://www.mitele.es/'},
     {name:'Movistar Plus+', homepage:'https://www.movistarplus.es/'},
     // External bookmarks only: no episode searches or download integration.
+    {name:'EXT.to', homepage:'https://ext.to/'},
+    {name:'Nyaa', homepage:'https://nyaa.si/'},
     {name:'SubsPlease', homepage:'https://subsplease.org/'}
   ]);
   const webHost=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port?u.hostname.replace(/^www\./,''):''}catch{return ''}};
