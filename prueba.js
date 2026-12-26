@@ -58,3 +58,17 @@
   $('.suma strong', caja).textContent = euros(total)
   $('.cuota', caja).textContent = euros(CUOTA)
 }
+
+// El vídeo de cada web hecha. Sin JavaScript, el enlace abre el archivo.
+{
+  const caja = document.querySelector('#video'), v = caja.querySelector('video')
+  document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    v.poster = `video/${a.dataset.video}.webp`; v.src = a.getAttribute('href')
+    caja.querySelector('a').href = `webs/${a.dataset.video}.html`
+    caja.showModal(); v.play().catch(() => {})
+  }))
+  caja.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load() })
+  caja.addEventListener('click', e => { if (e.target === caja || e.target.closest('button')) caja.close() })
+}
