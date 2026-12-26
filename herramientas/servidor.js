@@ -65,7 +65,7 @@ const portadaWeb = async (pide, env, url) => {
     const g = await env.TIENDA?.get('datos', 'json').catch(() => null), d = {...BASE, ...g?.datos}
     if (d.nombre) { const c = cabecera(d, url.origin); html = html.replace(/<title>.*?<\/title>/, '').replace('<!--ficha-->', () => c) }
   } catch { /* sin ficha, pero la web se ve igual */ }
-  return new Response(html, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Content-Security-Policy': "frame-ancestors 'self'",
+  return new Response(html, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Strict-Transport-Security': 'max-age=31536000', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Content-Security-Policy': "frame-ancestors 'self'",
     // La dirección de pruebas de Cloudflare no debe salir en Google: solo el dominio del cliente
     ...(url.hostname.endsWith('.pages.dev') && {'X-Robots-Tag': 'noindex'})}})
 }
