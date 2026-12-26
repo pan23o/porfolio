@@ -23,9 +23,12 @@ const codigo = enlace.split('#a=')[1]
 if (codigo) try { suyo = revisa(id, JSON.parse(inflateRawSync(Buffer.from(codigo, 'base64url'), {maxOutputLength: 200000}))).bien } catch { sale('El enlace está cortado. Pídele que lo copie entero.') }
 // Las fotos de la muestra no son del cliente: fuera
 const sinFotos = v => typeof v === 'string' ? (/^https:\/\/cdn\.stocksnap/.test(v) ? '' : v) : Array.isArray(v) ? v.map(sinFotos) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sinFotos(x)])) : v
-const VACIO = {nombre: '', lema: '', telefono: '', whatsapp: '', correo: '', direccion: '', instagram: '', facebook: '', tiktok: '', resenas: '', titular: '', nif: '', domicilio: '', registro: '', ...(id === 'gimnasio' && {aviso: '', matricula: '', permanencia: '', baja: ''})}
+const VACIO = {nombre: '', lema: '', telefono: '', whatsapp: '', correo: '', direccion: '', instagram: '', facebook: '', tiktok: '', resenas: '', titular: '', nif: '', domicilio: '', registro: '', ...(id === 'gimnasio' && {aviso: '', matricula: '', permanencia: '', baja: ''}), ...(id === 'barberia' && {equipo: []}), cartel: ['', ''], especiales: [], vales: [], dudas: [], tenemos: [], destacados: undefined}
 const datos = sinFotos({...muestra, ...VACIO, ...suyo, demo: false, logo: ''})
 datos.fotos = datos.fotos.filter(Boolean)
+if (id === 'restaurante') { datos.destacados = suyo.destacados ? sinFotos(suyo.destacados) : []; if (!suyo.menu) datos.menu = null } else delete datos.destacados
+// Lo que no puede ir vacío y el cliente no ha tocado: el panel se lo recuerda hasta que lo mire
+datos.ejemplo = Object.entries({carta: 'Carta', servicios: 'Precios', cuotas: 'Precios', clases: 'Clases', tramos: 'Horario', festivos: 'Días especiales'}).filter(([k]) => datos[k] && !suyo[k]).map(x => x[1])
 // Los alérgenos y las marcas de los platos de la muestra tampoco valen: los pone el dueño
 if (datos.carta) {
   const deMuestra = new Set(Object.values(muestra.carta).flat().map(p => JSON.stringify(p)))
@@ -35,7 +38,8 @@ if (datos.carta) {
 const web = path.join(destino, 'web'), pon = (f, t) => fs.writeFileSync(path.join(web, f), t)
 fs.mkdirSync(web, {recursive: true})
 if (logo) { datos.logo = 'logo' + path.extname(logo).toLowerCase(); fs.copyFileSync(logo, path.join(web, datos.logo)) }
-for (const f of ['motor.css', 'motor.js', 'base.js', 'panel.html', 'panel.css', 'panel.js']) fs.copyFileSync(path.join(webs, f), path.join(web, f))
+fs.cpSync(path.join(webs, 'letras'), path.join(web, 'letras'), {recursive: true})
+for (const f of ['motor.css', 'motor.js', 'base.js', 'iconos.js', 'panel.html', 'panel.css', 'panel.js']) fs.copyFileSync(path.join(webs, f), path.join(web, f))
 const sinMuestra = t => t.replaceAll(`legal.html?web=${id}`, 'legal')
 pon('legal.html', lee(webs, 'legal.html'))
 pon('datos.js', `// Con esto empieza la web. Lo que se cambie desde el panel manda sobre esto.\nconst DATOS = ${JSON.stringify(datos, null, 2)}\n`)
@@ -47,6 +51,7 @@ pon('index.html', sinMuestra(lee(webs, id + '.html'))
   .replace('<meta name="robots" content="noindex">', '<!--ficha-->') // la pone el servidor
   .replace(/<title>.*?<\/title>/, () => `<title>${limpio(datos.nombre)}</title>`)
   .replace('<link rel="icon" href="../img/icono.svg">', () => datos.logo ? `<link rel="icon" href="${datos.logo}">` : '')
+  .replace('<script src="tipos.js"></script>\n', '')
   .replace(`datos/${id}.js`, 'datos.js'))
 
 const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789', clave = Array.from({length: 4}, () => Array.from({length: 4}, () => LETRAS[randomInt(LETRAS.length)]).join('')).join('-')
@@ -79,6 +84,8 @@ Google tarda de unos días a unas semanas, y nadie puede prometer en qué puesto
 console.log(`Lista en ${path.resolve(destino)}. Los pasos y la contraseña están en LEEME.txt.`)
 const falta = [['nombre', 'el nombre'], ['lema', 'la frase de la portada'], ['telefono', 'el teléfono'], ['whatsapp', 'el WhatsApp: sin él las reservas llegan al correo'], ['correo', 'el correo'], ['direccion', 'la dirección'], ['titular', 'quién lleva el negocio, para el aviso legal'], ['nif', 'el NIF: lo pone el cliente en su panel, en «Datos legales»']].filter(([k]) => !datos[k])
 if (!suyo.tramos) falta.push(['', 'el horario: sale el de la muestra'])
+if (!suyo.festivos) falta.push(['', 'qué festivos cierra: salen los de la muestra (' + datos.festivos.join(', ') + ')'])
+if (datos.ejemplo.length) falta.push(['', 'NO LA SUBAS sin confirmar esto, que es de ejemplo: ' + datos.ejemplo.join(', ')])
 if (datos.carta && Object.values(datos.carta).flat().some(p => !p[4])) falta.push(['', 'los alérgenos de la carta: los marca el dueño, plato a plato'])
 if (id === 'gimnasio' && !datos.baja) falta.push(['', 'la matrícula, la permanencia y cómo darse de baja'])
 if (id !== 'gimnasio' && !suyo.textos?.cancela) falta.push(['', 'qué pasa si no pueden venir: sale el texto de la muestra'])

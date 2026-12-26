@@ -1,62 +1,65 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
 <title>Barbería Levante</title>
 <link rel="icon" href="../img/icono.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <link rel="stylesheet" href="motor.css">
 <style>
-:root{--r:4px}
-.entrada{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:calc(100svh - 170px)}.entrada>div{align-self:center;padding:50px clamp(18px,5vw,80px)}.entrada h1{font-size:calc(clamp(5rem,13vw,12.5rem)*var(--n)*1.5);line-height:1;color:var(--c);text-transform:uppercase}.entrada p{font-size:1.3rem;max-width:26em;margin:20px 0 26px}.portada{width:100%;height:100%;max-height:calc(100svh - 170px);object-fit:cover}
-/* El poste de barbero, tumbado */
-.poste{height:26px;background:repeating-linear-gradient(-55deg,var(--c) 0 26px,var(--p) 26px 52px)}
-.precios{margin-top:26px}.precios li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 28px;align-items:center;padding:16px 0;border-bottom:2px solid var(--raya)}.precios b{display:block;font:var(--fw) clamp(1.7rem,3vw,2.3rem)/1.1 var(--ft)}.precios em{font:var(--fw) clamp(2rem,3.6vw,2.8rem)/1 var(--ft);color:var(--c);min-width:2.2em;text-align:right}
-.pide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,70px)}.pide>div>p{font-size:1.15rem;margin-top:14px;max-width:24em}
-/* Dentro de la ficha blanca, lo elegido va en negro con la letra de la marca */
-.reserva .chip[aria-pressed=true],.reserva .b{background:#17141c;color:#fff}
-@media(max-width:820px){.entrada,.pide{grid-template-columns:minmax(0,1fr)}.entrada{min-height:0}.portada{order:-1;height:44svh;object-position:50% 30%}.entrada>div{padding-block:28px 40px}.precios li{grid-template-columns:minmax(0,1fr) auto;padding:18px 0}.precios li>span{order:3}.precios li .b{order:4;min-height:46px}}
+.precios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:28px}.precios button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;height:100%;min-height:96px;padding:18px 20px;border-radius:var(--rg);background:var(--hoja);box-shadow:0 0 0 1px var(--raya),0 var(--canto) 0 var(--raya);text-align:left;transition:translate .1s,box-shadow .1s}.precios button:active{translate:0 max(2px,calc(var(--canto) - 1px));box-shadow:0 0 0 1px var(--raya)}.precios b{font:var(--fw) 1.45rem/1.15 var(--ft)}.precios em{grid-row:span 2;font:var(--fw) 2.3rem/1 var(--ft);color:var(--cs)}.precios small{font-size:16px;line-height:1.35}.precios [aria-pressed=true]{box-shadow:0 0 0 4px var(--c)}
 </style>
 </head>
 <body>
-<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios" data-t="precios">Precios</a><a href="#trabajos" data-t="galeria">Trabajos</a><a href="#donde" data-t="donde">Dónde estamos</a><a class="b" href="#cita" data-t="cita">Pedir cita</a></nav></header>
+<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios"><i data-i="precio"></i><span data-t="precios"></span></a><a href="#galeria"><i data-i="fotos"></i><span data-t="galeria"></span></a><a class="b" href="#cita"><i data-i="cita"></i><span data-corto="Cita" data-t="cita"></span></a><a href="#regalo"><i data-i="regalo"></i><span data-corto="Regalo" data-t="regalo"></span></a><a href="#donde"><i data-i="mapa"></i><span data-corto="Llegar" data-t="donde"></span></a></nav></header>
+<div class="guirnalda" aria-hidden="true" hidden></div>
 <main>
-<section class="entrada"><div><h1 data-d="nombre"></h1><p data-d="lema"></p><div class="fila"><a class="b" href="#cita" data-t="cita">Pedir cita</a><a class="b dos" href="#precios" data-t="verprecios">Ver precios</a></div><p style="margin:26px 0 0;font-size:1.05rem"><b class="hoy-abre"></b><br><span data-d="direccion"></span><br><a class="llama" data-antes="Llámanos: "></a></p></div><img class="portada" alt="" hidden></section>
-<div class="poste" aria-hidden="true"></div>
+<section class="entrada"><div class="cintas" role="status" hidden></div><div class="dentro"><div><p class="esta isla"></p><h1 data-d="nombre"></h1><p class="lema" data-d="lema"></p><div class="fila"><a class="b" href="#cita"><i data-i="cita"></i><span data-t="cita"></span></a><a class="b dos" href="#precios"><i data-i="precio"></i><span data-t="verprecios"></span></a></div><div class="dato-r"><span><i data-i="mapa"></i><span data-d="direccion"></span></span></div></div><div class="foto"><img class="portada" alt="" hidden></div></div></section>
+<ul class="tenemos" aria-label="Lo que tenemos" hidden></ul>
 <section class="z" id="precios"><div class="in"><h2 data-t="precios">Precios</h2><ul class="precios"></ul></div></section>
-<section class="z c" id="cita"><div class="in pide"><div><h2 data-t="pide">Pide tu cita</h2><p data-t="pidetexto">Elige qué te haces, el día y la hora. Te lo confirmamos por WhatsApp.</p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p><p data-t="cancela"></p></div>
- <div class="reserva"><div><h3>¿Qué te haces?</h3><div class="fila que" role="group" aria-label="Servicio"></div></div><div><h3>¿Con quién?</h3><div class="fila quien" role="group" aria-label="Barbero"></div></div>
+<section class="z c" id="cita"><div class="in pide"><div><h2 data-t="pide">Pide tu cita</h2><p data-t="pidetexto"></p><p data-t="cancela"></p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p></div>
+ <div class="reserva"><div><h3>¿Qué quieres? Puedes elegir varias</h3><div class="fila que" role="group" aria-label="Servicios"></div></div><div><h3>¿Con quién?</h3><div class="fila quien" role="group" aria-label="Con quién"></div></div>
  <div><h3>¿Qué día y a qué hora?</h3><div class="cuando"></div></div><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label>
- <p class="resumen" role="status"></p><p class="falta" role="alert"></p><button type="button" class="b" id="ok">Pedir cita por WhatsApp</button><p class="priva">Tus datos solo se usan para atenderte. <a href="legal.html?web=barberia" target="_blank">Privacidad</a></p></div></div></section>
-<section class="z" id="trabajos"><div class="in"><h2 data-t="galeria">Trabajos</h2><div class="fotos"></div></div></section>
-<section class="z c2" id="donde"><div class="in donde"><div><h2 data-t="donde">Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
+ <p class="resumen" role="status"><span></span><strong></strong></p><p class="falta" role="alert"></p><button type="button" class="b" id="ok"><i data-i="envia"></i>Pedir cita</button><p class="priva">Tus datos solo se usan para atenderte. <a href="legal.html?web=barberia" target="_blank">Privacidad</a></p></div></div></section>
+<section class="z" id="galeria"><div class="in"><h2 data-t="galeria">Fotos</h2><div class="fotos"></div></div></section>
+<section class="z" id="regalo"></section>
+<section class="z" id="dudas"></section>
+<section class="z c2" id="donde"></section>
 </main>
 <footer class="pie"><b data-d="nombre"></b><p><a href="legal.html?web=barberia">Aviso legal y privacidad</a></p></footer>
 <script src="datos/barberia.js"></script>
+<script src="tipos.js"></script>
 <script src="base.js"></script>
+<script src="iconos.js"></script>
 <script src="motor.js"></script>
 <script>
-const IGUAL = 'Me da igual'
-let que = DATOS.servicios[0][0], quien = IGUAL
-const elegido = () => DATOS.servicios.find(s => s[0] === que), resumen = () => { const [n, , m, p] = elegido(); $('.resumen').textContent = `${n}: ${euros(p)}, unos ${m} minutos` }
-const pinta = () => { elige($('.que'), DATOS.servicios.map(([n, , , p]) => [n, `${n}, ${euros(p)}`]), que, v => { que = v; resumen() }); resumen() }
-$('.precios').append(...DATOS.servicios.map(([n, d, m, p]) => {
-  const li = crea('li'), t = crea('div'), b = crea('button', 'Pedir', 'b')
-  t.append(crea('b', n), crea('span', d)); b.setAttribute('aria-label', `Pedir cita para ${n}`)
-  b.onclick = () => { que = n; pinta(); $('#cita').scrollIntoView() }
-  li.append(t, crea('span', `${m} min`), crea('em', euros(p)), b)
+const IGUAL = 'Me da igual', S = DATOS.servicios
+const puestos = new Set([0])
+let quien = IGUAL
+const suma3 = () => { const l = [...puestos].sort((a, b) => a - b).map(i => S[i]); return {l, minutos: l.reduce((s, x) => s + x[2], 0), total: l.reduce((s, x) => s + x[3], 0)} }
+const marca = () => {
+  const {l, minutos, total} = suma3()
+  $$('.que button').forEach((b, i) => b.setAttribute('aria-pressed', puestos.has(i))); $$('.precios button').forEach((b, i) => b.setAttribute('aria-pressed', puestos.has(i)))
+  $('.resumen span').textContent = l.length ? `${l.map(x => x[0]).join(' + ')}. Unos ${minutos} minutos.` : 'Elige al menos una cosa.'
+  $('.resumen strong').textContent = l.length ? euros(total) : ''
+}
+$('.precios').append(...S.map(([n, d, m, p], i) => {
+  const li = crea('li'), b = crea('button')
+  b.append(crea('b', n), crea('em', euros(p)), crea('small', [d, `${m} min`].filter(Boolean).join('. '))); b.setAttribute('aria-label', `Pedir cita para ${n}, ${euros(p)}`)
+  b.onclick = () => { puestos.clear(); puestos.add(i); marca(); $('#cita').scrollIntoView() }
+  li.append(b)
   return li
 }))
-pinta()
+$('.que').append(...S.map(([n, , , p], i) => { const b = crea('button', `${n}, ${euros(p)}`, 'chip'); b.onclick = () => { puestos.has(i) ? puestos.delete(i) : puestos.add(i); marca() }; return b }))
+marca()
 elige($('.quien'), [IGUAL, ...DATOS.equipo].map(k => [k, k]), quien, v => quien = v)
 $('.quien').parentElement.hidden = DATOS.equipo.length < 2
-const cuando = citas($('.cuando'), 30, 30)
+const cuando = citas($('.cuando'), 30)
 $('#ok').onclick = () => {
-  const c = cuando(), n = $('#nombre').value.trim()
-  $('.falta').textContent = !c ? 'Elige la hora.' : !n ? 'Escribe tu nombre.' : ''
-  if (!c) return
+  const c = cuando(), n = $('#nombre').value.trim(), {l, total} = suma3()
+  $('.falta').textContent = !l.length ? 'Elige qué quieres.' : !c ? 'Elige la hora.' : !n ? 'Escribe tu nombre.' : ''
+  if (!l.length || !c) return
   if (!n) return $('#nombre').focus()
-  manda(['Hola, quiero cita.', `${que}, ${euros(elegido()[3])}.`, `El ${c.texto}.`, quien !== IGUAL && `Con ${quien}.`, `Soy ${n}.`], c.fecha)
+  manda(['Hola, quiero cita.', `${l.map(x => x[0]).join(' + ')}, ${euros(total)}.`, `El ${c.texto}.`, quien !== IGUAL && `Con ${quien}.`, `Soy ${n}.`], c.fecha)
 }
 arranca()
 </script>

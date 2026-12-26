@@ -1,7 +1,7 @@
 // Servidor de la web de un cliente, para Cloudflare Pages. preparar.mjs lo junta con webs/base.js en _worker.js.
 // Necesita un almacén KV enlazado como TIENDA y una contraseña secreta en CLAVE.
 const responde = (o, estado = 200, mas = {}) => new Response(JSON.stringify(o), {status: estado, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...mas}})
-const DURA = 30 * 864e5 // la sesión aguanta 30 días
+const DURA = 30 * 864e5, CORTA = 12 * 36e5 // 30 días si pide mantenerla; si no, medio día y se va al cerrar el navegador
 const firma = async (clave, texto) => {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign'])
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(texto)))].map(b => b.toString(16).padStart(2, 0)).join('')
@@ -21,12 +21,16 @@ const cuerpo = async (pide, tope) => {
 }
 // Borra las fotos que ya no salen en la web, dejando un día por si se está editando
 const barre = async (kv, datos) => {
+  // Las fotos de las copias también se quedan, por si se vuelve atrás
+  const copias = (await kv.list({prefix: 'copia/'})).keys.map(k => k.name).sort()
+  await Promise.all(copias.slice(0, -10).map(k => kv.delete(k)))
+  datos += (await Promise.all(copias.slice(-10).map(k => kv.get(k)))).join('')
   const {keys} = await kv.list({prefix: 'foto/'})
   await Promise.all(keys.filter(k => !datos.includes(k.name) && k.metadata?.f < Date.now() - 864e5).slice(0, 20).map(k => kv.delete(k.name)))
 }
 
 // La ficha del negocio para Google y lo que se ve al compartir la web. Se hace aquí para que lleve siempre lo último que puso el dueño.
-const TIPO = {restaurante: 'Restaurant', barberia: 'HairSalon', gimnasio: 'ExerciseGym'}
+const TIPO = {restaurante: 'Restaurant', barberia: 'HairSalon', gimnasio: 'ExerciseGym', bar: 'BarOrPub', cafeteria: 'CafeOrCoffeeShop', unas: 'NailSalon', masajes: 'DaySpa', tatuajes: 'TattooParlor', mascotas: 'LocalBusiness', yoga: 'ExerciseGym', baile: 'LocalBusiness', lucha: 'SportsActivityLocation', academia: 'LocalBusiness'}
 const SEMANA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const seguro = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
 const cabecera = (d, origen) => {
@@ -35,11 +39,13 @@ const cabecera = (d, origen) => {
   const redes = [d.instagram && 'https://www.instagram.com/' + quita(d.instagram), d.facebook && 'https://www.facebook.com/' + quita(d.facebook), d.tiktok && 'https://www.tiktok.com/@' + quita(d.tiktok)].filter(Boolean)
   const abren = [1, 2, 3, 4, 5, 6, 0].filter(n => !d.cerrado.includes(n)).map(n => SEMANA[n])
   const ficha = {
-    '@context': 'https://schema.org', '@type': TIPO[CUAL], '@id': web, url: web, name: d.nombre, description: d.lema || undefined,
+    '@context': 'https://schema.org', '@type': TIPO[d.tipo] || TIPO[CUAL], '@id': web, url: web, name: d.nombre, description: d.lema || undefined,
     image: [entera(d.portada), ...(d.fotos || []).map(entera)].filter(Boolean).slice(0, 6), logo: entera(d.logo) || undefined,
     telephone: tel ? '+' + (tel.length === 9 ? '34' + tel : tel) : undefined, email: d.correo || undefined,
     address: d.direccion ? {'@type': 'PostalAddress', streetAddress: d.direccion, addressCountry: 'ES'} : undefined,
     openingHoursSpecification: d.tramos.map(([a, b]) => ({'@type': 'OpeningHoursSpecification', dayOfWeek: abren, opens: a, closes: b === '00:00' ? '23:59' : b})),
+    // Festivos y vacaciones de los dos próximos meses, para que Google no diga que está abierto
+    specialOpeningHoursSpecification: proximos(d, 60).flatMap(x => (x.tramos.length ? x.tramos : [['00:00', '00:00']]).map(([a, b]) => ({'@type': 'OpeningHoursSpecification', validFrom: diaDe(x.de), validThrough: diaDe(x.a), opens: a, closes: b === '00:00' && a !== '00:00' ? '23:59' : b}))),
     priceRange: `${Math.min(...precios)}-${Math.max(...precios)} €`.replaceAll('.', ','), sameAs: redes.length ? redes : undefined,
     ...(CUAL === 'restaurante' && {menu: web + '#carta', acceptsReservations: true})
   }
@@ -86,14 +92,17 @@ const atiende = async (pide, env, luego) => {
   if (pide.method !== 'GET' && pide.headers.get('Origin') !== url.origin) return responde({error: 'Petición de otro sitio.'}, 403)
   if (ruta === '/api/entrar' && pide.method === 'POST') {
     const b = await cuerpo(pide, 1000)
-    let dada
-    try { dada = JSON.parse(new TextDecoder().decode(b)).clave } catch { /* mal hecha */ }
+    let dada, sigue
+    try { ({clave: dada, sigue} = JSON.parse(new TextDecoder().decode(b))) } catch { /* mal hecha */ }
     if (typeof dada !== 'string' || !await igual(clave, dada.trim(), clave)) { await new Promise(r => setTimeout(r, 700)); return responde({error: 'Esa contraseña no es.'}, 401) }
-    const hasta = Date.now() + DURA
-    return responde({ok: 1}, 200, {'Set-Cookie': `sesion=${hasta}.${await firma(clave, 'sesion' + hasta)}; Path=/api; Max-Age=${DURA / 1000}; HttpOnly; Secure; SameSite=Strict`})
+    const hasta = Date.now() + (sigue === true ? DURA : CORTA)
+    return responde({ok: 1}, 200, {'Set-Cookie': `sesion=${hasta}.${await firma(clave, 'sesion' + hasta)}; Path=/api;${sigue === true ? ` Max-Age=${DURA / 1000};` : ''} HttpOnly; Secure; SameSite=Strict`})
   }
   if (!await dentro(pide, clave)) return responde({error: 'Entra con tu contraseña.'}, 401)
   if (ruta === '/api/yo') return responde({ok: 1})
+  // Las diez últimas versiones, para volver atrás
+  if (ruta === '/api/copias') return responde((await kv.list({prefix: 'copia/'})).keys.map(k => +k.name.slice(6)).sort((a, b) => b - a).slice(0, 10))
+  if (/^\/api\/copias\/\d{13}$/.test(ruta)) { const c = await kv.get('copia/' + ruta.slice(12), 'json'); return c ? responde(c) : responde({error: 'Esa copia ya no está.'}, 404) }
   if (ruta === '/api/foto' && pide.method === 'POST') {
     const b = await cuerpo(pide, 3e6)
     if (!b) return responde({error: 'Esa foto pesa demasiado.'}, 413)
@@ -112,6 +121,7 @@ const atiende = async (pide, env, luego) => {
     const g = await kv.get('datos', 'json')
     if (g && g.v > (+m.v || 0)) return responde({error: 'La web se ha cambiado desde otro sitio. Recarga la página y repite el cambio.'}, 409)
     const v = Date.now()
+    if (g) await kv.put('copia/' + g.v, JSON.stringify(g.datos))
     await kv.put('datos', JSON.stringify({v, datos: bien}))
     luego(barre(kv, JSON.stringify(bien)).catch(() => {}))
     return responde({v})

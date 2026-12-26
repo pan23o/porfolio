@@ -1,42 +1,45 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
 <title>Gimnasio Poniente</title>
 <link rel="icon" href="../img/icono.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <link rel="stylesheet" href="motor.css">
 <style>
-:root{--r:10px}
-.entrada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:calc(100svh - 170px);background:var(--c2);color:var(--s2)}.entrada>div{align-self:center;padding:46px clamp(18px,4.5vw,72px)}.entrada h1{font-size:calc(clamp(3.6rem,8.4vw,8rem)*var(--n)*1.35);line-height:.98}.entrada p{font-size:1.25rem;max-width:27em;margin:18px 0}.desde{display:inline-block;margin-bottom:22px!important;padding:8px 16px;background:var(--c);color:var(--s);font:var(--fw) 1.5rem/1.2 var(--ft)!important}.portada{width:100%;height:100%;max-height:calc(100svh - 170px);object-fit:cover}.entrada .b.dos{background:#fff;color:#17141c}
-.cuotas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 18px;align-items:stretch}.cuotas>li{display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;padding:28px 24px;border-radius:12px;background:var(--suave)}.cuotas>li.top{background:var(--c2);color:var(--s2)}.cuotas h3{font-size:1.5rem}.cuotas p{display:flex;align-items:baseline;gap:8px}.cuotas strong{font:var(--fw) 3.8rem/1 var(--ft);letter-spacing:var(--fl)}.cuotas ul{list-style:disc;padding-left:20px}.cuotas ul li{padding:3px 0}.cuotas .b{background:var(--c);color:var(--s)}
-.antes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 34px;margin:26px 0 0}.antes:empty{display:none}.antes dt{font-weight:800;font-size:1.12rem}
-.tipos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:28px 0 60px}.tipos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--suave)}.tipos b{display:block;margin:10px 0 2px;font-size:1.1rem;line-height:1.2}.tipos p{font-size:16px;line-height:1.4}
-.semana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}.semana h4{margin:0;padding:11px 6px;text-align:center;border-radius:10px;background:var(--c2);color:var(--s2)}.semana button{display:grid;gap:1px;width:100%;margin-top:8px;padding:13px 14px;border-radius:10px;background:var(--suave);text-align:left;line-height:1.25;transition:background .15s}.semana time{font:var(--fw) 1.35rem/1.15 var(--ft)}.semana small{font-size:15px}.semana u{margin-top:6px;font-weight:750;text-underline-offset:3px}.semana button:hover{background:var(--c);color:var(--s)}.dias-m{display:none}
-.alta{width:min(460px,calc(100vw - 32px));padding:26px;border:0;border-radius:18px;background:#fff;color:#17141c}.alta::backdrop{background:#000a}.alta form{display:grid;gap:18px}.alta h2{font-size:1.7rem;line-height:1.1}.alta .chip{background:#f0f1f3;color:#17141c}.alta .chip[aria-pressed=true]{background:var(--c);color:var(--s)}.alta .fuera{min-height:44px;font-weight:650;text-decoration:underline}
-@media(max-width:1000px){.tipos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.entrada,.cuotas{grid-template-columns:minmax(0,1fr)}.entrada{min-height:0}.portada{order:-1;height:34svh}.entrada>div{padding-block:26px 36px}.semana{grid-template-columns:minmax(0,1fr)}.semana>div{display:none}.semana>.ve{display:block}.semana h4{display:none}.dias-m{display:flex;margin-top:18px}.semana button{grid-template-columns:auto 1fr auto;column-gap:16px;align-items:center}.semana time{grid-row:1/3}.semana small{grid-column:2}.semana u{grid-column:3;grid-row:1/3;margin:0}}
+.desde{padding:9px 18px;border-radius:min(var(--r),22px);background:var(--c2);color:var(--s2);font:var(--fw) 1.35rem/1.2 var(--ft)}
+.cuotas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:28px 0 18px}.cuotas>li{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:26px 22px;border-radius:calc(var(--rg)*1.1);background:var(--hoja);box-shadow:0 0 0 1px var(--raya)}.cuotas>li.top{background:var(--c2);color:var(--s2);box-shadow:0 0 0 4px var(--c)}.cuotas h3{font-size:1.5rem}.cuotas p{display:flex;align-items:baseline;gap:8px}.cuotas strong{font:var(--fw) 4rem/1 var(--ft);letter-spacing:var(--fl)}.cuotas ul li{display:flex;gap:10px;padding:5px 0;line-height:1.4}.cuotas ul .ic{width:1.2em;height:1.2em;margin-top:.1em}
+.antes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:22px 0 0}.antes:empty{display:none}.antes>div{padding:18px 20px;border-radius:min(var(--rg),24px);background:var(--suave)}.antes dt{font-weight:800;font-size:1.12rem}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:28px 0 56px}.tipos img,.dib{width:100%;aspect-ratio:1;object-fit:cover;border-radius:min(var(--rg),28px);background:var(--suave)}.dib{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 60%);color:var(--s)}.dib .ic{width:44%;height:auto;stroke-width:1.4}.tipos b{display:block;margin:12px 0 2px;font-size:1.1rem;line-height:1.2}.tipos p{font-size:16px;line-height:1.4}
+.semana{display:grid;gap:8px;margin-top:18px}.semana h3{margin:0;font-size:1.05rem;padding:11px 6px;text-align:center;border-radius:min(var(--r),16px);background:var(--c2);color:var(--s2)}.semana button{position:relative;display:grid;gap:2px;width:100%;margin-top:9px;padding:14px 34px 14px 15px;border-radius:min(var(--r),20px);background:var(--suave);text-align:left;line-height:1.25;box-shadow:0 calc(var(--canto)*.6) 0 var(--raya);transition:background .15s}.semana button:active{translate:0 3px;box-shadow:none}.semana time{font:var(--fw) 1.35rem/1.15 var(--ft)}.semana small{font-size:15px}.semana .ic{position:absolute;right:11px;top:50%;translate:0 -50%}.semana button:hover{background:var(--c);color:var(--s)}.dias-m{display:none}
+.alta{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:26px;border:0;border-radius:var(--rg);background:var(--p);color:var(--t)}.alta::backdrop{background:#000a;backdrop-filter:blur(4px)}.alta form{display:grid;gap:18px}.alta h2{font-size:1.9rem;line-height:1.1}.alta .b{width:100%}.alta .fuera{min-height:48px;font-weight:650;text-decoration:underline}
+@media(max-width:820px){.tipos{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-snap-type:x proximity}.tipos>div{flex:0 0 44%;min-width:160px;scroll-snap-align:center}.semana{grid-template-columns:minmax(0,1fr)!important}.semana>div{display:none}.semana>.ve{display:block}.semana h3{display:none}.dias-m{display:flex;margin-top:18px;gap:6px}.dias-m .chip{flex:1;padding:8px 4px}.semana button{grid-template-columns:4.2em 1fr;column-gap:12px;align-items:center}.semana time{grid-row:1/3}.semana small{grid-column:2}}
 </style>
 </head>
 <body>
-<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios" data-t="precios">Precios</a><a href="#clases" data-t="clases">Clases</a><a href="#horario">Horario</a><a href="#donde" data-t="donde">Dónde estamos</a><a class="b" href="#precios" data-t="alta">Apuntarme</a></nav></header>
+<header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#clases"><i data-i="clases"></i><span data-t="clases"></span></a><a href="#horario"><i data-i="reloj"></i><span>Horario</span></a><a class="b" href="#precios"><i data-i="precio"></i><span data-corto="Precios" data-t="alta"></span></a><a href="#regalo"><i data-i="regalo"></i><span data-corto="Regalo" data-t="regalo"></span></a><a href="#donde"><i data-i="mapa"></i><span data-corto="Llegar" data-t="donde"></span></a></nav></header>
+<div class="guirnalda" aria-hidden="true" hidden></div>
 <main>
-<section class="entrada"><div><h1 data-d="nombre"></h1><p data-d="lema"></p><p class="desde"></p><div class="fila"><a class="b" href="#precios" data-t="verprecios">Ver precios</a><a class="b dos" href="#horario" data-t="verhorario">Ver horario de clases</a></div><p style="margin:24px 0 0;font-size:1.05rem"><b class="hoy-abre"></b><br><span data-d="direccion"></span><br><a class="llama" data-antes="Llámanos: "></a></p></div><img class="portada" alt="" hidden></section>
+<section class="entrada"><div class="cintas" role="status" hidden></div><div class="dentro"><div><p class="esta isla"></p><h1 data-d="nombre"></h1><p class="lema" data-d="lema"></p><p class="desde"></p><div class="fila"><a class="b" href="#precios"><i data-i="precio"></i><span data-t="verprecios"></span></a><a class="b dos" href="#horario"><i data-i="reloj"></i><span data-t="verhorario"></span></a></div><div class="dato-r"><span><i data-i="mapa"></i><span data-d="direccion"></span></span></div></div><div class="foto"><img class="portada" alt="" hidden></div></div></section>
+<ul class="tenemos" aria-label="Lo que tenemos" hidden></ul>
 <section class="z" id="precios"><div class="in"><h2 data-t="precios">Precios</h2><ul class="cuotas"></ul><p class="nota"></p><dl class="antes"></dl></div></section>
-<section class="z" id="clases" style="padding-top:0"><div class="in"><h2 data-t="clases">Clases</h2><div class="tipos"></div><h2 id="horario" style="font-size:clamp(2rem,4.4vw,3.4rem)" data-t="horario">Horario de clases</h2><p style="margin-top:12px;font-size:1.12rem" data-t="horariotexto">Toca la que quieras y te guardamos plaza. La primera es gratis.</p><div class="fila dias-m" role="group" aria-label="Día"></div><div class="semana"></div></div></section>
-<section class="z" style="padding-top:0"><div class="in"><h2 data-t="galeria">El gimnasio</h2><div class="fotos"></div></div></section>
-<section class="z c2" id="donde"><div class="in donde"><div><h2 data-t="donde">Dónde estamos</h2><p style="margin-top:14px;font-size:1.2rem" data-d="direccion"></p><p class="esta" style="margin-top:12px"></p><ul class="horario"></ul></div><div class="lazos"></div></div></section>
+<section class="z" id="clases"><div class="in"><h2 data-t="clases">Clases</h2><div class="tipos"></div><h2 id="horario" style="font-size:clamp(2rem,4.4vw,3.2rem)" data-t="horario">Horario de clases</h2><p style="margin-top:12px;font-size:1.12rem" data-t="horariotexto"></p><div class="fila dias-m" role="group" aria-label="Día"></div><div class="semana"></div></div></section>
+<section class="z" id="galeria"><div class="in"><h2 data-t="galeria">Fotos</h2><div class="fotos"></div></div></section>
+<section class="z" id="regalo"></section>
+<section class="z" id="dudas"></section>
+<section class="z c2" id="donde"></section>
 </main>
 <footer class="pie"><b data-d="nombre"></b><p><a href="legal.html?web=gimnasio">Aviso legal y privacidad</a></p></footer>
-<dialog class="alta" aria-labelledby="alta-t"><form novalidate><h2 id="alta-t"></h2><p class="alta-d"></p><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label><div class="soy"><p class="dato" style="margin-bottom:8px">¿Ya vienes al gimnasio?</p><div class="fila socio" role="group" aria-label="Socio"></div></div><p class="falta" role="alert"></p><button class="b">Enviar por WhatsApp</button><button type="button" class="fuera">Ahora no</button><p class="priva">Tus datos solo se usan para atenderte. <a href="legal.html?web=gimnasio" target="_blank">Privacidad</a></p></form></dialog>
+<dialog class="alta" aria-labelledby="alta-t"><form novalidate><h2 id="alta-t"></h2><p class="alta-d"></p><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label><div class="soy"><p class="dato" style="margin-bottom:8px">¿Ya vienes?</p><div class="fila socio" role="group" aria-label="Socio"></div></div><p class="falta" role="alert"></p><button class="b"><i data-i="envia"></i>Enviar</button><button type="button" class="fuera">Ahora no</button><p class="priva">Tus datos solo se usan para atenderte. <a href="legal.html?web=gimnasio" target="_blank">Privacidad</a></p></form></dialog>
 <script src="datos/gimnasio.js"></script>
+<script src="tipos.js"></script>
 <script src="base.js"></script>
+<script src="iconos.js"></script>
 <script src="motor.js"></script>
 <script>
 const alta = $('.alta')
 let envia = () => {}, socio = ''
 const apunta = (titulo, detalle, pregunta, hace) => {
-  $('h2', alta).textContent = titulo; $('.alta-d').textContent = detalle; $('.falta').textContent = ''
+  $('h2', alta).textContent = titulo; $('.alta-d').textContent = detalle; $('.falta', alta).textContent = ''
   $('.soy').hidden = !pregunta; socio = 'Es mi primera clase.'
   elige($('.socio'), [['Es mi primera clase.', 'No, es la primera vez'], ['Ya soy socio.', 'Sí']], socio, v => socio = v)
   envia = hace
@@ -46,7 +49,7 @@ $('.fuera').onclick = () => alta.close()
 $('form', alta).onsubmit = e => {
   e.preventDefault()
   const n = $('#nombre').value.trim()
-  if (!n) { $('.falta').textContent = 'Escribe tu nombre.'; $('#nombre').focus(); return }
+  if (!n) { $('.falta', alta).textContent = 'Escribe tu nombre.'; $('#nombre').focus(); return }
   alta.close(); envia(n)
 }
 const barata = DATOS.cuotas.filter(c => c[2] === 'al mes').map(c => c[1])
@@ -54,23 +57,24 @@ $('.desde').textContent = `Desde ${euros(Math.min(...(barata.length ? barata : D
 $('.nota').textContent = DATOS.aviso
 $('.antes').append(...[['Matrícula', DATOS.matricula], ['Permanencia', DATOS.permanencia], ['Darse de baja', DATOS.baja]].filter(x => x[1]).map(([a, b]) => { const c = crea('div'); c.append(crea('dt', a), crea('dd', b)); return c }))
 $('.cuotas').append(...DATOS.cuotas.map(([n, p, cada, que, top]) => {
-  const li = crea('li', '', top ? 'top' : ''), u = crea('ul'), t = crea('p'), b = crea('button', 'Apuntarme', 'b')
-  t.append(crea('strong', euros(p)), crea('span', cada)); u.append(...que.map(q => crea('li', q))); b.setAttribute('aria-label', `Apuntarme: ${n}`)
+  const li = crea('li', '', top ? 'top' : ''), u = crea('ul'), t = crea('p'), b = crea('button', '', 'b')
+  t.append(crea('strong', euros(p)), crea('span', cada)); b.append(ico('ok'), crea('span', DATOS.textos.alta || 'Apuntarme')); u.append(...que.map(q => { const l = crea('li'); l.append(ico('ok'), q); return l })); b.setAttribute('aria-label', `Apuntarme: ${n}`)
   b.onclick = () => apunta(n, `${euros(p)} ${cada}. Te contestamos por WhatsApp y te das de alta en recepción.`, false, yo => manda(['Hola, quiero apuntarme.', `Tarifa: ${n}, ${euros(p)} ${cada}.`, `Soy ${yo}.`]))
   li.append(crea('h3', n), t, u, b)
   return li
 }))
-$('.tipos').append(...DATOS.clases.map(([n, d, q, m, f]) => { const e = crea('div'); if (f) { const i = new Image(); i.src = f; i.alt = ''; i.loading = 'lazy'; e.append(i) } e.append(crea('b', n), crea('p', d && d + '.')); return e }))
+$('.tipos').append(...DATOS.clases.map(([n, d, q, m, f]) => { const e = crea('div'); if (f) { const i = new Image(); i.onerror = () => { const x = crea('span', '', 'dib'); x.append(ico(DIBUJO[DATOS.tipo] || 'clases')); i.replaceWith(x) }; i.src = f; i.alt = ''; i.loading = 'lazy'; e.append(i) } else { const x = crea('span', '', 'dib'); x.append(ico(DIBUJO[DATOS.tipo] || 'clases')); e.append(x) } e.append(crea('b', n), crea('p', d && d + '.')); return e }))
 const semana = $('.semana'), dias = [1, 2, 3, 4, 5, 6, 0].filter(d => DATOS.clases.some(c => c[5].some(h => h[0] === d)))
 semana.append(...dias.map(d => {
   const col = crea('div')
-  col.append(crea('h4', DIAS[d]), ...DATOS.clases.flatMap(([n, , q, m, , hs]) => hs.filter(h => h[0] === d).map(h => [h[1], n, q, m])).sort((a, b) => a[0].localeCompare(b[0])).map(([h, n, q, m]) => {
+  col.append(crea('h3', DIAS[d]), ...DATOS.clases.flatMap(([n, , q, m, , hs]) => hs.filter(h => h[0] === d).map(h => [h[1], n, q, m])).sort((a, b) => a[0].localeCompare(b[0])).map(([h, n, q, m]) => {
     const b = crea('button'), hora = h.replace(/^0/, '')
-    b.append(crea('time', hora), crea('span', n), crea('small', `${q ? `Con ${q}, ` : ''}${m} min`), crea('u', 'Apuntarme'))
+    b.append(crea('time', hora), crea('span', n), crea('small', `${q ? `Con ${q}, ` : ''}${m} min`), ico('sigue'))
     b.onclick = () => {
       const f = new Date(), [hh, mm] = h.split(':')
       f.setDate(f.getDate() + (d - f.getDay() + 7) % 7); f.setHours(hh, mm, 0, 0)
-      if (f < Date.now()) f.setDate(f.getDate() + 7)
+      // La siguiente que toque, saltando los días cerrados o en que se cierra antes
+      for (let i = 0; i < 12 && (f < Date.now() || !elDia(DATOS, f).tramos.some(([a, b]) => h >= a && (b <= a || h < b))); i++) f.setDate(f.getDate() + 7)
       const cuando = `${f.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'})}, a las ${hora}`
       apunta(n, `El ${cuando}${q ? `, con ${q}` : ''}. Dura ${m} minutos.`, true, yo => manda(['Hola, quiero apuntarme a una clase.', `${n}, el ${cuando}.`, `Soy ${yo}. ${socio}`], f))
     }
@@ -78,6 +82,7 @@ semana.append(...dias.map(d => {
   }))
   return col
 }))
+$('.tipos').tabIndex = 0; $('.tipos').setAttribute('role', 'group'); $('.tipos').setAttribute('aria-label', 'Clases')
 semana.style.gridTemplateColumns = innerWidth > 820 ? `repeat(${dias.length},minmax(0,1fr))` : ''
 if (!dias.length) $$('#horario, #horario ~ *').forEach(e => e.hidden = true)
 const ve = d => [...semana.children].forEach((c, i) => c.classList.toggle('ve', dias[i] === d))

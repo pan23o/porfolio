@@ -12,6 +12,16 @@ const DATOS = {
   titular: '', nif: '', domicilio: '', registro: '',
   // Horario: uno o dos tramos, y los días que cierra (0 es domingo)
   tramos: [['13:00', '16:30'], ['20:00', '23:30']], cerrado: [1],
+  // Festivos en que cierra (claves de FESTIVOS, en base.js; se repiten solos cada año) y a qué hora cierra Nochebuena y Nochevieja
+  festivos: ['ano', 'navidad'], visperas: '17:00',
+  // Vacaciones, puentes u horarios sueltos: motivo, desde, hasta y tramos (sin tramos, cerrado)
+  especiales: [],
+  // Adornos y felicitación por épocas: cuál, desde, hasta (mes-día) y qué dice
+  epocas: [['navidad', '12-01', '01-06', 'Felices fiestas'], ['amor', '02-07', '02-14', 'Feliz San Valentín'], ['halloween', '10-24', '10-31', 'Feliz Halloween']],
+  cartel: ['', ''], // aviso arriba del todo, y hasta qué día sale
+  forma: 'tecla', tenemos: ['terraza', 'tarjeta', 'llevar', 'grupos', 'ninos', 'acceso'], vales: [20, 30, 50, 100], orden: [], ocultas: [],
+  dudas: [['¿Se puede ir con perro?', 'En la terraza, sí.'], ['¿Hacéis comidas de grupo?', 'Sí. Dinos cuántos sois y preparamos un menú cerrado.'], ['¿Hay platos para llevar?', 'Toda la carta. Pulsa el botón de más en cada plato y te lo tenemos a tu hora.']],
+  citas: [30, 1, 30], llevar: true, // mesas cada 30 minutos, con 1 hora de antelación y hasta 30 días vista
   portada: FOTO + 'wine-beer_C2988083A4.jpg',
   fotos: [FOTO + 'restaurant-food_47E77904CB.jpg', FOTO + 'platter-food_DQ8XPSSTCB.jpg', FOTO + 'seafood-octopus_43523WB3KI.jpg', FOTO + 'table-restaurant_Y1ER9G6WJJ.jpg', FOTO + 'bread-food_16661D4C1C.jpg'],
   // Lo que más se pide: plato, precio y foto
@@ -28,5 +38,5 @@ const DATOS = {
   },
   zonas: ['Me da igual', 'Dentro', 'Terraza'], maximo: 12,
   // Títulos y botones
-  textos: {mesa: 'Pedir mesa', vercarta: 'Ver la carta', menu: 'Menú del día', carta: 'La carta', alergia: '¿Tienes alergia o intolerancia? Dínoslo siempre al pedir: en la cocina puede haber trazas. IVA incluido.', pide: 'Pide tu mesa', pidetexto: 'Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.', cancela: 'Si no podéis venir, avisadnos y le damos la mesa a otro. No se cobra nada.', galeria: 'La casa', donde: 'Dónde estamos'}
+  textos: {regalo: 'Regala un vale', regalotexto: 'Eliges el importe y para quién es. Lo preparamos con su nombre.', dudas: 'Preguntas', mesa: 'Pedir mesa', vercarta: 'Ver la carta', menu: 'Menú del día', carta: 'La carta', alergia: '¿Tienes alergia o intolerancia? Dínoslo siempre al pedir: en la cocina puede haber trazas. IVA incluido.', pide: 'Pide tu mesa', pidetexto: 'Dinos cuántos sois y cuándo. Te lo confirmamos por WhatsApp.', cancela: 'Si no podéis venir, avisadnos y le damos la mesa a otro. No se cobra nada.', galeria: 'La casa', donde: 'Dónde estamos'}
 }

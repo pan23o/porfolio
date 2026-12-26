@@ -1,6 +1,6 @@
 // Panel de administración. En la muestra (?web=...) los cambios se quedan en el navegador; en la web de un cliente se guardan en su servidor, con contraseña.
 const PEDIDA = new URLSearchParams(location.search).get('web')
-let DEMO, ID, ORIGEN, d, sucio = false, antes
+let DEMO, ID, ORIGEN, d, sucio = false, antes, verEpoca = ''
 
 const estado = (t, aviso) => { $('#estado').textContent = t; $('#estado').classList.toggle('aviso', !!aviso) }
 const claves = () => [...Object.keys(COMUN), ...Object.keys(PROPIO[ID])]
@@ -16,10 +16,14 @@ const encaja = () => {
 }
 const previa = () => {
   if (!pon('borrador-' + ID, d, sessionStorage)) return
-  const w = marco.contentWindow, y = marco.dataset.va ? w.scrollY : 0
-  marco.onload = () => { marco.dataset.va = 1; w.document.documentElement.style.scrollBehavior = 'auto'; w.scrollTo(0, y); encaja() }
-  marco.dataset.va ? w.location.reload() : marco.src = (DEMO ? ID + '.html' : './') + '?marco'
+  const w = marco.contentWindow, y = marco.dataset.va ? w.scrollY : 0, q = verEpoca ? '&epoca=' + verEpoca : ''
+  marco.onload = () => { marco.dataset.va = 1; w.document.documentElement.style.scrollBehavior = 'auto'; w.scrollTo(0, y); encaja(); if (!y) enfoca() }
+  marco.dataset.va && marco.dataset.q === q ? w.location.reload() : marco.src = (DEMO ? ID + '.html' : './') + '?marco' + q
+  marco.dataset.q = q
 }
+// Al abrir una parte, la vista previa va a su sitio
+const DONDE_SALE = {Horario: '#donde', 'Días especiales': '.fechas', 'Menú del día': '#menu', Carta: '#carta', 'Platos con foto': '#carta', Reservas: '#mesa,#cita', Precios: '#precios', Equipo: '#cita', Clases: '#clases', Fotos: '#galeria', 'Lo que tenemos': '.tenemos', 'Vales regalo': '#regalo', Preguntas: '#dudas', Redes: '.lazos', 'Datos legales': '.pie'}
+const enfoca = () => { const w = marco.contentWindow, e = marco.dataset.va && w.document.querySelector(DONDE_SALE[actual] || 'body'); if (e) { w.document.documentElement.style.scrollBehavior = 'auto'; e.hidden ? w.scrollTo(0, 0) : w.scrollTo(0, e.getBoundingClientRect().top + w.scrollY - 90) } }
 const faltan = () => !d.titular || !d.nif || !(d.domicilio || d.direccion)
 const fallos = () => {
   const mal = revisa(ID, d).mal
@@ -170,9 +174,9 @@ const lista = (l, columnas, nuevo, boton, repinta, {min = 0, max = 60} = {}) => 
 // Una lista de textos sueltos se edita como filas de una columna
 const sueltos = (o, k, titulo, max) => campo(o, k, titulo, {tipo: 'lineas', max, ayuda: 'Uno en cada línea.'})
 let reloj
-const quitando = () => {
+const quitando = (texto = 'Quitado.') => {
   antes = structuredClone(d)
-  $('#deshace').hidden = false
+  $('#deshace span').textContent = texto; $('#deshace').hidden = false
   clearTimeout(reloj); reloj = setTimeout(() => $('#deshace').hidden = true, 8000)
 }
 $('#deshace button').onclick = () => { d = antes; $('#deshace').hidden = true; abre(actual); cambia() }
@@ -180,17 +184,50 @@ $('#deshace button').onclick = () => { d = antes; $('#deshace').hidden = true; a
 // --- Las partes del panel ---
 let actual
 const abre = p => {
-  actual = p
+  actual = p; mirado.add(p); if (p !== 'Épocas' && verEpoca) { verEpoca = ''; previa() }
+  $('#todo').dataset.casa = p === 'Inicio'
   $$('nav button').forEach(b => b.setAttribute('aria-current', b.textContent === p))
   const m = $('main'), y = m.scrollTop, misma = m.dataset.p === p, abiertos = misma ? $$('details', m).map(x => x.open) : []
   m.dataset.p = p
-  m.replaceChildren(crea('h2', p), ...(PARTES[p].nota ? [crea('p', PARTES[p].nota)] : []), ...PARTES[p].pinta(() => abre(p)))
+  m.replaceChildren(...(p === 'Inicio' ? [] : [vuelve(), crea('h2', p)]), ...(PARTES[p].nota ? [crea('p', PARTES[p].nota)] : []), ...PARTES[p].pinta(() => abre(p)))
   $$('details', m).forEach((x, i) => { if (abiertos[i]) x.open = true })
   m.scrollTop = misma ? y : 0
+  if (!misma) enfoca()
 }
+const vuelve = () => { const b = crea('button', 'Todo', 'atras'); b.prepend(ico('atras')); b.onclick = () => abre('Inicio'); return b }
+// Botón de encender y apagar
+const llave = (texto, dibujo, si, hace) => { const b = crea('button', texto, 'llave'); if (dibujo) b.prepend(ico(dibujo)); b.setAttribute('aria-pressed', si); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); hace(v) }; return b }
+const caja = (clase, ...c) => { const g = crea('div', '', clase); g.append(...c); return g }
+const boton = (texto, dibujo, clase, hace) => { const b = crea('button', texto, clase); if (dibujo) b.prepend(ico(dibujo)); b.onclick = hace; return b }
+const selector = (titulo, opciones, valor, hace) => { const l = crea('label', titulo, 'campo'), s = document.createElement('select'); if (!opciones.some(o => o[0] === valor)) opciones = [...opciones, [valor, String(valor)]]; s.append(...opciones.map(([v, t]) => new Option(t, v, false, v === valor))); s.onchange = () => hace(opciones[s.selectedIndex][0]); l.append(s); return l }
+const fechaDe = (titulo, valor, hace, tipo = 'date') => { const l = crea('label', titulo, 'campo'), x = document.createElement('input'); x.type = tipo; x.value = valor; x.oninput = () => hace(x.value, x); l.append(x); return l }
+const corta = f => f.toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric', month: 'short'}).replace(',', '')
+const horasDe = t => t.length ? t.map(x => x.join(' a ')).join(' y ') : 'cerrado'
 const grupo = (...c) => { const g = crea('div', '', 'grupo'); g.append(...c); return g }
+const DIBUJO_DE = {Inicio: 'casa', 'Tipo de negocio': 'negocio', 'Menú del día': 'menu', Carta: 'carta', 'Platos con foto': 'plato', Precios: 'precio', Clases: 'clases', Equipo: 'equipo', Reservas: 'cita', Horario: 'reloj', 'Días especiales': 'vacaciones', Avisos: 'aviso', Épocas: 'epoca', Fotos: 'fotos', Aspecto: 'paleta', 'Lo que tenemos': 'ok', 'Vales regalo': 'regalo', Preguntas: 'duda', Textos: 'texto', 'Partes de la web': 'secciones', 'Mi negocio': 'negocio', Redes: 'compartir', 'Datos legales': 'ley', Copias: 'copia'}
+const DE_TIPO = {restaurante: 'menu', bar: 'cerveza', cafeteria: 'cafe', pizzeria: 'pizza', barberia: 'tijeras', peluqueria: 'peine', unas: 'unas', masajes: 'masaje', tatuajes: 'tinta', mascotas: 'perro', gimnasio: 'clases', yoga: 'yoga', baile: 'baile', lucha: 'lucha', academia: 'idioma'}
+const TIPOS_DE = () => typeof TIPOS === 'undefined' ? null : TIPOS[ID][d.tipo], mirado = new Set()
+const citas = () => [selector('Una hora cada', [10, 15, 20, 30, 45, 60, 90].map(n => [n, `${n} minutos`]), d.citas[0], v => { d.citas[0] = v; cambia() }), selector('Con cuánta antelación, como poco', [[0, 'Media hora'], [1, 'Una hora'], [2, 'Dos horas'], [4, 'Cuatro horas'], [12, 'Doce horas'], [24, 'Un día'], [48, 'Dos días']], d.citas[1], v => { d.citas[1] = v; cambia() }), selector('Hasta cuántos días vista', [7, 15, 30, 60, 90].map(n => [n, `${n} días`]), d.citas[2], v => { d.citas[2] = v; cambia() })]
 const monta = () => {
   const P = (n, de, pinta, nota) => PARTES[n] = {de, pinta, nota}
+  P('Inicio', [], re => {
+    const hoy = new Date(), k = diaDe(hoy), {tramos, motivo} = elDia(d, hoy), suelto = d.especiales.findIndex(x => x[1] === k && x[2] === k && x[0] === 'Cierre de hoy'), va = p => () => abre(p)
+    const rapidos = caja('losas',
+      boton(suelto >= 0 ? 'Quitar el cierre de hoy' : 'Hoy cierro', 'candado', 'losa roja', () => { suelto >= 0 ? d.especiales.splice(suelto, 1) : d.especiales.unshift(['Cierre de hoy', k, k, []]); re(); cambia() }),
+      boton('Vacaciones', 'vacaciones', 'losa azul', () => { d.especiales.push(['Vacaciones', k, k, []]); abre('Días especiales'); cambia(); $$('main .fila').at(-1).scrollIntoView({block: 'center'}) }),
+      boton('Poner un aviso', 'aviso', 'losa', va('Avisos')),
+      boton(ID === 'restaurante' ? (d.menu ? 'Menú de hoy' : 'La carta') : 'Precios', ID === 'restaurante' ? 'menu' : 'precio', 'losa verde', va(ID === 'restaurante' ? (d.menu ? 'Menú del día' : 'Carta') : 'Precios')))
+    const pendiente = [[!d.whatsapp && !d.correo, 'Pon tu WhatsApp o tu correo: ahí llegan los pedidos', 'Mi negocio'], [!d.direccion, 'Pon la dirección', 'Mi negocio'], [!d.logo, 'Pon tu logo', 'Aspecto'], [!d.portada, 'Pon una foto de portada', 'Fotos'], [!DEMO && faltan(), 'Rellena los datos legales', 'Datos legales'], [ID === 'restaurante' && Object.values(d.carta).flat().some(p => !p[4]), 'Marca los alérgenos de cada plato', 'Carta'], ...(d.ejemplo || []).map(p => [!mirado.has(p), `Repasa «${p}»: vino con datos de ejemplo`, p])].filter(x => x[0])
+    const vienen = proximos(d, 45).slice(0, 4)
+    return [caja('estado-hoy' + (tramos.length ? '' : ' no'), crea('b', tramos.length ? 'Hoy abres' : 'Hoy cierras'), crea('span', [motivo, horasDe(tramos)].filter(Boolean).join(', '))), rapidos,
+      ...(pendiente.length ? [crea('h3', 'Te falta'), caja('filas', ...pendiente.map(([, t, p]) => { const b = boton(t, 'duda', 'renglon', va(p)); b.append(ico('sigue')); return b }))] : []),
+      ...(vienen.length ? [crea('h3', 'Lo que viene'), caja('filas', ...vienen.map(x => { const b = boton('', 'cita', 'renglon', va('Días especiales')); b.append(crea('span', `${corta(x.de)}${x.a > x.de ? ' a ' + corta(x.a) : ''}, ${x.motivo}: ${horasDe(x.tramos)}`), ico('sigue')); return b }))] : []),
+      caja('solo-movil', crea('h3', 'Todo lo que puedes cambiar'), caja('losas chicas', ...Object.keys(PARTES).filter(p => p !== 'Inicio').map(p => boton(p, DIBUJO_DE[p], 'losa gris', va(p)))))]
+  })
+  if (DEMO && typeof TIPOS !== 'undefined') P('Tipo de negocio', [], re => {
+    const pone = k => { quitando('Tipo cambiado.'); const {whatsapp, telefono, correo, direccion, logo} = d; d = {...structuredClone(ORIGEN), ...structuredClone(k ? TIPOS[ID][k] : {}), whatsapp, telefono, correo, direccion, logo, tipo: k}; re(); cambia() }
+    return [caja('losas chicas', ...[['', {n: {restaurante: 'Restaurante', barberia: 'Barbería', gimnasio: 'Gimnasio'}[ID]}], ...Object.entries(TIPOS[ID])].map(([k, t]) => { const b = boton(t.n, DE_TIPO[k || ID], 'losa gris', () => pone(k)); b.setAttribute('aria-pressed', (d.tipo || '') === k); return b }))]
+  }, 'Cambia los servicios, los textos y los colores de ejemplo. Luego lo ajustas a lo tuyo.')
   P('Mi negocio', ['nombre', 'lema', 'telefono', 'whatsapp', 'correo', 'direccion'], () => [grupo(
     campo(d, 'nombre', 'Nombre', {max: 40}), campo(d, 'lema', 'Una frase que diga qué haces', {tipo: 'largo', max: 160}),
     campo(d, 'telefono', 'Teléfono para que te llamen', {tipo: 'tel', max: 20, ayuda: 'Si lo dejas vacío se usa el de WhatsApp.'}), campo(d, 'whatsapp', 'WhatsApp', {tipo: 'tel', max: 20, ayuda: 'Aquí te llegan las reservas. Sin WhatsApp, te llegan al correo.'}),
@@ -201,6 +238,31 @@ const monta = () => {
     dias.append(...[1, 2, 3, 4, 5, 6, 0].map(n => { const b = crea('button', DIAS[n]); b.setAttribute('aria-pressed', d.cerrado.includes(n)); b.onclick = () => { d.cerrado = d.cerrado.includes(n) ? d.cerrado.filter(x => x !== n) : [...d.cerrado, n]; b.setAttribute('aria-pressed', d.cerrado.includes(n)); cambia() }; return b }))
     return [grupo(horas, crea('h3', 'Días que cierras'), dias)]
   }, 'Si no cierras a mediodía, deja vacías las dos últimas horas.')
+  P('Días especiales', ['festivos', 'visperas', 'especiales'], re => {
+    const hoy = new Date(), proxima = k => { for (const a of [hoy.getFullYear(), hoy.getFullYear() + 1]) { const q = FESTIVOS[k][1], f = typeof q === 'number' ? suma(pascua(a), q) : new Date(a, q.slice(0, 2) - 1, +q.slice(3)); if (diaDe(f) >= diaDe(hoy)) return f } }
+    const fiestas = Object.keys(FESTIVOS).map(k => [k, proxima(k)]).sort((a, b) => a[1] - b[1])
+    return [crea('h3', 'Festivos en que cierras'), caja('llaves', ...fiestas.map(([k, f]) => { const b = llave(FESTIVOS[k][0], '', d.festivos.includes(k), v => { d.festivos = v ? [...d.festivos, k] : d.festivos.filter(x => x !== k); cambia() }); b.append(crea('small', corta(f))); return b })), crea('p', 'Se repiten solos cada año.', 'nota'),
+      crea('h3', 'Nochebuena y Nochevieja'), caja('dos', llave('Cierro antes', 'reloj', !!d.visperas, v => { d.visperas = v ? '15:00' : ''; re(); cambia() }), ...(d.visperas ? [fechaDe('Cierro a las', d.visperas, v => { d.visperas = v; cambia() }, 'time')] : [])),
+      crea('h3', 'Vacaciones, puentes y otros días'), caja('grupo', ...d.especiales.map((x, i) => {
+        const c = crea('div', '', 'fila doble'), t = x[3], paso = x[2] < diaDe(hoy)
+        const desde = fechaDe('Desde', x[1], v => { x[1] = v; if (v && x[2] < v) { x[2] = v; $('input', hasta).value = v } cambia() }), hasta = fechaDe('Hasta', x[2], v => { x[2] = v; cambia() })
+        c.append(campo(x, 0, paso ? 'Qué pasa (ya ha pasado)' : 'Qué pasa', {max: 60, clase: 'ancha'}), desde, hasta, caja('ancha llaves', llave('Cerrado', 'candado', !t.length, () => { x[3] = []; re(); cambia() }), llave('Otro horario', 'reloj', !!t.length, () => { if (!t.length) x[3] = [['10:00', '14:00']]; re(); cambia() })))
+        t.forEach((h, j) => c.append(fechaDe(j ? 'Abre otra vez' : 'Abre', h[0], v => { h[0] = v; cambia() }, 'time'), fechaDe(j ? 'Cierra otra vez' : 'Cierra', h[1], v => { h[1] = v; cambia() }, 'time')))
+        c.append(caja('pie', ...(t.length === 1 ? [boton('Abro también por la tarde', '', '', () => { t.push(['17:00', '20:00']); re(); cambia() })] : t.length === 2 ? [boton('Solo un turno', '', '', () => { t.pop(); re(); cambia() })] : []), boton('Quitar', '', '', () => { quitando(); d.especiales.splice(i, 1); re(); cambia() })))
+        return c
+      }), boton('Añadir días', 'mas', 'mas', () => { const m = diaDe(suma(hoy, 1)); d.especiales.push(['Cerrado', m, m, []]); re(); cambia() }))]
+  }, 'Esos días la web avisa sola, sale cerrada y no deja pedir hora. Los festivos de tu pueblo añádelos abajo.')
+  P('Avisos', ['cartel'], re => [caja('grupo', campo(d.cartel, 0, 'Qué quieres decir', {tipo: 'largo', max: 160, hueco: 'Hoy hay paella'}), fechaDe('Hasta qué día sale', d.cartel[1], v => { d.cartel[1] = v; cambia() }), ...(d.cartel[0] ? [boton('Quitar el aviso', 'fuera', 'suave', () => { quitando(); d.cartel = ['', '']; re(); cambia() })] : []))], 'Sale arriba del todo, lo primero que se ve. Sin fecha, se queda hasta que lo quites. Los festivos se avisan solos diez días antes.')
+  P('Épocas', ['epocas'], re => {
+    const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+    const dia = (e, k, t) => { const [m, x] = e[k].split('-').map(Number), pon = (a, b) => { e[k] = `${dos(a)}-${dos(Math.min(b, new Date(2024, a, 0).getDate()))}`; re(); cambia() }; const g = caja('dos', selector(t, Array.from({length: new Date(2024, m, 0).getDate()}, (_, i) => [i + 1, String(i + 1)]), x, v => pon(m, v)), selector('Mes', MES.map((n, i) => [i + 1, n]), m, v => pon(v, x))); return g }
+    return [caja('grupo', ...Object.entries(EPOCAS).map(([k, v]) => {
+      const e = d.epocas.find(x => x[0] === k), c = crea('div', '', 'fila doble')
+      c.append(caja('ancha llaves', llave(v[0], 'epoca', !!e, si => { d.epocas = si ? [...d.epocas, [k, ...v.slice(1)]] : d.epocas.filter(x => x !== e); verEpoca = si ? k : ''; re(); cambia() }), boton(verEpoca === k ? 'Dejar de verla' : 'Ver cómo queda', 'ojo', 'suave', () => { verEpoca = verEpoca === k ? '' : k; re(); previa() })))
+      if (e) c.append(dia(e, 1, 'Desde el'), dia(e, 2, 'Hasta el'), campo(e, 3, 'Qué dice (si quieres)', {max: 80, clase: 'ancha'}))
+      return c
+    }))]
+  }, 'Tu web se adorna sola en esas fechas, cada año, y luego vuelve a estar como siempre.')
   if (ID === 'restaurante') {
     P('Menú del día', ['menu'], re => {
       if (!d.menu) { const b = crea('button', 'Poner menú del día', 'mas'); b.onclick = () => { d.menu = structuredClone(ORIGEN.menu) || {precio: 12, dias: 'De lunes a viernes', incluye: 'Pan y bebida', platos: {'De primero': [], 'De segundo': []}}; re(); cambia() }; return [grupo(b)] }
@@ -221,9 +283,10 @@ const monta = () => {
       }), ...(l.length < 15 ? [(() => { const b = crea('button', 'Añadir un apartado', 'mas'); b.onclick = () => { let n = 'Apartado nuevo', k = 2; while (d.carta[n]) n = `Apartado nuevo ${k++}`; d.carta[n] = [['Plato nuevo', '', 1, '']]; re(); $$('main details').at(-1).open = true; cambia() }; return b })()] : []))]
     }, 'Marca los alérgenos de cada plato: es obligatorio informar de ellos, y hay clientes que se fían de esto. Lo que dejes sin marcar sale como «pregúntanos».')
     P('Platos con foto', ['destacados'], re => [lista(d.destacados, [['Plato', 'text', 60], ['Precio', 'precio'], ['', 'foto']], ['', NaN, ''], 'Añadir un plato', re, {max: 6})], 'Lo que más se pide. Tres quedan muy bien.')
-    P('Mesas', ['zonas', 'maximo'], () => [grupo(campo(d, 'maximo', 'Personas como mucho en una mesa', {tipo: 'numero'}), sueltos(d, 'zonas', 'Sitios que se pueden pedir', 40))])
+    P('Reservas', ['zonas', 'maximo', 'citas', 'llevar'], () => [grupo(...citas(), llave('Pedidos para llevar', 'cesta', d.llevar, v => { d.llevar = v; cambia() }), campo(d, 'maximo', 'Personas como mucho en una mesa', {tipo: 'numero'}), sueltos(d, 'zonas', 'Sitios que se pueden pedir', 40))])
   }
   if (ID === 'barberia') {
+    P('Reservas', ['citas'], () => [grupo(...citas())], 'Los pedidos te llegan a tu WhatsApp y tú los confirmas. La web no sabe qué horas tienes ya cogidas.')
     P('Precios', ['servicios'], re => [lista(d.servicios, [['Servicio', 'text', 50, 1], ['Explicación', 'text', 120, 1], ['Minutos', 'numero'], ['Precio', 'precio']], ['', '', 30, NaN], 'Añadir un servicio', re, {min: 1, max: 40})])
     P('Equipo', ['equipo'], () => [grupo(sueltos(d, 'equipo', 'Quién corta', 40))], 'Con dos o más, el cliente puede elegir con quién.')
   }
@@ -237,12 +300,30 @@ const monta = () => {
     if (d.fotos.length < 12) { const nueva = ['']; const f = foto(nueva, 0, 'Añadir una foto'), x = $('input', f), sigue = x.onchange; x.onchange = async () => { await sigue(); if (nueva[0]) { d.fotos.push(nueva[0]); re(); cambia() } }; g.append(f) }
     return [grupo(crea('h3', 'Portada'), foto(d, 'portada', 'Poner foto'), crea('h3', 'Galería'), g)]
   }, 'Hechas con el móvil valen, si son de día y sin flash. La primera de la galería sale más grande. Si sale gente, pídele permiso, y a sus padres si tiene menos de 14 años.')
-  P('Logo, colores y letra', ['logo', 'c', 'c2', 'p', 'letra'], re => {
+  P('Lo que tenemos', ['tenemos'], () => [caja('llaves', ...Object.entries(TENEMOS).map(([k, [t, i]]) => llave(t, i, d.tenemos.includes(k), v => { d.tenemos = Object.keys(TENEMOS).filter(x => x === k ? v : d.tenemos.includes(x)); cambia() })))], 'Marca solo lo que sea verdad. Sale debajo de la portada.')
+  P('Vales regalo', ['vales'], re => {
+    const l = crea('label', 'Importes, separados por comas', 'campo'), x = document.createElement('input')
+    x.value = d.vales.join(', '); x.inputMode = 'numeric'; x.maxLength = 60
+    x.oninput = () => { const v = x.value.split(/[,;\s]+/).filter(Boolean).map(Number); d.vales = v; l.classList.toggle('no', v.some(Number.isNaN) || v.length > 6); cambia() }
+    l.append(x, crea('small', 'Hasta seis. El cliente elige uno y te llega por WhatsApp. El cobro lo haces tú.'))
+    return [grupo(llave('Ofrecer vales', 'regalo', !!d.vales.length, v => { d.vales = v ? [20, 30, 50] : []; re(); cambia() }), ...(d.vales.length ? [l] : []))]
+  }, 'Vienen bien en Navidad, Reyes y el Día de la Madre. Si haces vales, apunta cuáles has dado y hasta cuándo valen.')
+  P('Preguntas', ['dudas'], re => [lista(d.dudas, [['Pregunta', 'text', 120, 1], ['Respuesta', 'largo', 500, 1]], ['', ''], 'Añadir una pregunta', re, {max: 15})], 'Las que te hacen siempre por teléfono. Así te llaman menos.')
+  P('Partes de la web', ['orden', 'ocultas'], re => {
+    const todas = SECCIONES[ID], o = [...new Set([...d.orden, ...Object.keys(todas)])].filter(k => todas[k])
+    return [caja('filas', ...o.map((k, i) => {
+      const c = crea('div', '', 'renglon parte'), sube = boton('', 'atras', 'suave', () => { mueveEn(o, i, i - 1); d.orden = o; re(); cambia() }), baja = boton('', 'sigue', 'suave', () => { mueveEn(o, i, i + 1); d.orden = o; re(); cambia() })
+      sube.setAttribute('aria-label', 'Subir ' + todas[k]); baja.setAttribute('aria-label', 'Bajar ' + todas[k]); sube.disabled = !i; baja.disabled = i === o.length - 1
+      c.append(llave(todas[k], 'ojo', !d.ocultas.includes(k), v => { d.ocultas = v ? d.ocultas.filter(x => x !== k) : [...d.ocultas, k]; cambia() }), sube, baja)
+      return c
+    }))]
+  }, 'Esconde lo que no uses y cambia el orden. Lo que está vacío no sale.')
+  P('Aspecto', ['logo', 'c', 'c2', 'p', 'letra', 'forma'], re => {
     const pal = crea('div', '', 'pal'), tres = crea('div', '', 'tres'), letras = crea('div', '', 'letras')
-    pal.append(...ORIGEN.paletas.map((v, i) => { const b = crea('button'); b.setAttribute('aria-label', `Colores ${i + 1}`); b.setAttribute('aria-pressed', [d.c, d.c2, d.p].join() === v.join()); v.forEach(x => { const s = crea('i'); s.style.background = x; b.append(s) }); b.onclick = () => { [d.c, d.c2, d.p] = v; re(); cambia() }; return b }))
+    pal.append(...[...(TIPOS_DE()?.c ? [[TIPOS_DE().c, TIPOS_DE().c2, TIPOS_DE().p]] : []), ...ORIGEN.paletas].map((v, i) => { const b = crea('button'); b.setAttribute('aria-label', `Colores ${i + 1}`); b.setAttribute('aria-pressed', [d.c, d.c2, d.p].join() === v.join()); v.forEach(x => { const s = crea('i'); s.style.background = x; b.append(s) }); b.onclick = () => { [d.c, d.c2, d.p] = v; re(); cambia() }; return b }))
     ;[['c', 'Principal'], ['c2', 'Segundo'], ['p', 'Fondo']].forEach(([k, t]) => { const l = crea('label', t, 'campo'), i = document.createElement('input'); i.type = 'color'; i.value = d[k]; i.oninput = () => { d[k] = i.value; cambia() }; l.append(i); tres.append(l) })
     letras.append(...Object.entries(LETRAS).map(([k, l]) => { cargaLetra(k); const b = crea('button', d.nombre.slice(0, 16) || 'Mi negocio'); b.style.fontFamily = `"${l[0]}"`; b.style.fontWeight = l[2]; b.setAttribute('aria-label', `Letra ${l[0]}`); b.setAttribute('aria-pressed', d.letra === k); b.onclick = () => { d.letra = k; re(); cambia() }; return b }))
-    return [grupo(crea('h3', 'Logo'), foto(d, 'logo', 'Poner mi logo', {logo: true}), crea('h3', 'Colores'), pal, tres, crea('h3', 'Tipo de letra'), letras)]
+    return [grupo(crea('h3', 'Logo'), foto(d, 'logo', 'Poner mi logo', {logo: true}), crea('h3', 'Colores'), pal, tres, crea('h3', 'Botones y esquinas'), caja('formas', ...Object.entries(FORMAS).map(([k, t]) => { const b = crea('button', t, 'f-' + k); b.setAttribute('aria-pressed', d.forma === k); b.onclick = () => { d.forma = k; re(); cambia() }; return b })), crea('h3', 'Tipo de letra'), letras)]
   }, 'El texto se pone claro u oscuro solo, para que siempre se lea.')
   P('Textos', ['textos'], () => [grupo(...Object.entries(ORIGEN.textos).map(([k, t]) => {
     const l = campo({[k]: d.textos[k] ?? t}, k, `Donde pone «${t.length > 40 ? t.slice(0, 40) + '…' : t}»`, {tipo: t.length > 40 ? 'largo' : 'text', max: t.length > 40 ? 300 : 60, hueco: t}), i = $('input,textarea', l)
@@ -253,7 +334,18 @@ const monta = () => {
   P('Datos legales', ['titular', 'nif', 'domicilio', 'registro'], () => [grupo(
     campo(d, 'titular', 'Quién lleva el negocio', {max: 90, ayuda: 'Tu nombre y apellidos, o el de la empresa.'}), campo(d, 'nif', 'NIF', {max: 20}),
     campo(d, 'domicilio', 'Domicilio, si no es el del local', {max: 110}), campo(d, 'registro', 'Registro mercantil, solo si es una empresa', {max: 160}))], 'La ley pide que se vea en la web. Sale en «Aviso legal y privacidad», al final de la página.')
-  $('nav').append(...Object.keys(PARTES).map(p => { const b = crea('button', p); b.onclick = () => abre(p); return b }))
+  P('Copias', [], () => {
+    const f = crea('label', 'Recuperar una copia', 'suave subir'), x = document.createElement('input'), viejas = caja('filas')
+    f.prepend(ico('copia')); x.type = 'file'; x.accept = '.json,application/json'; f.append(x)
+    const recupera = datos => { const {bien} = revisa(ID, datos); if (!bien.nombre) return estado('Ese archivo no es una copia de esta web.', true); quitando('Copia puesta.'); Object.assign(d, bien); abre('Copias'); cambia() }
+    x.onchange = async () => { try { const c = JSON.parse(await x.files[0].text()); c.web === ID ? recupera(c.datos) : estado('Esa copia es de otra web.', true) } catch { estado('Ese archivo no es una copia de esta web.', true) } }
+    if (!DEMO) api('copias').then(l => viejas.append(...(l.length ? l.map(v => { const b = boton(new Date(v).toLocaleString('es-ES', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}), 'copia', 'renglon', async () => { try { recupera(await api('copias/' + v)) } catch (e) { estado(dice(e), true) } }); b.append(ico('sigue')); return b }) : [crea('p', 'Cuando guardes un cambio, aquí tendrás cómo estaba antes.', 'nota')]))).catch(e => viejas.append(crea('p', dice(e), 'nota')))
+    return [grupo(boton('Descargar una copia', 'descarga', 'b', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({web: ID, datos: Object.fromEntries(claves().filter(k => d[k] !== undefined).map(k => [k, d[k]]))})], {type: 'application/json'})); a.download = `copia-${ID}-${diaDe(new Date())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }), f), crea('h3', 'Cómo estaba antes'), DEMO ? crea('p', 'En tu web, aquí salen las diez últimas veces que guardaste, para volver atrás.', 'nota') : viejas]
+  }, 'Al recuperar una copia la ves primero. No cambia tu web hasta que le das a Guardar.')
+  const orden = ['Inicio', 'Tipo de negocio', 'Menú del día', 'Carta', 'Platos con foto', 'Precios', 'Clases', 'Equipo', 'Reservas', 'Horario', 'Días especiales', 'Avisos', 'Épocas', 'Fotos', 'Aspecto', 'Lo que tenemos', 'Vales regalo', 'Preguntas', 'Textos', 'Partes de la web', 'Mi negocio', 'Redes', 'Datos legales', 'Copias'], suyas = {...PARTES}
+  for (const k in PARTES) delete PARTES[k]
+  orden.filter(k => suyas[k]).forEach(k => PARTES[k] = suyas[k])
+  $('nav').append(...Object.keys(PARTES).map(p => { const b = crea('button', p); b.prepend(ico(DIBUJO_DE[p] || 'editar')); b.onclick = () => abre(p); return b }))
 }
 
 // --- Arranque ---
@@ -266,15 +358,15 @@ const empieza = () => {
   $('#sal').textContent = DEMO ? 'Volver' : 'Ver mi web'; $('#sal').href = DEMO ? ID + '.html' : './'
   $('#guarda').hidden = DEMO; $('#quiero').hidden = !DEMO; $('#quiero').href = `../?plantilla=${ID}#contacto`
   estado(DEMO ? 'Pruébalo: solo lo ves tú. En tu web se entra con contraseña.' : 'Cambia lo que quieras y dale a Guardar.')
-  monta(); abre('Mi negocio'); fallos(); previa()
+  monta(); abre(DEMO && new URLSearchParams(location.search).has('tipos') ? 'Tipo de negocio' : 'Inicio'); fallos(); previa()
   if (!DEMO && faltan()) estado('Rellena «Datos legales»: la ley pide que se vea quién lleva el negocio.', true)
 }
-const pideClave = () => { $('#entra').hidden = false; $('#todo').hidden = true; $('#entra input').focus() }
+const pideClave = () => { $('#entra').hidden = false; $('#todo').hidden = true; $('#entra [type=password]').focus() }
 $('#entra').onsubmit = async e => {
   e.preventDefault()
-  const i = $('#entra input'), m = $('#entra .mal'), b = $('#entra button')
+  const i = $('#entra [type=password]'), m = $('#entra .mal'), b = $('#entra button')
   b.disabled = true; m.textContent = ''
-  try { await api('entrar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({clave: i.value})}); i.value = ''; $('nav').childElementCount ? ($('#entra').hidden = true, $('#todo').hidden = false) : empieza() } catch (x) { m.textContent = x.name === 'TypeError' ? 'No hay conexión.' : x.message }
+  try { await api('entrar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({clave: i.value, sigue: $('#sigue').checked})}); i.value = ''; $('nav').childElementCount ? ($('#entra').hidden = true, $('#todo').hidden = false) : empieza() } catch (x) { m.textContent = x.name === 'TypeError' ? 'No hay conexión.' : x.message }
   b.disabled = false
 }
 $('#guarda').onclick = guarda
@@ -289,9 +381,12 @@ s.onerror = () => { document.body.replaceChildren(crea('p', 'No encuentro la web
 s.onload = async () => {
   ID = DATOS.id; DEMO = DATOS.demo; ORIGEN = structuredClone(DATOS)
   d = structuredClone(DATOS)
-  if (DEMO) { Object.assign(d, borrador(ID)); return empieza() }
+  if (DEMO) { const k = new URLSearchParams(location.search).get('tipo'), t = typeof TIPOS !== 'undefined' && TIPOS[ID][k]; Object.assign(d, t ? {...structuredClone(t), tipo: k} : borrador(ID)); empieza(); if (t) guardaMuestra(); return }
   const mio = lee('guardado-' + ID)
   if (mio.v > (d.v || 0)) Object.assign(d, revisa(ID, mio.datos).bien, {v: mio.v})
   try { await api('yo'); empieza() } catch (e) { if ($('#entra').hidden) document.body.replaceChildren(crea('p', dice(e))) }
 }
+const s2 = document.createElement('script')
+s2.src = 'tipos.js'; s2.onload = s2.onerror = s.onload
+s.onload = () => Object.hasOwn(PROPIO, PEDIDA || '') ? document.body.append(s2) : s2.onload()
 document.body.append(s)
