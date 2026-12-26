@@ -3,8 +3,8 @@ const FOTO = 'https://cdn.stocksnap.io/img-thumbs/960w/' // fotos de muestra, de
 const DATOS = {
   id: 'restaurante', demo: true,
   nombre: 'Casa Merche', lema: 'Pescado del día, guisos de cuchara y menú casero a mediodía.',
-  c: '#9b1c31', c2: '#f4d58d', p: '#ffffff', letra: 'clasica', logo: '',
-  paletas: [['#9b1c31', '#f4d58d', '#ffffff'], ['#1d4e89', '#ffd166', '#ffffff'], ['#2f5d3a', '#f2e3bc', '#ffffff'], ['#17191c', '#e0a43a', '#ffffff'], ['#e0a43a', '#7d2a2a', '#1b1a19'], ['#c4501b', '#ffe0b8', '#ffffff']],
+  c: '#0f6b4a', c2: '#ffc4b0', p: '#ffffff', letra: 'rotulo', logo: '',
+  paletas: [['#0f6b4a', '#ffc4b0', '#ffffff'], ['#9b1c31', '#f4d58d', '#ffffff'], ['#1d4e89', '#ffd166', '#ffffff'], ['#2f5d3a', '#f2e3bc', '#ffffff'], ['#17191c', '#e0a43a', '#ffffff'], ['#e0a43a', '#7d2a2a', '#1b1a19']],
   // Conexiones: lo que se deje vacío no sale en la web
   telefono: '956 00 00 00', whatsapp: '600 000 000', correo: 'hola@casamerche.es', direccion: 'Calle Real, 28, La Línea de la Concepción',
   instagram: 'casamerche', facebook: 'casamerche', tiktok: '', resenas: 'https://www.google.com/maps',

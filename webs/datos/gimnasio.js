@@ -36,5 +36,5 @@ const DATOS = {
     ['Entrenamiento funcional', 'Circuito con cuerdas, gomas y peso', 'Sara', 45, FOTO + 'man-workout_KZROPA98J8.jpg', [[1, '20:15'], [2, '18:00'], [4, '18:00'], [6, '10:30']]]
   ],
   // Títulos y botones
-  textos: {regalo: 'Regala un vale', regalotexto: 'Eliges el importe y para quién es. Lo preparamos con su nombre.', dudas: 'Preguntas', alta: 'Apuntarme', verprecios: 'Ver precios', verhorario: 'Ver horario de clases', precios: 'Precios', clases: 'Clases', horario: 'Horario de clases', horariotexto: 'Toca la que quieras y te guardamos plaza. La primera es gratis.', galeria: 'El gimnasio', donde: 'Dónde estamos'}
+  textos: {regalo: 'Regala un vale', regalotexto: 'Eliges el importe y para quién es. Lo preparamos con su nombre.', dudas: 'Preguntas', alta: 'Apuntarme', verprecios: 'Ver precios', verhorario: 'Ver horario de clases', precios: 'Precios', clases: 'Clases', horario: 'Monta tu semana', horariotexto: 'Toca las que te vengan bien y monta tu semana. La primera es gratis.', galeria: 'El gimnasio', donde: 'Dónde estamos'}
 }

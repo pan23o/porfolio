@@ -6,24 +6,37 @@
 <link rel="icon" href="../img/icono.svg">
 <link rel="stylesheet" href="motor.css">
 <style>
-.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,70px);align-items:center}.menu strong{display:block;font:var(--fw) clamp(4.6rem,10vw,7.6rem)/1 var(--ft);margin:10px 0 6px}.menu .hoja{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;padding:clamp(20px,3vw,38px);background:var(--p);color:var(--t);border-radius:var(--rg)}.menu h3{font-size:1.5rem;margin-bottom:10px;color:var(--ct)}.menu li{padding:9px 0;border-bottom:1px solid var(--raya)}
-.estrella{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:28px 0 44px}.estrella>div{overflow:hidden;border-radius:var(--rg);background:var(--hoja);box-shadow:0 0 0 1px var(--raya)}.estrella img{width:100%;aspect-ratio:4/3;object-fit:cover}.estrella p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;font-weight:700;font-size:1.12rem;line-height:1.25}.estrella span:last-child{font:var(--fw) 1.6rem/1 var(--ft);color:var(--cs)}
+/* Un mantel de cuadros y encima la hoja con lo que se pide */
+.entrada{--q:44px;padding:clamp(26px,4vw,56px) 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#0000) 50%,#0000 0) 0 0/var(--q) var(--q),linear-gradient(color-mix(in srgb,var(--c) 55%,#0000) 50%,#0000 0) 0 0/var(--q) var(--q),#fff}
+.guirnalda:not([hidden])~main .entrada{padding-top:54px}
+.cintas{max-width:860px;margin:auto;padding:10px clamp(18px,4vw,48px);justify-content:flex-start;gap:0 26px;background:var(--c);color:var(--s)}.cintas p,.cintas p:first-child{padding:4px 0;background:none;color:inherit}
+.hoja-m{max-width:860px;margin:auto;padding:clamp(24px,4vw,48px) clamp(18px,4vw,48px) clamp(20px,3vw,36px);background:var(--p);color:var(--t)}
+.entrada h1{text-align:center;font-size:calc(clamp(3.4rem,9vw,7rem)*var(--n)*1.2);line-height:1;color:var(--ct)}.entrada .lema{max-width:32em;margin:14px auto 0;text-align:center}
+.pide-mas{margin-top:26px}.pide-mas h2{font-size:1.5rem;margin-bottom:4px}.pide-mas a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;min-height:62px;padding:8px 0;border-bottom:1px solid var(--raya);text-decoration:none;font-size:1.15rem;font-weight:650;line-height:1.25}.pide-mas a>span:not(:has(~span)){grid-column:-2}.pide-mas a>.pl{grid-column:1/3}.pide-mas img+.pl{grid-column:2}.pide-mas img{width:76px;height:58px;object-fit:cover;border-radius:min(var(--r),10px)}.pide-mas a>.pv{font:var(--fw) 1.6rem/1 var(--ft);color:var(--ct);white-space:nowrap}
+.pide-mas .del-dia{margin-top:16px;padding:12px 16px;border:0;background:var(--c2);color:var(--s2)}.pide-mas .del-dia .pv{color:inherit}.del-dia small{display:block;font-size:16px;font-weight:500}
+.para{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px}.para .gente{gap:8px}.para p{font-weight:750;font-size:1.15rem}.para>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.donde-hoy{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:16px;font-weight:700}.donde-hoy a{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-underline-offset:4px}
+.foto{height:clamp(240px,52svh,520px);border-radius:0}.foto:has(.dibujo){display:none}
+.tenemos{justify-content:flex-start;gap:6px 30px;padding:24px 18px 0}.tenemos li{padding:0;background:none}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,70px)}.menu strong{display:block;font:var(--fw) clamp(4.6rem,10vw,7.6rem)/1 var(--ft);margin:10px 0 6px}.menu .hoja{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}.menu h3{font-size:1.7rem;padding-bottom:10px;border-bottom:3px solid}.menu li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,#0000);font-size:1.1rem}
+.saltos{margin-top:26px!important}
 .carta{columns:2;column-gap:clamp(32px,6vw,80px)}.carta section{break-inside:avoid;padding-bottom:38px}.carta h3{font-size:1.9rem;color:var(--ct);padding-bottom:10px;border-bottom:3px solid}.carta li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:13px 0;border-bottom:1px solid var(--raya)}.carta li:has(.pon){grid-template-columns:minmax(0,1fr) auto 48px}.carta .pon{grid-area:1/3/4/4;align-self:center;display:grid;place-items:center;width:48px;height:48px;border-radius:min(var(--r),18px);background:var(--c);color:var(--s);box-shadow:0 calc(var(--canto)*.6) 0 color-mix(in srgb,var(--c) 58%,#000)}.pon:active{translate:0 3px;box-shadow:none}.carta b{font-size:1.1rem}.carta small{grid-column:1;font-size:15.5px;line-height:1.4}.carta em{font-style:normal;font-weight:800;font-size:1.1rem}.carta i{font-style:normal;font-size:15px;font-weight:650;white-space:nowrap}
 .saltos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 30px;padding:4px 18px}.saltos .chip{flex:none;text-decoration:none}
 .sin{margin-bottom:34px}.sin summary{list-style:none;width:fit-content;cursor:pointer}.sin summary::-webkit-details-marker{display:none}.sin .fila{margin-top:14px}.sin p{margin-top:12px;font-weight:700}.sin p:empty{display:none}.carta .lleva{opacity:.5}.carta .lleva b{text-decoration:line-through}
 .gente{display:flex;align-items:center;gap:14px}.gente button,.cuantos button{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:min(var(--r),20px);background:var(--suave)}.gente output{min-width:min(7.5em,38vw);text-align:center;font:var(--fw) 1.5rem/1 var(--ft)}
 .cesta{position:fixed;right:18px;bottom:18px;z-index:19}.caja h2{font-size:1.9rem}.caja form{display:grid;gap:18px}.cuantos li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--raya);font-weight:650;line-height:1.25}.cuantos button{width:44px;height:44px;border-radius:14px}.caja .cierra{min-height:48px;font-weight:650;text-decoration:underline}.caja .b{width:100%}
-@media(max-width:820px){.menu{grid-template-columns:minmax(0,1fr)}.carta{columns:1}.menu .hoja{grid-template-columns:minmax(0,1fr);margin:0 -8px}.cesta{right:12px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(max-width:820px){.menu{grid-template-columns:minmax(0,1fr)}.carta{columns:1}.menu .hoja{grid-template-columns:minmax(0,1fr)}.entrada{--q:32px}.entrada h1{font-size:calc(min(20vw,6rem)*var(--n)*1.1)}.para>.b{width:100%}.cesta{right:12px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
 <header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#menu"><i data-i="menu"></i><span data-corto="Menú" data-t="menu"></span></a><a href="#carta"><i data-i="carta"></i><span data-corto="Carta" data-t="carta"></span></a><a class="b" href="#mesa"><i data-i="mesa"></i><span data-corto="Mesa" data-t="mesa"></span></a><a href="#regalo"><i data-i="regalo"></i><span data-corto="Regalo" data-t="regalo"></span></a><a href="#donde"><i data-i="mapa"></i><span data-corto="Llegar" data-t="donde"></span></a></nav></header>
 <div class="guirnalda" aria-hidden="true" hidden></div>
 <main>
-<section class="entrada"><div class="cintas" role="status" hidden></div><div class="dentro"><div><p class="esta isla"></p><h1 data-d="nombre"></h1><p class="lema" data-d="lema"></p><div class="fila"><a class="b" href="#mesa"><i data-i="mesa"></i><span data-t="mesa"></span></a><a class="b dos" href="#carta"><i data-i="carta"></i><span data-t="vercarta"></span></a></div><div class="dato-r"><span><i data-i="mapa"></i><span data-d="direccion"></span></span></div></div><div class="foto"><img class="portada" alt="" hidden></div></div></section>
+<section class="entrada"><div class="cintas" role="status" hidden></div><div class="hoja-m"><h1 data-d="nombre"></h1><p class="lema" data-d="lema"></p><div class="pide-mas"><h2></h2></div><div class="para"><div><p>Mesa para</p><div class="gente"><button type="button" aria-label="Uno menos"><i data-i="menos"></i></button><output></output><button type="button" aria-label="Uno más"><i data-i="mas"></i></button></div></div><a class="b" href="#mesa">Elegir hora</a></div><p class="donde-hoy"><a href="#donde"><span class="esta"></span></a><a href="#donde"><i data-i="mapa"></i><span data-d="direccion"></span></a></p></div></section>
+<div class="foto"><img class="portada" alt="" hidden></div>
 <ul class="tenemos" aria-label="Lo que tenemos" hidden></ul>
 <section class="z c2" id="menu"><div class="in menu"><div><h2 data-t="menu">Menú del día</h2><strong></strong><p></p><p></p></div><div class="hoja"></div></div></section>
-<section class="z" id="carta"><div class="in"><h2 data-t="carta">La carta</h2><div class="estrella"></div><nav class="saltos" aria-label="Apartados de la carta"></nav><details class="sin" hidden><summary class="chip">¿Eres alérgico a algo?</summary><div class="fila" role="group" aria-label="Alérgenos"></div><p role="status"></p></details><div class="carta"></div><p data-t="alergia"></p></div></section>
+<section class="z" id="carta"><div class="in"><h2 data-t="carta">La carta</h2><nav class="saltos" aria-label="Apartados de la carta"></nav><details class="sin" hidden><summary class="chip">¿Eres alérgico a algo?</summary><div class="fila" role="group" aria-label="Alérgenos"></div><p role="status"></p></details><div class="carta"></div><p data-t="alergia"></p></div></section>
 <section class="z c" id="mesa"><div class="in pide"><div><h2 data-t="pide">Pide tu mesa</h2><p data-t="pidetexto"></p><p data-t="cancela"></p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p></div>
  <div class="reserva"><div><h3>¿Cuántos sois?</h3><div class="gente"><button type="button" aria-label="Uno menos"><i data-i="menos"></i></button><output></output><button type="button" aria-label="Uno más"><i data-i="mas"></i></button></div></div>
  <div><h3>¿Qué día y a qué hora?</h3><div class="cuando"></div></div><div><h3>¿Dónde os ponemos?</h3><div class="fila zona" role="group" aria-label="Zona"></div></div>
@@ -50,8 +63,16 @@ if (M) {
   $$('.menu p')[1].textContent += ' Pregúntanos por los alérgenos.'
   $('.menu .hoja').append(...Object.entries(M.platos).map(([t, l]) => { const d = crea('div'), u = crea('ul'); u.append(...l.map(p => crea('li', p))); d.append(crea('h3', t), u); return d }))
 } else { $('#menu').hidden = true; }
-$('.estrella').hidden = !DATOS.destacados.length
-$('.estrella').append(...DATOS.destacados.map(([n, p, f]) => { const d = crea('div'), i = new Image(), t = crea('p'); if (f) i.src = f; i.onerror = () => i.remove(); i.alt = n; i.loading = 'lazy'; t.append(crea('span', n), crea('span', euros(p))); d.append(...(f ? [i] : []), t); return d }))
+// En la portada, lo que más se pide; si no se ha marcado nada, lo primero de la carta. Y el menú del día, si hay
+alPintar.push(() => {
+  const caja = $('.pide-mas'), [ap, l0] = Object.entries(DATOS.carta)[0] || ['', []], l = DATOS.destacados.length ? DATOS.destacados : l0.slice(0, 4).map(x => [x[0], x[2]])
+  const fila = (n, p, a) => { const e = crea('a'); e.href = a; e.append(crea('span', n, 'pl'), crea('span', euros(p), 'pv')); return e }
+  $$('a', caja).forEach(e => e.remove())
+  $('h2', caja).textContent = DATOS.destacados.length ? 'Lo que más se pide' : ap; $('h2', caja).hidden = !l.length || $('#carta').hidden
+  if (!$('#carta').hidden) caja.append(...l.map(([n, p, f]) => { const e = fila(n, p, '#carta'); if (f) { const i = new Image(); i.onerror = () => i.remove(); i.src = f; i.alt = ''; e.prepend(i) } return e }))
+  if (M && !$('#menu').hidden) { const e = fila(DATOS.textos.menu || 'Menú del día', M.precio, '#menu'); e.className = 'del-dia'; if (M.dias) $('.pl', e).append(crea('small', M.dias)); caja.append(e) }
+  $('.para').hidden = $('#mesa').hidden
+})
 const dice = al => al === '-' ? 'Sin ninguno de los 14 alérgenos' : al ? 'Lleva ' + [...al].map(k => ALERGENOS[k].toLowerCase()).join(', ') : 'Alérgenos: pregúntanos'
 const MARCAS = {g: 'Sin gluten', l: 'Sin lactosa', v: 'Vegetariano'}
 $('.carta').append(...Object.entries(DATOS.carta).map(([t, l]) => {
@@ -77,8 +98,9 @@ $('.sin .fila').append(...hay.map(k => {
 }))
 $('.saltos').append(...$$('.carta h3').map(h => { const b = crea('button', h.textContent, 'chip'); b.onclick = () => h.scrollIntoView(); return b }))
 let gente = 2, zona = DATOS.zonas[0]
-const [menos, mas] = $$('.gente button'), cuenta = () => { $('.gente output').textContent = gente === 1 ? '1 persona' : `${gente} personas` }
-menos.onclick = () => { gente = Math.max(1, gente - 1); cuenta() }; mas.onclick = () => { gente = Math.min(DATOS.maximo, gente + 1); cuenta() }; cuenta()
+// El número de personas sale en la portada y en la reserva: es el mismo
+const cuenta = () => $$('.gente output').forEach(o => o.textContent = gente === 1 ? '1 persona' : `${gente} personas`)
+$$('.gente').forEach(g => { const [menos, mas] = $$('button', g); menos.onclick = () => { gente = Math.max(1, gente - 1); cuenta() }; mas.onclick = () => { gente = Math.min(DATOS.maximo, gente + 1); cuenta() } }); cuenta()
 elige($('.zona'), DATOS.zonas.map(z => [z, z]), zona, z => zona = z); $('.zona').parentElement.hidden = DATOS.zonas.length < 2
 const cuando = citas($('.cuando'), 60)
 $('#ok').onclick = () => {

@@ -57,6 +57,7 @@ const aplica = () => {
   $$('[data-d]').forEach(n => n.textContent = DATOS[n.dataset.d])
   $$('[data-t]').forEach(n => { if (DATOS.textos?.[n.dataset.t] !== undefined) n.textContent = DATOS.textos[n.dataset.t] })
   document.documentElement.dataset.forma = DATOS.forma || 'tecla'
+  document.documentElement.dataset.tipo = DATOS.tipo || ID
   document.documentElement.dataset.luz = sobre(DATOS.p) === '#ffffff' ? 'noche' : 'dia'
   $('meta[name=theme-color]').content = DATOS.p
   document.title = tituloDe(DATOS)
@@ -143,15 +144,20 @@ const manda = (lineas, fecha) => {
   else avisa('Llámanos y te lo apuntamos', telefono() || 'Pásate por aquí y lo vemos.', false, fecha)
 }
 
-// Días y horas según el horario de la tienda. Devuelve lo elegido: {texto, fecha}
+// Minutos del día en que se puede reservar, según el horario y la antelación que pide el dueño
+const horasDe = (f, antes) => {
+  const [cada, espera] = DATOS.citas || [30, 1, 15], pronto = Date.now() + Math.max(.5, espera) * 36e5
+  return elDia(DATOS, f).tramos.flatMap(([a, b]) => { const i = minutos(a), z = minutos(b), fin = z > i ? z : z + 1440, l = []; for (let m = i; m <= fin - antes && m < 1440; m += cada) l.push(m); return l }).filter(m => { const d = new Date(f); d.setHours(0, m); return d > pronto })
+}
+const enHora = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, 0)}`
+// Días y horas según el horario de la tienda. Devuelve lo elegido: {texto, fecha}; con .pon(fecha) se elige desde fuera
 const citas = (caja, antes = 45) => {
-  const [cada, espera, dias] = DATOS.citas || [30, 1, 15], pronto = () => Date.now() + Math.max(.5, espera) * 36e5
-  let dia, sel, rejilla, puesta = ''
-  const horasDe = f => elDia(DATOS, f).tramos.flatMap(([a, b]) => { const i = minutos(a), z = minutos(b), fin = z > i ? z : z + 1440, l = []; for (let m = i; m <= fin - antes && m < 1440; m += cada) l.push(m); return l }).filter(m => { const d = new Date(f); d.setHours(0, m); return d > pronto() })
+  const [, , dias] = DATOS.citas || [30, 1, 15]
+  let dia, sel, rejilla, tiraDias, lista = [], puesta = ''
   const pintaHoras = () => {
     sel = null
-    const horas = horasDe(dia)
-    elige(rejilla, horas.map(m => [m, `${Math.floor(m / 60)}:${String(m % 60).padStart(2, 0)}`]), null, m => { sel = new Date(dia); sel.setHours(Math.floor(m / 60), m % 60) })
+    const horas = horasDe(dia, antes)
+    elige(rejilla, horas.map(m => [m, enHora(m)]), null, m => { sel = new Date(dia); sel.setHours(Math.floor(m / 60), m % 60) })
   }
   const pinta = () => {
     const firma = JSON.stringify([DATOS.tramos, DATOS.cerrado, DATOS.festivos, DATOS.visperas, DATOS.especiales, DATOS.citas])
@@ -159,7 +165,8 @@ const citas = (caja, antes = 45) => {
     puesta = firma
     const tira = crea('div', '', 'fila dias'), hoy = new Date(), l = []
     rejilla = crea('div', '', 'fila horas')
-    for (let i = 0; l.length < 21 && i <= dias; i++) { const d = suma(hoy, i); if (horasDe(d).length) l.push(d) }
+    for (let i = 0; l.length < 21 && i <= dias; i++) { const d = suma(hoy, i); if (horasDe(d, antes).length) l.push(d) }
+    tiraDias = tira; lista = l
     tira.setAttribute('role', 'group'); tira.setAttribute('aria-label', 'Día'); rejilla.setAttribute('role', 'group'); rejilla.setAttribute('aria-label', 'Hora')
     tira.append(...l.map((d, i) => {
       const b = crea('button', '', 'chip')
@@ -173,7 +180,14 @@ const citas = (caja, antes = 45) => {
     if (dia) pintaHoras()
   }
   alPintar.push(pinta)
-  return () => sel && {fecha: sel, texto: `${sel.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'})}, a las ${sel.toLocaleTimeString('es-ES', {hour: 'numeric', minute: '2-digit'})}`}
+  const pon = f => {
+    const i = lista.findIndex(d => diaDe(d) === diaDe(f)), b = tiraDias?.children[i]
+    if (!b) return
+    b.click(); b.scrollIntoView({block: 'nearest', inline: 'center'})
+    const h = [...rejilla.children].find(x => x.textContent === enHora(f.getHours() * 60 + f.getMinutes()))
+    h?.click(); if (h) rejilla.scrollTop = h.offsetTop - rejilla.offsetTop - 60
+  }
+  return Object.assign(() => sel && {fecha: sel, texto: `${sel.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'})}, a las ${sel.toLocaleTimeString('es-ES', {hour: 'numeric', minute: '2-digit'})}`}, {pon})
 }
 
 // Foto de portada. Sin foto, o si no carga, sale un dibujo del oficio con los colores del negocio.

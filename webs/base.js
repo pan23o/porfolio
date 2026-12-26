@@ -60,7 +60,7 @@ const TENEMOS = {tarjeta: ['Se paga con tarjeta', 'tarjeta'], bizum: ['Se paga c
 const SECCIONES = {
   restaurante: {menu: 'Menú del día', carta: 'Carta', mesa: 'Pedir mesa', galeria: 'Fotos', regalo: 'Vales regalo', dudas: 'Preguntas', donde: 'Dónde estamos'},
   barberia: {precios: 'Precios', cita: 'Pedir cita', galeria: 'Fotos', regalo: 'Vales regalo', dudas: 'Preguntas', donde: 'Dónde estamos'},
-  gimnasio: {precios: 'Precios', clases: 'Clases', galeria: 'Fotos', regalo: 'Vales regalo', dudas: 'Preguntas', donde: 'Dónde estamos'}
+  gimnasio: {clases: 'Clases', precios: 'Precios', galeria: 'Fotos', regalo: 'Vales regalo', dudas: 'Preguntas', donde: 'Dónde estamos'}
 }
 
 // Qué se puede cambiar y cómo se comprueba. Lo usa el servidor antes de guardar y la web antes de abrir un enlace ajeno.

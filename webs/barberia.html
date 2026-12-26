@@ -6,16 +6,42 @@
 <link rel="icon" href="../img/icono.svg">
 <link rel="stylesheet" href="motor.css">
 <style>
-.precios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:28px}.precios button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;height:100%;min-height:96px;padding:18px 20px;border-radius:var(--rg);background:var(--hoja);box-shadow:0 0 0 1px var(--raya),0 var(--canto) 0 var(--raya);text-align:left;transition:translate .1s,box-shadow .1s}.precios button:active{translate:0 max(2px,calc(var(--canto) - 1px));box-shadow:0 0 0 1px var(--raya)}.precios b{font:var(--fw) 1.45rem/1.15 var(--ft)}.precios em{grid-row:span 2;font:var(--fw) 2.3rem/1 var(--ft);color:var(--cs)}.precios small{font-size:16px;line-height:1.35}.precios [aria-pressed=true]{box-shadow:0 0 0 4px var(--c)}
+/* El cartel de la barbería: letra enorme, líneas y nada de tarjetas */
+.entrada{background:var(--c);color:var(--s)}
+.entrada .dentro{max-width:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;padding:0;align-items:stretch}
+.entrada .dentro>div:first-child{align-content:center;gap:22px;padding:clamp(22px,4vw,60px) clamp(18px,4vw,64px) clamp(28px,4vw,60px)}
+.entrada h1{font-size:calc(clamp(4.4rem,12.5vw,12rem)*var(--n)*1.25);line-height:.95}
+.entrada .lema{font-size:clamp(1.15rem,1.5vw,1.35rem)}
+.donde-hoy{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:700}.donde-hoy a{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-underline-offset:4px}.donde-hoy .esta:before{background:currentColor;box-shadow:none}.donde-hoy .esta.no:before{background:none;border:3px solid}
+.foto{height:auto;min-height:clamp(260px,72svh,720px);border-radius:0;background:var(--c2)}.foto .portada{position:absolute;inset:0}.dibujo{position:absolute;inset:0;background:var(--c2);color:var(--c)}
+/* El poste: solo en barberías */
+.poste{display:none}[data-tipo=barberia] .poste{display:block;position:absolute;z-index:1;left:0;top:0;bottom:0;width:26px;background:repeating-linear-gradient(135deg,#c8202f 0 16px,#fff 16px 32px,#1f3b73 32px 48px,#fff 48px 64px) 0 0/100% 90.510px;animation:poste 5s linear infinite}@keyframes poste{to{background-position:0 90.510px}}
+[data-tipo=barberia] .dibujo{left:26px}
+/* Las próximas horas, en la portada */
+.huecos{display:grid;gap:10px;width:100%;max-width:620px}.huecos>p{font-weight:750;font-size:1.15rem}.huecos div{display:grid;grid-template-columns:5.6em repeat(3,minmax(0,1fr));gap:8px;align-items:center}.huecos div span{font-weight:700}.huecos button,.huecos a{min-height:58px;border-radius:var(--r);font:800 1.4rem/1 var(--fx);background:var(--s);color:var(--c);transition:translate .12s}.huecos button:active{translate:0 3px}.huecos a{display:inline-flex;align-items:center;width:fit-content;min-height:46px;background:none;color:inherit;font:700 1.08rem/1.2 var(--fx);text-underline-offset:5px}@media(hover:hover){.huecos button:hover{translate:0 -3px}}
+.cintas{justify-content:flex-start;gap:0 26px;padding:12px clamp(18px,4vw,64px);background:var(--s);color:var(--c)}.cintas p,.cintas p:first-child{padding:4px 0;background:none;color:inherit}
+.tenemos{justify-content:flex-start;gap:6px 30px;padding:22px 18px 0}.tenemos li{padding:0;background:none}
+/* Los precios, como en la pared: nombre, puntos y precio */
+#precios h2,#cita h2{font-size:clamp(3.2rem,8vw,6.600rem)}
+.precios{columns:2;column-gap:clamp(30px,6vw,90px);margin-top:26px}.precios li{break-inside:avoid}.precios button{display:grid;grid-template-columns:auto minmax(18px,1fr) auto;align-items:baseline;gap:0 10px;width:100%;min-height:86px;padding:14px 0 12px;text-align:left;border-bottom:2px solid var(--raya)}.precios b{font:var(--fw) clamp(1.65rem,2.5vw,2.2rem)/1.05 var(--ft)}.precios i{height:4px;background:radial-gradient(circle,currentColor 1.600px,#0000 2px) 0 0/10px 4px;opacity:.45}.precios em{font:var(--fw) clamp(2.1rem,3.2vw,2.9rem)/1 var(--ft);color:var(--ct);font-style:normal}.precios small{grid-column:1/-1;font-size:16px;line-height:1.35;margin-top:5px}
+.precios [aria-pressed=true] b{color:var(--ct)}.precios [aria-pressed=true]{border-color:var(--c);box-shadow:0 4px 0 var(--c)}
+.cuenta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:26px;padding:14px 16px 14px 22px;background:var(--c);color:var(--s);border-radius:var(--r);font-weight:700}.cuenta strong{font:var(--fw) 2.2rem/1 var(--ft);margin-left:14px;white-space:nowrap}.cuenta .b{--k:var(--s);color:var(--c);margin:0}
+/* La cita, sin caja dentro de caja */
+#cita .pide{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+#donde .calle{font:var(--fw) clamp(1.7rem,3.4vw,2.900rem)/1.08 var(--ft)}#donde .lazos{gap:0}#donde .lazos a{background:none;color:inherit;border-radius:0;padding-inline:0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,#0000)}#donde .lazos .ic{color:inherit}
+.dudas{gap:0}.dudas details{background:none;border-radius:0;border-bottom:2px solid var(--raya)}.dudas summary{padding-inline:0}.dudas p{padding-inline:0}
+@media(max-width:820px){.entrada .dentro{grid-template-columns:minmax(0,1fr)}.entrada .dentro .foto{order:0;height:300px;min-height:0}.entrada h1{font-size:calc(min(27vw,9rem)*var(--n)*1.1)}.precios{columns:1}#cita .pide{grid-template-columns:minmax(0,1fr)}
+.dock{inset:auto 0 0;max-width:none;padding:0 6px max(4px,env(safe-area-inset-bottom));border-radius:0;gap:0}.dock a{min-height:62px;border-radius:0;font-size:14.5px}.dock .si{margin-top:-10px;border-radius:var(--r) var(--r) 0 0}}
+@media(max-width:380px){.huecos div{grid-template-columns:repeat(3,minmax(0,1fr))}.huecos div span{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header class="cab"><div class="logo"></div><span class="esta"></span><nav><a href="#precios"><i data-i="precio"></i><span data-t="precios"></span></a><a href="#galeria"><i data-i="fotos"></i><span data-t="galeria"></span></a><a class="b" href="#cita"><i data-i="cita"></i><span data-corto="Cita" data-t="cita"></span></a><a href="#regalo"><i data-i="regalo"></i><span data-corto="Regalo" data-t="regalo"></span></a><a href="#donde"><i data-i="mapa"></i><span data-corto="Llegar" data-t="donde"></span></a></nav></header>
 <div class="guirnalda" aria-hidden="true" hidden></div>
 <main>
-<section class="entrada"><div class="cintas" role="status" hidden></div><div class="dentro"><div><p class="esta isla"></p><h1 data-d="nombre"></h1><p class="lema" data-d="lema"></p><div class="fila"><a class="b" href="#cita"><i data-i="cita"></i><span data-t="cita"></span></a><a class="b dos" href="#precios"><i data-i="precio"></i><span data-t="verprecios"></span></a></div><div class="dato-r"><span><i data-i="mapa"></i><span data-d="direccion"></span></span></div></div><div class="foto"><img class="portada" alt="" hidden></div></div></section>
+<section class="entrada"><div class="cintas" role="status" hidden></div><div class="dentro"><div><h1 data-d="nombre"></h1><p class="lema" data-d="lema"></p><div class="huecos"></div><p class="donde-hoy"><a href="#donde"><span class="esta"></span></a><a href="#donde"><i data-i="mapa"></i><span data-d="direccion"></span></a></p></div><div class="foto"><i class="poste" aria-hidden="true"></i><img class="portada" alt="" hidden></div></div></section>
 <ul class="tenemos" aria-label="Lo que tenemos" hidden></ul>
-<section class="z" id="precios"><div class="in"><h2 data-t="precios">Precios</h2><ul class="precios"></ul></div></section>
+<section class="z" id="precios"><div class="in"><h2 data-t="precios">Precios</h2><ul class="precios"></ul><p class="cuenta" role="status"><span><span class="cu-t"></span><strong></strong></span><a class="b" href="#cita">Elegir hora</a></p></div></section>
 <section class="z c" id="cita"><div class="in pide"><div><h2 data-t="pide">Pide tu cita</h2><p data-t="pidetexto"></p><p data-t="cancela"></p><p><a class="llama" data-antes="¿Prefieres llamar? "></a></p></div>
  <div class="reserva"><div><h3>¿Qué quieres? Puedes elegir varias</h3><div class="fila que" role="group" aria-label="Servicios"></div></div><div><h3>¿Con quién?</h3><div class="fila quien" role="group" aria-label="Con quién"></div></div>
  <div><h3>¿Qué día y a qué hora?</h3><div class="cuando"></div></div><label class="dato">Tu nombre<input id="nombre" autocomplete="name" maxlength="60"></label>
@@ -41,11 +67,12 @@ const marca = () => {
   $$('.que button').forEach((b, i) => b.setAttribute('aria-pressed', puestos.has(i))); $$('.precios button').forEach((b, i) => b.setAttribute('aria-pressed', puestos.has(i)))
   $('.resumen span').textContent = l.length ? `${l.map(x => x[0]).join(' + ')}. Unos ${minutos} minutos.` : 'Elige al menos una cosa.'
   $('.resumen strong').textContent = l.length ? euros(total) : ''
+  $('.cu-t').textContent = l.length ? l.map(x => x[0]).join(' + ') : 'Toca lo que te quieras hacer'; $('.cuenta strong').textContent = l.length ? euros(total) : ''
 }
 $('.precios').append(...S.map(([n, d, m, p], i) => {
   const li = crea('li'), b = crea('button')
-  b.append(crea('b', n), crea('em', euros(p)), crea('small', [d, `${m} min`].filter(Boolean).join('. '))); b.setAttribute('aria-label', `Pedir cita para ${n}, ${euros(p)}`)
-  b.onclick = () => { puestos.clear(); puestos.add(i); marca(); $('#cita').scrollIntoView() }
+  b.append(crea('b', n), crea('i'), crea('em', euros(p)), crea('small', [d, `${m} min`].filter(Boolean).join('. '))); b.setAttribute('aria-label', `${n}, ${euros(p)}`)
+  b.onclick = () => { puestos.has(i) ? puestos.delete(i) : puestos.add(i); marca() }
   li.append(b)
   return li
 }))
@@ -54,6 +81,19 @@ marca()
 elige($('.quien'), [IGUAL, ...DATOS.equipo].map(k => [k, k]), quien, v => quien = v)
 $('.quien').parentElement.hidden = DATOS.equipo.length < 2
 const cuando = citas($('.cuando'), 30)
+// En la portada, las primeras horas de los dos próximos días que se abre
+alPintar.push(() => {
+  const caja = $('.huecos'), hoy = new Date(), l = []
+  for (let i = 0; i <= (DATOS.citas?.[2] ?? 15) && l.length < 2; i++) { const d = suma(hoy, i), h = horasDe(d, 30).slice(0, 3); if (h.length) l.push([i, d, h]) }
+  caja.hidden = !l.length || !!$('#cita').hidden
+  $('.cuenta').hidden = $('#cita').hidden
+  const mas = crea('a', 'Ver más horas'); mas.href = '#cita'
+  caja.replaceChildren(crea('p', 'Pide una de las próximas horas'), ...l.map(([i, d, h]) => {
+    const f = crea('div'), dia = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : d.toLocaleDateString('es-ES', {weekday: 'long'}).replace(/^./, x => x.toUpperCase())
+    f.append(crea('span', dia), ...h.map(m => { const b = crea('button', enHora(m)); b.setAttribute('aria-label', `${dia} a las ${enHora(m)}`); b.onclick = () => { const x = new Date(d); x.setHours(0, m, 0, 0); cuando.pon(x); $('#cita').scrollIntoView() }; return b }))
+    return f
+  }), mas)
+})
 $('#ok').onclick = () => {
   const c = cuando(), n = $('#nombre').value.trim(), {l, total} = suma3()
   $('.falta').textContent = !l.length ? 'Elige qué quieres.' : !c ? 'Elige la hora.' : !n ? 'Escribe tu nombre.' : ''

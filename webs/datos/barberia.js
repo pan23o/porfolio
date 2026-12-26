@@ -18,7 +18,7 @@ const DATOS = {
   // Adornos y felicitación por épocas: cuál, desde, hasta (mes-día) y qué dice
   epocas: [['navidad', '12-01', '01-06', 'Felices fiestas'], ['amor', '02-07', '02-14', 'Feliz San Valentín'], ['halloween', '10-24', '10-31', 'Feliz Halloween']],
   cartel: ['', ''], // aviso arriba del todo, y hasta qué día sale
-  forma: 'tecla', tenemos: ['tarjeta', 'bizum', 'acceso', 'aire', 'ninos'], vales: [10, 20, 30, 50], orden: [], ocultas: [],
+  forma: 'recta', tenemos: ['tarjeta', 'bizum', 'acceso', 'aire', 'ninos'], vales: [10, 20, 30, 50], orden: [], ocultas: [],
   dudas: [['¿Puedo ir sin cita?', 'Sí, si hay hueco. Con cita no esperas.'], ['¿Y si llego tarde?', 'Avísanos por WhatsApp. Si podemos te esperamos, y si no te damos otra hora.'], ['¿Cómo se paga?', 'En el local, en efectivo, con tarjeta o por Bizum.']],
   citas: [30, 1, 30], // una hora cada 30 minutos, con 1 hora de antelación y hasta 30 días vista
   portada: FOTO + 'barber-cutting_O6KYUCUFY4.jpg',
