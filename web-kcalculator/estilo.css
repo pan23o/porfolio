@@ -1,6 +1,6 @@
 @font-face{font-family:Titulo;src:url(letras/titulo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Texto;src:url(letras/texto.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{--sol:#ffd93b;--tinta:#17141c;--tomate:#d9341f;--lechuga:#17573a;--cielo:#a8d9f2;--loza:#fffdf6;--lado:clamp(18px,5vw,84px)}
+:root{--sol:#ffd93b;--tinta:#17141c;--tomate:#d9341f;--lechuga:#17573a;--cielo:#a8d9f2;--loza:#fffdf6;--mar:#0b1a4a;--lado:clamp(18px,5vw,84px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--tinta);color:var(--tinta);font:18px/1.5 Texto,"Segoe UI",sans-serif;overflow-x:clip}
@@ -132,6 +132,22 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .llama{justify-self:end;width:min(100%,440px)}.llama img{display:block;width:100%;height:auto}
 .racha h2{color:var(--sol);font-size:clamp(2.6rem,6.4vw,6.2rem)}.racha h2 span{display:block}
 
+/* los entrenos que llegan de Tiburón */
+.sudor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px clamp(30px,6vw,100px);align-items:center;background:var(--mar);color:#fff}
+.semana ol{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,1vw,14px);height:clamp(240px,40svh,360px)}
+.semana li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-weight:750}
+.semana li b{font:400 clamp(1rem,1.7vw,1.55rem)/1 Titulo;opacity:0;transition:opacity .25s}
+.semana li i{position:relative;width:100%;height:calc(var(--k)*76%);background:var(--sol);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.semana li.ya i{transform:none}.semana li.ya b{opacity:1}
+.semana li:before{content:"Hevy";position:absolute;z-index:1;inset:auto 0 calc(1.5em + 6px);height:calc(var(--k)*76%);display:grid;place-items:center;border:3px dashed #ff8a75;color:#fff;background:#d9341fe6;opacity:0;pointer-events:none}
+.semana li.doble:before{animation:doble 1.5s both}
+@keyframes doble{0%{opacity:0;translate:0 -130%}25%,55%{opacity:1;translate:0 0;rotate:0deg}to{opacity:0;translate:60% 40%;rotate:24deg}}
+.agua{position:relative;clip-path:inset(-50px 0 0);height:34px;border-top:6px solid #6f9aff;background:linear-gradient(#2b4bd6,#0b1a4a)}
+.agua svg{position:absolute;left:0;bottom:100%;width:46px;fill:#a9c1ff;transform:translate(-60px,6px)}
+.semana p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:14px;min-height:5.2em;align-content:flex-start}
+.semana p b{font:400 clamp(1.9rem,3.4vw,3.2rem)/1 Titulo;color:var(--sol);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.semana p span{flex:1 1 15em;font-weight:600}
+
 .acierto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(30px,6vw,100px);align-items:center;background:var(--lechuga);color:#fff}
 .acierto .menu button[aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
 .cien{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.8vw,10px)}
@@ -159,7 +175,7 @@ footer{padding:26px var(--lado);background:var(--tinta);color:#d5cfdd;font-size:
  .portada{grid-template-columns:1fr;padding-block:84px 70px;gap:34px}
  .dicho{display:contents}.portada h1{order:1}.frase{order:2;margin:-14px 0 0}.mesa{order:3;width:min(100%,560px)}.portada .menu{order:4;margin-top:20px}.gramos{order:5;margin:0;max-width:none}
  .etiquetas b{font-size:13px;padding:4px 8px}.total{top:-3%;padding:8px 12px}
- .movil,.caja,.peso,.racha,.acierto{grid-template-columns:minmax(0,1fr)}
+ .movil,.caja,.peso,.racha,.sudor,.acierto{grid-template-columns:minmax(0,1fr)}
  .movil .cuenta,.llama{justify-self:start}.telefono{height:760px;max-width:400px;justify-self:center}
  .caja .ticket{grid-column:auto;grid-row:auto;width:min(100%,340px);justify-self:center}.papel ol{min-height:0}
  .linea{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}.cinta{padding-right:0}

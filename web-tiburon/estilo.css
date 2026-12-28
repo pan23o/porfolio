@@ -81,6 +81,13 @@ section:not(.mar){padding:clamp(90px,14vh,170px) var(--lado)}
 .telefono:has(iframe){place-items:start}
 .telefono iframe{width:calc(100%/var(--z,1));height:calc(100%/var(--z,1));transform:scale(var(--z,1));transform-origin:0 0;border:0;border-radius:30px}
 
+/* los temas de la app, cada uno con su fondo y su color */
+.app{grid-template-rows:auto auto}.app .cuenta{align-self:end}.telefono{grid-column:2;grid-row:1/3}.temas{align-self:start}
+.temas p{font-size:1.15rem}.temas b{font-weight:850;font-stretch:115%}
+#temas{display:grid;grid-template-columns:repeat(8,minmax(0,54px));gap:8px;margin-top:14px}
+#temas button{height:54px;padding:0;border:2px solid #4a62b8;background:linear-gradient(115deg,var(--f) 50%,var(--c) 0);cursor:pointer}
+#temas button:hover{border-color:#a9c1ff}#temas button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #fff}
+
 /* KCALculator, con su amarillo y un borde a mordiscos */
 .kcal.kcal{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:100svh}
 .aqui,.alli{padding:clamp(56px,8vh,90px) var(--lado) 37svh}
@@ -144,6 +151,7 @@ footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{mar
 
 @media(max-width:900px){
  .app,.musculos,.dudas,.kcal.kcal{grid-template-columns:minmax(0,1fr)}
+ .telefono,.temas{grid-column:auto;grid-row:auto}.temas{margin-top:-26px}#temas{gap:6px}#temas button{height:48px}
  .telefono{justify-self:center;height:min(760px,82svh)}
  .musculos .cuenta{order:-1}
  .monton li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;height:min(76svh,640px);padding:30px 22px 0;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}

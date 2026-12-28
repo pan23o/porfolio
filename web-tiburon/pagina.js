@@ -165,7 +165,11 @@ let marco,pant=0;
 const cabe=()=>{const t=$('telefono');t.style.setProperty('--z',Math.min(1,t.clientWidth/340))};cabe();addEventListener('resize',cabe);
 // el resumen del año no tiene dirección propia: se abre desde dentro de la app
 const va=k=>{const w=marco.contentWindow;if(k==='resumen'){w.irDemo('historial');w.eval('A.resumen()')}else w.irDemo(k)};
-function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(k==='resumen'?'historial':k);if(k==='resumen')marco.onload=()=>va(k);marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
+const TEMAS=[['tiburon','Tiburón','#000','#2b4bd6'],['negro','Negro','#000','#fff'],['grafito','Grafito','#17181a','#c9ced6'],['blanco','Blanco','#fff','#000'],['kcal','KCAL','#000','#ffda3a'],['orilla','Orilla','#fff','#0b1a4a'],['sangre','Sangre','#000','#d92736'],['selva','Selva','#000','#3ddc84']];let tema=0;
+const viste=()=>marco.contentWindow.eval(`A.tema('${TEMAS[tema][0]}')`);
+grupo($('temas'),TEMAS.map(()=>''),i=>{tema=i;$('tema').textContent=TEMAS[i][1];if(marco)try{viste()}catch{}});
+[...$('temas').children].forEach((b,i)=>{b.setAttribute('aria-label',TEMAS[i][1]);b.title=TEMAS[i][1];b.style.setProperty('--f',TEMAS[i][2]);b.style.setProperty('--c',TEMAS[i][3])});
+function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(k==='resumen'?'historial':k);marco.onload=()=>{if(tema)viste();if(k==='resumen')va(k)};marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
 const observa=new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();abre()}},{rootMargin:'400px'});observa.observe($('telefono'));
 grupo($('saltos'),PANTALLAS.map(p=>p[1]),i=>{pant=i;$('pista').textContent=PANTALLAS[i][2];
  if(!marco){observa.disconnect();abre()}else try{va(PANTALLAS[i][0])}catch{abre()}
@@ -199,8 +203,8 @@ grupo($('ejercicios'),EJ.map(e=>e[0]),trabaja);trabaja(0);
 fetch('https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json').then(r=>r.json()).then(({latest:v})=>{
  if(!/^https:\/\/raw\.githubusercontent\.com\/pan23o\/porfolio\/[\w./-]+\.apk$/.test(v.url))return;
  const b=$('bajar');b.href=v.url;b.hidden=false;$('titular').textContent='Llévatela al móvil.';
- $('version').textContent=`Versión ${v.label}, ${nf(Math.round(v.size/1e5)/10)} MB. Para Android 9 o posterior.`+(parseFloat(v.label)<1.4?' El resumen del año llega con la 1.4.':'')}).catch(()=>{});
+ $('version').textContent=`Versión ${v.label}, ${nf(Math.round(v.size/1e5)/10)} MB. Para Android 9 o posterior.`}).catch(()=>{});
 
 /* lo demás que se toca suena a burbujas */
-document.addEventListener('click',e=>{if(e.target.closest('.saltos button,summary,a.boton'))burbuja()});
+document.addEventListener('click',e=>{if(e.target.closest('.saltos button,#temas button,summary,a.boton'))burbuja()});
 document.addEventListener('input',e=>{const r=e.target;if(r.type==='range'&&Son.cada('mando',60))burbuja(300+600*(r.value-r.min)/(r.max-r.min))});

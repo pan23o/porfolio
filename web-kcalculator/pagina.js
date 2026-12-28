@@ -143,3 +143,19 @@ document.fonts.ready.then(()=>{pesa();sirve(0,true)});
    if(Math.abs(meta-va)>.0004)requestAnimationFrame(paso);else corre=false};
   addEventListener('scroll',mira,{passive:true});addEventListener('resize',mira);mira()}}
 document.addEventListener('click',e=>{if(e.target.closest('summary,a.boton'))pop(330)});
+
+/* la semana de Tiburón: la aleta cruza y deja cada entreno en su día */
+{const DIAS=[['L','lunes',320],['M','martes',285],['X','miércoles',0],['J','jueves',360],['V','viernes',0],['S','sábado',449],['D','domingo',0]],ol=$('semana'),al=$('aleta');
+ ol.innerHTML=DIAS.map(d=>`<li style="--k:${d[2]/449}">${d[2]?`<b>${d[2]}</b><i></i>`:''}<span class="dia" title="${d[1]}">${d[0]}</span></li>`).join('');
+ const li=[...ol.children],T=[];let va=0;const dice=(t,k)=>{$('cuentame').textContent=t;$('gastado').textContent=miles(k)+' kcal'},suma=()=>DIAS.reduce((s,d,i)=>s+(li[i].classList.contains('ya')?d[2]:0),0),luego=(f,ms)=>T.push(setTimeout(f,quieto?0:ms));
+ const para=()=>{T.splice(0).forEach(clearTimeout);cancelAnimationFrame(va);li.forEach(l=>l.classList.remove('doble'))};
+ function trae(f){para();li.forEach(l=>l.classList.remove('ya'));dice('Llegan de Tiburón…',0);const an=ol.clientWidth,t0=performance.now(),dur=quieto?1:1900;let hechos=0;
+  const paso=t=>{const e=Math.min(1,(t-t0)/dur),x=-60+(an+80)*e;al.style.transform=`translate(${x}px,${6+Math.sin(t/110)*3}px)`;
+   while(hechos<7&&x>an*(hechos+.5)/7-23){if(DIAS[hechos][2]){li[hechos].classList.add('ya');$('gastado').textContent=miles(suma())+' kcal';if(f)pop(330+hechos*70)}hechos++}
+   if(e<1)va=requestAnimationFrame(paso);else dice('Cuatro entrenos, cada uno en su día.',suma())};va=requestAnimationFrame(paso)}
+ const listo=()=>{para();li.forEach((l,i)=>l.classList.toggle('ya',!!DIAS[i][2]))};
+ $('hazlo').onclick=e=>{const h=e.target.dataset.h;if(!h)return;
+  if(h==='trae')return trae(true);listo();
+  if(h==='doble'){void ol.offsetWidth;li.forEach((l,i)=>DIAS[i][2]&&l.classList.add('doble'));dice('Hevy trae los mismos cuatro. No se suman dos veces: cuenta el de Tiburón.',suma());for(let i=0;i<4;i++)Son.tono(170,{hasta:90,dura:.12,vol:.25,en:.3+i*.03});luego(()=>Son.tono(520,{hasta:140,dura:.3,vol:.14,tipo:'triangle'}),850)}
+  else{li[1].classList.remove('ya');dice('Lo borras en Tiburón y aquí se quita también, aunque sea de otro día.',suma());Son.tono(420,{hasta:110,dura:.22,vol:.2,tipo:'triangle'})}};
+ dice('Pulsa y mira cómo llegan.',0);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();trae(false)}},{threshold:.6}).observe(ol)}
