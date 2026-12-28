@@ -12,13 +12,15 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 1.7)
+## Qué hace (versión 1.8)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
 - Objetivos de peso corporal o de kilos, con la fecha estimada a tu ritmo. Series de la semana por músculo.
 - Marca la serie hecha desde el aviso, sin desbloquear, y recuerda entrenar los días que sueles ir (Android).
 - Cuenta opcional, la misma cuenta que en KCALculator, para tener los entrenos en varios móviles (Android). Las fotos no se suben. Sin cuenta, todo se queda en el móvil.
+- Ocho temas de color: Tiburón (negro y azul marino), Negro, Grafito, Blanco, KCAL (amarillo y negro, como KCALculator), Orilla, Sangre y Selva.
+- Tu foto y tu nombre arriba, con la racha.
 - Rutinas en carpetas y ocho programas hechos.
 - 230 ejercicios en español con pasos, error que evitar y mapa muscular; 224 con dibujo: un muñeco gris con el músculo que trabaja en rojo, casi todos animados. Y los que tú crees, con foto.
 - Historial con calendario, récords, 1RM estimado, gráficas, racha y series por músculo.
