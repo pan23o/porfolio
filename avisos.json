@@ -1,0 +1,17 @@
+{
+ "latest": {
+  "code": 102,
+  "label": "1.2",
+  "sha": "83a3b9759c6209a0cbc3dbbf3f3580b378f2a724c35d5a3aa6fa3352dc30d0ca",
+  "size": 3197529,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.2.apk",
+  "notes": [
+   "Todos los ejercicios tienen ya su dibujo",
+   "La app se actualiza desde dentro, con tu permiso",
+   "Cronómetro para planchas y series por tiempo",
+   "Botones en el aviso de descanso: −15 s, +15 s y saltar",
+   "Reparto muscular comparado con antes",
+   "Copia automática en la carpeta que elijas"
+  ]
+ }
+}
