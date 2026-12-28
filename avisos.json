@@ -1,15 +1,14 @@
 {
  "latest": {
-  "code": 108,
-  "label": "1.8",
-  "sha": "eeff75b55ac1926f1900f7e2d084b1d86971807868dbe1628e3425f5f9eacc80",
-  "size": 4352186,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.8.apk",
+  "code": 109,
+  "label": "1.9",
+  "sha": "b08deee6ffbe8cb9a11386b1b157954d59be98e148b81044cf15c2a836607c74",
+  "size": 4358054,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.9.apk",
   "notes": [
-   "Ocho temas de color, en Ajustes: Negro, Grafito, Blanco, KCAL y más",
-   "Tu foto y tu nombre arriba, con la racha",
-   "Botón para recuperar la contraseña",
-   "El recordatorio de entreno ya no tapa el aviso de versión nueva"
+   "Tu peso se comparte con KCALculator: lo apuntas en una y sale en las dos (con KCALculator 7.0)",
+   "Bienvenida para quien estrena la app: nombre, foto, días por semana y primera rutina",
+   "Desde Ajustes puedes conseguir KCALculator si aún no la tienes"
   ]
  }
 }
