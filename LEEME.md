@@ -12,7 +12,7 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 1.8)
+## Qué hace (versión 2.0)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
@@ -43,3 +43,10 @@ Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el múscu
 ## Novedades de la 1.9
 - Peso compartido con KCALculator, en los dos sentidos y sin pasar por la nube (hace falta KCALculator 7.0).
 - Bienvenida para quien estrena la app, con una página que presenta KCALculator (`capturas/bienvenida-0.png`, `capturas/bienvenida-3.png`).
+
+## Novedades de la 2.0
+- **Tu tiburón**: un tiburón 3D que nace cría y crece con los kilos, las series y los récords. Seis fases: cría, joven, cazador, gran blanco, bestia y megalodón. El tamaño no se pierde.
+- **Fuerza**: baja un poco cada día que se falla y sube al entrenar. Los días de descanso marcados no cuentan.
+- El aviso de fin de descanso dice qué toca, con kilos y repeticiones. Las pulseras y relojes que reflejan los avisos del móvil lo enseñan.
+- Comida y entreno: resumen semanal con KCALculator. No anunciar hasta que salga KCALculator 7.1.
+- Capturas: `capturas/fase0.png` a `fase5.png`. El 3D está en `app/index.html`.
