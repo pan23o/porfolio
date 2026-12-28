@@ -1,14 +1,17 @@
 {
  "latest": {
-  "code": 105,
-  "label": "1.5",
-  "sha": "b777c07d96637f69214c9567774c60d7183b5a7cc2fac6232d4820009f24fce6",
-  "size": 4326962,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.5.apk",
+  "code": 106,
+  "label": "1.6",
+  "sha": "5fa4a9af2ecbdb76a026b3f68bfda91705d0f7181bfddd514ce5c12f11a2045e",
+  "size": 4336990,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.6.apk",
   "notes": [
-   "Importa también las medidas de Hevy, con tu peso de cada día",
-   "Reconoce muchos más ejercicios de Hevy en español",
-   "Cuatro ejercicios nuevos con dibujo: press de apretón, rodillo de antebrazos, curl 21 y curl inverso en polea"
+   "Te dice qué peso y repeticiones tocan hoy en cada ejercicio",
+   "Avisa si te has estancado y qué probar",
+   "Objetivos de peso o de kilos, con la fecha a tu ritmo",
+   "Series de la semana por músculo",
+   "Marca la serie hecha desde el aviso, sin desbloquear",
+   "Recordatorio media hora antes los días que sueles entrenar"
   ]
  }
 }
