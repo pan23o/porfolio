@@ -39,3 +39,7 @@ No tiene: red social, vídeos de los ejercicios, versión para iPhone ni para re
 ## Datos
 Android 9 o posterior. APK de 4,3 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas y, si inicias sesión, para sincronizar. Sin cuenta, todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
 Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el músculo en rojo: **la web tiene que llevar visible «Exercise data by RepDB (repdb.co)» con enlace a https://repdb.co**. No se pueden usar como referencia para generar imágenes con IA ni ofrecer sueltos. El cuerpo es de react-native-body-highlighter (MIT).
+
+## Novedades de la 1.9
+- Peso compartido con KCALculator, en los dos sentidos y sin pasar por la nube (hace falta KCALculator 7.0).
+- Bienvenida para quien estrena la app, con una página que presenta KCALculator (`capturas/bienvenida-0.png`, `capturas/bienvenida-3.png`).
