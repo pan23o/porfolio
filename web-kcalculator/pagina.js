@@ -86,7 +86,11 @@ PLATOS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';
 $('disparo').onclick=()=>foto(true);
 
 /* la app real, solo cuando se acerca */
-function abre(){const f=document.createElement('iframe');f.src='app/';f.title='KCALculator con un día de ejemplo';$('telefono').replaceChildren(f)}
+const COLORES=[['KCAL','#1b1b20','#ffda3a','#fff'],['Tiburón','#0a1230','#2b4bd6','#fff'],['Negro','#000','#fff','#fff'],['Grafito','#222427','#c9ced6','#fff'],['Blanco','#fff','#000','#17141c'],['Orilla','#eef1fb','#0b1a4a','#0b1230'],['Sangre','#1d0b0d','#d92736','#fff'],['Selva','#0a1a12','#3ddc84','#fff']];let color=0;
+// en la app, el 0 es el amarillo de siempre y del 6 al 12 van los otros siete
+const viste=()=>$('telefono').querySelector('iframe')?.contentWindow.theme30?.(color?color+5:0);
+COLORES.forEach(([n,f,c,t],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',!i);b.style.cssText=`--f:${f};--c:${c};--t:${t}`;b.onclick=()=>{color=i;[...$('colores').children].forEach((q,j)=>q.setAttribute('aria-pressed',j===i));viste();pop(330+i*40);isla(`Tema ${n}`,2000)};$('colores').append(b)});
+function abre(){const f=document.createElement('iframe');f.src='app/';f.onload=viste;f.title='KCALculator con un día de ejemplo';$('telefono').replaceChildren(f)}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();abre()}},{rootMargin:'500px'}).observe($('telefono'));
 $('reinicia').onclick=()=>{pop();abre();isla('Día de ejemplo recién puesto')};
 
@@ -156,6 +160,6 @@ document.addEventListener('click',e=>{if(e.target.closest('summary,a.boton'))pop
  const listo=()=>{para();li.forEach((l,i)=>l.classList.toggle('ya',!!DIAS[i][2]))};
  $('hazlo').onclick=e=>{const h=e.target.dataset.h;if(!h)return;
   if(h==='trae')return trae(true);listo();
-  if(h==='doble'){void ol.offsetWidth;li.forEach((l,i)=>DIAS[i][2]&&l.classList.add('doble'));dice('Hevy trae los mismos cuatro. No se suman dos veces: cuenta el de Tiburón.',suma());for(let i=0;i<4;i++)Son.tono(170,{hasta:90,dura:.12,vol:.25,en:.3+i*.03});luego(()=>Son.tono(520,{hasta:140,dura:.3,vol:.14,tipo:'triangle'}),850)}
+  if(h==='doble'){void ol.offsetWidth;li.forEach((l,i)=>DIAS[i][2]&&l.classList.add('doble'));dice('El reloj trae los mismos cuatro. No se suman dos veces: cuenta el de Tiburón.',suma());for(let i=0;i<4;i++)Son.tono(170,{hasta:90,dura:.12,vol:.25,en:.3+i*.03});luego(()=>Son.tono(520,{hasta:140,dura:.3,vol:.14,tipo:'triangle'}),850)}
   else{li[1].classList.remove('ya');dice('Lo borras en Tiburón y aquí se quita también, aunque sea de otro día.',suma());Son.tono(420,{hasta:110,dura:.22,vol:.2,tipo:'triangle'})}};
  dice('Pulsa y mira cómo llegan.',0);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();trae(false)}},{threshold:.6}).observe(ol)}
