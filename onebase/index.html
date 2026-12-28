@@ -221,7 +221,7 @@
 // Dentro del porfolio no se gastan pasos del historial: «atrás» vuelve a la estantería a la primera.
 if (self !== top) history.pushState = history.replaceState
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-o9fBMMuXRjj5oh8caH38VmxExa/4AmXltP9ssqnDBFY=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-RnfNCjJgU/Tyuuad+P619m3iSaWJ6cLyJ+bZMj3f69w='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-YrFm8D80+VXYRJjySLobwmwjNHO6caX8ieCErwEN3s8=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-RnfNCjJgU/Tyuuad+P619m3iSaWJ6cLyJ+bZMj3f69w='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style id="onebase-startup-css">
 body>main>.dashboard,body>main>.toolbar,body>main>.table,body>main>.hint,body>main>.footerNote,body>main>.onebase-home-panel,body>header>.controls{display:none!important}
 #onebaseBoot{display:none}
@@ -230,18 +230,31 @@ body[data-onebase-boot]{overflow:hidden!important;background:#080808!important}
 body[data-onebase-boot] #onebaseBoot{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 42%,#2b1d0d 0%,#100c09 30%,#080808 68%);color:#f5f5f5;z-index:2147483647;font:14px/1.5 system-ui,sans-serif;padding:24px}
 #onebaseBoot::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff05 0px,transparent 1px,transparent 5px),radial-gradient(ellipse at 50% 58%,#e8ae3b16,transparent 34%);pointer-events:none}
 .ob-boot-core{width:min(440px,92vw);display:grid;justify-items:center;gap:12px;position:relative}
-.ob-boot-emblem{position:relative;width:clamp(128px,38vw,210px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate;margin-bottom:8px}
-.ob-boot-emblem::before,.ob-boot-emblem::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.ob-boot-emblem::before{inset:0;border:1px solid #e8ae3b35;border-top-color:#f6cb73;border-right-color:#e8ae3b09;animation:obBootOrbit 3.2s linear infinite}
-.ob-boot-emblem::after{inset:12%;border:1px solid #e8ae3b26;border-bottom-color:#b9873b;animation:obBootOrbit 5s linear infinite reverse}
-.ob-boot-emblem img{width:85%;height:85%;mix-blend-mode:screen;filter:drop-shadow(0 0 16px #f4ba4470);animation:obBootGlow 2.7s ease-in-out infinite;object-fit:contain}
+.ob-boot-emblem{position:relative;width:clamp(180px,min(56vw,40vh),340px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate;margin-bottom:8px}
+.ob-boot-emblem svg{width:100%;height:100%;overflow:visible;fill:#e8ae3b;filter:drop-shadow(0 0 16px #f4ba4455)}
+.ob-boot-emblem path,.ob-boot-emblem g{transform-box:view-box;transform-origin:255px 262px}
+.ob-e-gorro{animation:obGorro .34s cubic-bezier(.2,1.5,.4,1) both,obSaluda .5s .62s cubic-bezier(.4,0,.3,1) both,obSaluda 2.4s 2.2s ease-in-out infinite}
+.ob-e-copa{animation:obCopa .3s .2s cubic-bezier(.2,1.6,.4,1) both}
+.ob-e-izq{animation:obIzq .36s .3s cubic-bezier(.2,.9,.3,1) both}.ob-e-der{animation:obDer .36s .3s cubic-bezier(.2,.9,.3,1) both}
+.ob-e-sube,.ob-e-baja{animation:obAguja .26s .46s cubic-bezier(.2,1.5,.4,1) both}
+.ob-boot-core strong i{display:inline-block;font-style:normal;animation:obLetra .3s calc(.34s + var(--n)*.035s) cubic-bezier(.2,.9,.3,1) both}
+.ob-boot-track,#onebaseBootMessage{animation:obAparece .3s 1.3s both}
+#onebaseBoot.sale{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 42%,#2b1d0d 0%,#100c09 30%,#080808 68%);z-index:2147483647;font:14px/1.5 system-ui,sans-serif;padding:24px;pointer-events:none;animation:obAbre .46s var(--falta,0s) cubic-bezier(.6,0,.8,.4) forwards}
+.sale .ob-boot-track,.sale #onebaseBootMessage{visibility:hidden}.sale .ob-boot-core{animation:obCrece .46s var(--falta,0s) cubic-bezier(.6,0,.8,.4) forwards}
+.sale .ob-boot-emblem *,.sale strong i{animation-delay:calc(var(--d,0s) - var(--pasa,0s))}
+.sale .ob-e-copa{--d:.2s}.sale .ob-e-izq,.sale .ob-e-der{--d:.3s}.sale .ob-e-sube,.sale .ob-e-baja{--d:.46s}.sale strong i{--d:calc(.34s + var(--n)*.035s)}.sale .ob-e-gorro{animation-delay:calc(0s - var(--pasa,0s)),calc(.62s - var(--pasa,0s)),99s}
+@property --ob-r{syntax:'<length>';inherits:false;initial-value:0px}
+.sale{-webkit-mask:radial-gradient(circle at 50% 42%,#0000 var(--ob-r),#000 calc(var(--ob-r) + 1px));mask:radial-gradient(circle at 50% 42%,#0000 var(--ob-r),#000 calc(var(--ob-r) + 1px))}
+@keyframes obGorro{from{transform:scale(0,.1)}}@keyframes obCopa{from{transform:translateY(20px) scale(1,0)}}@keyframes obIzq{from{transform:rotate(-80deg);opacity:0}}@keyframes obDer{from{transform:rotate(80deg);opacity:0}}@keyframes obAguja{from{transform:scale(1,0)}}
+@keyframes obSaluda{0%,100%{transform:none}45%{transform:translate(14px,-34px) rotate(15deg)}}@keyframes obLetra{from{opacity:0;transform:translateY(.7em)}}@keyframes obAparece{from{opacity:0}}
+@keyframes obCrece{to{transform:scale(2.6);opacity:0}}@keyframes obAbre{to{--ob-r:150vmax}}
 .ob-boot-core strong{font-size:clamp(28px,8vw,52px);line-height:1;letter-spacing:.16em;margin-right:-.16em;font-weight:850;color:#fff4db;text-shadow:0 0 30px #dca24735}
 .ob-boot-track{width:min(230px,64vw);height:3px;background:#d6a64b20;border-radius:99px;overflow:hidden;margin-top:12px}
 .ob-boot-track span{display:block;width:40%;height:100%;border-radius:99px;background:linear-gradient(90deg,transparent,#e8ae3b,#fff1bc);animation:obBootSweep 1.35s cubic-bezier(.45,0,.3,1) infinite;box-shadow:0 0 12px #e8ae3b}
 #onebaseBoot p{margin:0;color:#d0c3ac;font-size:12px;letter-spacing:.025em}#onebaseBoot button{border:1px solid #b98c46;border-radius:10px;padding:10px 20px;font:inherit;color:#fff;background:#282016;cursor:pointer}#onebaseBoot [hidden]{display:none!important}
 #onebaseBoot:has(#onebaseBootRetry:not([hidden])) .ob-boot-track{visibility:hidden}
-@keyframes obBootOrbit{to{transform:rotate(360deg)}}@keyframes obBootGlow{0%,100%{opacity:.82;transform:scale(.97)}50%{opacity:1;transform:scale(1.025)}}@keyframes obBootSweep{from{transform:translateX(-110%)}to{transform:translateX(265%)}}
-@media(prefers-reduced-motion:reduce){.ob-boot-emblem::before,.ob-boot-emblem::after,.ob-boot-emblem img,.ob-boot-track span{animation:none!important}.ob-boot-track span{width:100%;opacity:.7}}
+@keyframes obBootSweep{from{transform:translateX(-110%)}to{transform:translateX(265%)}}
+@media(prefers-reduced-motion:reduce){.ob-boot-emblem *,.ob-boot-core strong i,.ob-boot-track,#onebaseBootMessage,.ob-boot-track span{animation:none!important}.ob-boot-track span{width:100%;opacity:.7}}
 </style>
 <link rel="preconnect" href="https://image.tmdb.org">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -249,6 +262,7 @@ body[data-onebase-boot] #onebaseBoot{position:fixed;inset:0;display:grid;place-i
 <script>/* Current-interface-only boot guard. Never exposes the compatibility dashboard. */
 (function(){'use strict';
 let ready=false,failed=false;
+const empezo=Date.now();
 const byId=id=>document.getElementById(id);
 function recover(){
  if(ready)return false;
@@ -262,7 +276,17 @@ function finish(){
  if(ready)return true;
  const app=byId('onebasePageApp'),side=byId('onebaseSidebar'),styles=byId('onebaseCurrentStyles');
  if(window.__ONEBASE_CORE_READY__!==true||!app?.childElementCount||!side?.childElementCount||!styles?.sheet)return recover();
- ready=true;clearTimeout(watchdog);document.body.removeAttribute('data-onebase-boot');byId('onebaseBoot')?.remove();return true;
+ ready=true;clearTimeout(watchdog);document.body.removeAttribute('data-onebase-boot');const boot=byId('onebaseBoot');despide(boot);boot?.remove();return true;
+}
+// La biblioteca ya funciona debajo: una copia de la portada termina el saludo y se abre. No recibe toques.
+function despide(boot){
+ try{
+  if(!boot?.cloneNode||matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden)return;
+  const copia=boot.cloneNode(true),pasa=(Date.now()-empezo)/1000,falta=Math.max(0,1.12-pasa);
+  copia.classList.add('sale');copia.setAttribute('aria-hidden','true');copia.querySelectorAll('[role]').forEach(e=>e.removeAttribute('role'));
+  copia.style.setProperty('--pasa',pasa.toFixed(2)+'s');copia.style.setProperty('--falta',falta.toFixed(2)+'s');
+  document.documentElement.appendChild(copia);setTimeout(()=>copia.remove(),falta*1000+520);
+ }catch(error){console.warn('[ONEBASE] entrada',error)}
 }
 function bind(){const retry=byId('onebaseBootRetry');if(retry)retry.addEventListener('click',()=>location.reload());if(failed)recover();}
 const watchdog=setTimeout(recover,15000);
@@ -3434,7 +3458,7 @@ body.onebase-light-theme .ob-library-page .ob-anime-card .ob-card-open::after{bo
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=13">
 </head>
-<body data-onebase-boot="pending"><section id="onebaseBoot" aria-label="ONEBASE"><div class="ob-boot-core"><div class="ob-boot-emblem" aria-hidden="true"><img src="favicon.svg?v=13" width="180" height="180" alt=""></div><strong>ONEBASE</strong><div class="ob-boot-track" aria-hidden="true"><span></span></div><p id="onebaseBootMessage" role="status">Cargando tu biblioteca…</p><button id="onebaseBootRetry" type="button" hidden>Reintentar</button><noscript>Activa JavaScript para abrir OneBase.</noscript></div></section>
+<body data-onebase-boot="pending"><section id="onebaseBoot" aria-label="ONEBASE"><div class="ob-boot-core"><div class="ob-boot-emblem" aria-hidden="true"><svg viewBox="0 0 512 512"><path class="ob-e-izq" d="M 235.59,128.2 216.4,132.7 195.16,142.49 179.24,153.93 164.13,169.44 152.7,186.59 143.31,208.23 138.41,230.69 138.0,251.51 155.56,245.38 156.38,229.05 160.87,210.68 168.22,194.35 179.65,178.02 192.31,165.77 206.19,156.38 225.38,148.21 240.89,144.94 Z"/><path class="ob-e-der" d="M 275.6,128.2 270.29,144.94 285.81,148.21 302.14,154.74 313.57,161.68 328.27,174.34 339.29,188.22 349.09,207.82 354.4,228.24 355.22,245.79 372.36,251.51 371.96,228.64 367.46,208.23 358.89,187.81 347.87,170.67 332.76,154.74 315.2,142.09 298.05,133.92 Z"/><path class="ob-e-sube" d="M 255.18,76.76 243.75,127.8 252.33,153.52 253.96,160.05 255.59,163.73 266.62,128.61 266.62,125.75 256.82,84.11 255.59,76.76 Z"/><path class="ob-e-baja" d="M 255.18,327.04 247.02,349.09 243.75,356.44 252.33,392.78 255.18,407.07 255.59,407.07 256.82,399.72 266.21,359.71 266.62,355.62 264.17,350.32 255.59,327.04 Z"/><g class="ob-e-gorro"><path d="M 98.81,273.96 113.1,281.31 146.17,287.85 162.09,314.79 181.69,333.98 206.19,347.87 234.77,355.22 242.12,338.07 216.4,331.94 196.8,321.33 178.42,304.59 164.54,283.76 136.78,278.86 184.96,264.57 253.14,258.86 322.96,264.17 373.59,278.86 345.82,283.76 331.94,304.59 312.75,321.74 290.3,333.17 268.25,338.07 275.6,355.22 301.32,348.27 328.68,332.76 348.27,313.57 364.2,287.85 411.15,274.78 394.82,266.62 335.21,249.47 264.57,239.26 188.22,246.2 Z"/><path class="ob-e-copa" d="M 175.16,241.71 182.51,239.26 191.49,220.07 207.82,200.88 217.62,193.94 234.36,188.22 218.44,198.02 206.6,209.86 198.02,222.11 191.08,237.22 199.66,235.59 206.6,223.74 218.44,211.5 207.0,234.36 232.32,231.09 262.12,230.28 291.93,232.73 319.69,238.04 311.53,226.19 329.08,240.08 333.17,240.89 321.74,215.17 302.95,194.35 281.31,181.69 265.8,177.61 250.69,176.79 237.63,178.42 223.74,182.92 201.29,197.21 184.55,218.03 Z"/></g></svg></div><strong><i style="--n:0">O</i><i style="--n:1">N</i><i style="--n:2">E</i><i style="--n:3">B</i><i style="--n:4">A</i><i style="--n:5">S</i><i style="--n:6">E</i></strong><div class="ob-boot-track" aria-hidden="true"><span></span></div><p id="onebaseBootMessage" role="status">Cargando tu biblioteca…</p><button id="onebaseBootRetry" type="button" hidden>Reintentar</button><noscript>Activa JavaScript para abrir OneBase.</noscript></div></section>
 <script>/* onebase-security.js */
 try{
 /* Shared validation for profile images. Never interpret profile fields as HTML. */

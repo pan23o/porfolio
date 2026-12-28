@@ -63,6 +63,28 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @keyframes enfoca{0%{opacity:1;scale:1.5}70%{opacity:1;scale:1}to{opacity:0}}
 @keyframes flash{60%{filter:none}68%{filter:brightness(1.7)}to{filter:none}}
 
+/* el móvil que gira al bajar */
+.gira{height:340svh;padding:0;background:var(--loza)}
+.quieta{position:sticky;top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,6vw,110px);align-items:center;height:100svh;padding:0 var(--lado);overflow:hidden}
+.tele3d{--w:min(330px,33svh);position:relative;justify-self:end;margin-right:4vw;width:var(--w);aspect-ratio:585/1266;perspective:1500px}
+.vuelta{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(var(--g,-24deg)) rotateZ(var(--z,3deg));will-change:transform}
+.vuelta>*{position:absolute;inset:0;border-radius:calc(var(--w)*.15)}
+.vuelta>i{background:#3a3444}.vuelta>i:nth-child(1),.vuelta>i:nth-child(9){background:#565063}
+.vuelta>i:nth-child(1){transform:translateZ(-12px)}.vuelta>i:nth-child(2){transform:translateZ(-9px)}.vuelta>i:nth-child(3){transform:translateZ(-6px)}.vuelta>i:nth-child(4){transform:translateZ(-3px)}.vuelta>i:nth-child(6){transform:translateZ(3px)}.vuelta>i:nth-child(7){transform:translateZ(6px)}.vuelta>i:nth-child(8){transform:translateZ(9px)}.vuelta>i:nth-child(9){transform:translateZ(12px)}
+.delante,.detras{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.delante{transform:translateZ(13px);background:#0b0b0e;border:calc(var(--w)*.026) solid #0b0b0e}
+.delante img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--w)*.125)}
+.delante img+img{opacity:0}.otra .delante img+img{opacity:1}
+.detras{transform:rotateY(180deg) translateZ(13px);background:var(--sol);display:grid;place-items:center}
+.detras em{font:400 calc(var(--w)*.62)/1 Titulo;color:var(--tinta)}
+.lente{position:absolute;left:8%;top:4%;display:grid;gap:calc(var(--w)*.035);padding:calc(var(--w)*.04);border-radius:calc(var(--w)*.1);background:#e8bf1d}
+.lente b{width:calc(var(--w)*.17);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#6d7fae 0 9%,#1d2030 24%,#08080c 62%,#39343f 63%)}
+.tele3d u{position:absolute;left:-14%;right:-14%;bottom:-7.5%;height:7%;border-radius:50%;background:radial-gradient(closest-side,#17141c40,#0000)}
+.etapas{display:grid;max-width:36rem}
+.etapas li{grid-area:1/1;transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.3,1);opacity:0;translate:0 26px;visibility:hidden}
+.etapas li.ya{opacity:1;translate:none;visibility:visible}.etapas li.fue{translate:0 -26px}
+.etapas p{margin-top:18px;max-width:34ch;font-size:1.22rem}
+
 /* la app */
 .movil{display:grid;grid-template-columns:1fr minmax(0,410px);gap:40px clamp(30px,8vw,130px);align-items:center;justify-content:center;background:var(--tinta);color:#fff}
 .movil .cuenta{justify-self:end}
@@ -128,6 +150,7 @@ footer{padding:26px var(--lado);background:var(--tinta);color:#d5cfdd;font-size:
 
 @media(max-width:860px){
  body{font-size:17px}
+ .quieta{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:34px;padding-block:78px 7svh}.tele3d{--w:min(56vw,24svh);justify-self:center;align-self:end;margin:0}.etapas{min-height:178px}.etapas p{margin-top:12px;font-size:1.1rem}
  section{padding-block:120px 80px}
  .portada{grid-template-columns:1fr;padding-block:84px 70px;gap:34px}
  .dicho{display:contents}.portada h1{order:1}.frase{order:2;margin:-14px 0 0}.mesa{order:3;width:min(100%,560px)}.portada .menu{order:4;margin-top:20px}.gramos{order:5;margin:0;max-width:none}
@@ -138,4 +161,4 @@ footer{padding:26px var(--lado);background:var(--tinta);color:#d5cfdd;font-size:
  .linea{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}.cinta{padding-right:0}
  .llama{width:240px;margin-bottom:-10px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.gira{height:auto}.quieta{position:static;height:auto;padding-block:120px 80px}.etapas{gap:34px}.etapas li{grid-area:auto;opacity:1;translate:none;visibility:visible}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -101,3 +101,16 @@ let ancho=0;function todo(){dibuja();pesa()}
 addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;todo()}});
 racha();aciertos(73);ancho=innerWidth;
 document.fonts.ready.then(()=>{pesa();sirve(0,true)});
+
+/* el móvil que gira: de frente, por detrás y otra vez de frente con otra pantalla. Se para un rato en cada cara */
+{const caja=document.getElementById('gira'),v=document.getElementById('vuelta'),et=[...document.getElementById('etapas').children];
+ const pon=n=>et.forEach((e,i)=>{e.classList.toggle('ya',i===n);e.classList.toggle('fue',i<n)});pon(0);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let meta=0,va=null,antes=0,corre=false;
+  const mira=()=>{const r=caja.getBoundingClientRect(),H=innerHeight;meta=Math.min(1,Math.max(0,-r.top/(r.height-H)));if(!corre&&r.top<H&&r.bottom>0){corre=true;antes=performance.now();requestAnimationFrame(paso)}};
+  // el giro persigue al dedo con inercia, igual a 60 que a 120 imágenes por segundo
+  const paso=ms=>{const dt=Math.min(.1,Math.max(0,(ms-antes)/1000));antes=ms;if(va===null)va=meta;va+=(meta-va)*(1-Math.exp(-dt*9));
+   const u=Math.min(1.9999,va*2),n=Math.floor(u),f=Math.min(1,Math.max(0,(u-n-.2)/.6)),s=f*f*f*(f*(f*6-15)+10),g=(n+s)*180;
+   v.style.setProperty('--g',(-24+g+(n+s)*12).toFixed(2)+'deg');v.style.setProperty('--z',(3-Math.sin(s*Math.PI)*7).toFixed(2)+'deg');
+   v.classList.toggle('otra',g>180);pon(Math.round(n+s));
+   if(Math.abs(meta-va)>.0004)requestAnimationFrame(paso);else corre=false};
+  addEventListener('scroll',mira,{passive:true});addEventListener('resize',mira);mira()}}
