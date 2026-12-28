@@ -6,18 +6,19 @@
   "b3a12ab8f046af0552ba9c3878527bfd671389eb3c6380048f4ca9a34e326817": 63,
   "8cdba349f6633edc6f29586a2a6666d0c37a327f7bfbf3ffec596cf664da3000": 64,
   "8168af278657b95c44cf4d2233a649cb5c60b71b04ade261175c9dcbe6093214": 65,
-  "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062": 66
+  "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062": 66,
+  "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c": 67
  },
  "latest": {
-  "code": 66,
-  "label": "6.6",
-  "sha": "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062",
-  "size": 411212611,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.6/KCALculator-6.6.apk",
+  "code": 67,
+  "label": "6.7",
+  "sha": "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c",
+  "size": 411212612,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.7/KCALculator-6.7.apk",
   "notes": [
-   "Tiburón: tus entrenos entran solos, con sus series y sus kcal.",
-   "Hevy desaparece de la app. Tu historial se conserva.",
-   "Cada entreno cuenta una sola vez, aunque también lo registre el reloj."
+   "Tiburón: entra todo tu historial, cada entreno en su día.",
+   "Si Hevy o el reloj apuntan el mismo entreno, cuenta solo el de Tiburón.",
+   "Cambiar o borrar un entreno en Tiburón corrige también los días pasados."
   ]
  }
 }
