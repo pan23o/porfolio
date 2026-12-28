@@ -1,15 +1,14 @@
 {
  "latest": {
-  "code": 104,
-  "label": "1.4",
-  "sha": "100b84fb4417ebd13c54cc436d86073d113727290aa3ad26983b362f7f974077",
-  "size": 4274539,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.4.apk",
+  "code": 105,
+  "label": "1.5",
+  "sha": "b777c07d96637f69214c9567774c60d7183b5a7cc2fac6232d4820009f24fce6",
+  "size": 4326962,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.5.apk",
   "notes": [
-   "Resumen del año con un tiburón 3D: sigue tu dedo y caza peces",
-   "Comparte con Tiburón el archivo de Hevy y se importa: entiende los nombres en español",
-   "Al importar se crean las rutinas que más repites",
-   "Títulos que ya no se parten en pantallas estrechas"
+   "Importa también las medidas de Hevy, con tu peso de cada día",
+   "Reconoce muchos más ejercicios de Hevy en español",
+   "Cuatro ejercicios nuevos con dibujo: press de apretón, rodillo de antebrazos, curl 21 y curl inverso en polea"
   ]
  }
 }
