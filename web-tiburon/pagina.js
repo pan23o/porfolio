@@ -21,19 +21,50 @@ const estrecho=()=>innerWidth<=900,mez=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t);
 const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 90 a ti
  inicio:[{x:.05,y:-.3,z:.5,yaw:38,pitch:-8,roll:9,talla:1.36,jaw:.35},{x:-.02,y:-.1,z:.4,yaw:59,pitch:-9,roll:10,talla:.9,jaw:.4}],
  series:[{x:.5,y:-.02,z:0,yaw:118,pitch:-4,roll:-6,talla:1.45,jaw:.12},{x:.08,y:.42,z:0,yaw:118,pitch:-4,roll:-6,talla:.85,jaw:.12}],
- app:[{x:.52,y:.42,z:-1.6,yaw:186,pitch:5,roll:0,talla:1.5,jaw:0},{x:0,y:-.25,z:-3,yaw:180,pitch:5,roll:0,talla:.8,jaw:0}],
- sale:[{x:-1.9,y:-.45,z:0,yaw:270,pitch:0,roll:0,talla:1.02,jaw:.1},{x:-2.8,y:-.1,z:0,yaw:270,pitch:0,roll:0,talla:.62,jaw:.1}],
- kcal:[{x:.02,y:-.63,z:.3,yaw:354,pitch:4,roll:5,talla:1.02,jaw:.4},{x:-.02,y:.12,z:0,yaw:336,pitch:-14,roll:5,talla:.62,jaw:.45}],
- fuera:[{x:2.6,y:-.3,z:.3,yaw:360,pitch:4,roll:0,talla:1.02,jaw:0},{x:3.4,y:.1,z:0,yaw:360,pitch:0,roll:0,talla:.62,jaw:0}],
- musculos:[{x:-.4,y:.5,z:-4.5,yaw:540,pitch:0,roll:0,talla:1.5,jaw:0},{x:.1,y:-.3,z:-8,yaw:540,pitch:0,roll:0,talla:1.2,jaw:0}],
- dudas:[{x:.5,y:-.3,z:-5,yaw:372,pitch:0,roll:0,talla:1.4,jaw:0},{x:.4,y:-.2,z:-9,yaw:372,pitch:0,roll:0,talla:1.2,jaw:0}],
- final:[{x:0,y:.2,z:1.1,yaw:449,pitch:5,roll:0,talla:1.35,jaw:.95},{x:0,y:.2,z:.4,yaw:449,pitch:5,roll:0,talla:1.05,jaw:.95}]};
+ app:[{x:.52,y:.42,z:-1.6,yaw:172,pitch:4,roll:0,talla:1.5,jaw:0},{x:0,y:-.25,z:-3,yaw:170,pitch:4,roll:0,talla:.8,jaw:0}],
+ sale:[{x:-2,y:-.35,z:0,yaw:172,pitch:0,roll:0,talla:1.02,jaw:.1},{x:-2.8,y:-.1,z:0,yaw:172,pitch:0,roll:0,talla:.62,jaw:.1}],
+ kcal:[{x:-.5,y:-.62,z:.2,yaw:10,pitch:3,roll:4,talla:.92,jaw:.4},{x:-.02,y:.12,z:0,yaw:14,pitch:-8,roll:5,talla:.62,jaw:.45}],
+ fuera:[{x:2.6,y:-.5,z:.2,yaw:6,pitch:0,roll:0,talla:.92,jaw:0},{x:3.4,y:.1,z:0,yaw:6,pitch:0,roll:0,talla:.62,jaw:0}],
+ musculos:[{x:-.4,y:.5,z:-4.5,yaw:166,pitch:0,roll:0,talla:1.5,jaw:0},{x:.1,y:-.3,z:-8,yaw:166,pitch:0,roll:0,talla:1.2,jaw:0}],
+ monton:[{x:-2.4,y:.5,z:-1.5,yaw:170,pitch:0,roll:0,talla:1.2,jaw:0},{x:-3.4,y:.2,z:-3,yaw:170,pitch:0,roll:0,talla:.9,jaw:0}],
+ vuelve:[{x:-2.4,y:-.2,z:-1.5,yaw:10,pitch:0,roll:0,talla:1.2,jaw:0},{x:-3.4,y:-.2,z:-3,yaw:10,pitch:0,roll:0,talla:.9,jaw:0}],
+ dudas:[{x:.5,y:-.3,z:-5,yaw:14,pitch:0,roll:0,talla:1.4,jaw:0},{x:.4,y:-.2,z:-9,yaw:14,pitch:0,roll:0,talla:1.2,jaw:0}],
+ final:[{x:0,y:.2,z:1.1,yaw:89,pitch:5,roll:0,talla:1.35,jaw:.95},{x:0,y:.2,z:.4,yaw:89,pitch:5,roll:0,talla:1.05,jaw:.95}]};
+/* sonidos hechos con código, sin archivos: solo suenan después de tocar algo, y el botón los calla */
+const Son=(()=>{
+ let c=null,sal=null,buf=null,si=true;const ult={};try{si=localStorage.getItem('sonido')!=='no'}catch{}
+ const abre=()=>{
+  if(!si||document.hidden)return null;
+  if(!c){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;
+   try{c=new(window.AudioContext||window.webkitAudioContext)()}catch{return null}
+   const p=c.createDynamicsCompressor();sal=c.createGain();sal.gain.value=.55;sal.connect(p);p.connect(c.destination);
+   buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(c.state==='suspended')c.resume();return c};
+ const sobre=(t,dura,vol,ataque)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+ataque);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(ataque+.01,dura));g.connect(sal);return g};
+ const S={
+  // una nota; con «hasta» resbala de una frecuencia a otra
+  tono(f,{hasta=f,dura=.15,vol=.2,tipo='sine',en=0,ataque=.005}={}){if(!abre())return;const t=c.currentTime+en,o=c.createOscillator();o.type=tipo;o.frequency.setValueAtTime(f,t);if(hasta!==f)o.frequency.exponentialRampToValueAtTime(hasta,t+dura);o.connect(sobre(t,dura,vol,ataque));o.start(t);o.stop(t+dura+.05)},
+  // soplo de aire o de agua, filtrado
+  ruido({de=1000,a=de,dura=.1,vol=.2,q=1,tipo='bandpass',en=0,ataque=.004}={}){if(!abre())return;const t=c.currentTime+en,n=c.createBufferSource(),f=c.createBiquadFilter();n.buffer=buf;f.type=tipo;f.Q.value=q;f.frequency.setValueAtTime(de,t);if(a!==de)f.frequency.exponentialRampToValueAtTime(a,t+dura);n.connect(f);f.connect(sobre(t,dura,vol,ataque));n.start(t,Math.random());n.stop(t+dura+.05)},
+  notas(l,{paso=.08,...o}={}){l.forEach((f,i)=>S.tono(f,{...o,en:(o.en||0)+i*paso}))},
+  // para lo que se repite al arrastrar: como mucho una vez cada tantos milisegundos
+  cada(k,ms){const t=performance.now();if(t-(ult[k]||-1e9)<ms)return false;ult[k]=t;return true},
+  get activo(){return si},alCambiar:null,prueba:null};
+ const b=document.createElement('button');b.type='button';b.className='sonido';
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path class="on" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.500 9a4.200 4.200 0 0 1 0 6M19 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="m16.500 9.500 5 5m0-5-5 5"/></svg>';
+ const pon=()=>{b.setAttribute('aria-pressed',si);b.setAttribute('aria-label',si?'Quitar el sonido':'Poner el sonido');b.title=si?'Quitar el sonido':'Poner el sonido'};pon();
+ b.onclick=e=>{e.stopPropagation();si=!si;try{localStorage.setItem('sonido',si?'si':'no')}catch{}pon();if(si){abre();S.prueba?.()}else if(c)c.suspend();S.alCambiar?.(si)};
+ document.body.append(b);document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():si&&c.resume()});
+ return S})();
+const burbuja=(f=520)=>{Son.tono(f,{hasta:f*2.3,dura:.09,vol:.2});Son.tono(f*1.35,{hasta:f*3,dura:.07,vol:.12,en:.06})};
+const muerdeSon=()=>{Son.tono(150,{hasta:34,dura:.45,vol:.9});for(const en of[0,.03,.075])Son.ruido({de:3400,a:700,dura:.05,vol:.8,q:1.6,en});Son.ruido({de:900,a:140,dura:.4,vol:.35,q:.7,en:.05})};
+Son.prueba=burbuja;let sonado=true;
 let entra=null,T=null,sitios=[],raton=[0,0],fase=0,ultimo=0,golpe=0,trasMorder=null,visible=true,tope=1,alto=innerHeight,ancho=0;
 try{T=Tiburon($('tiburon'))}catch(e){console.warn('Sin WebGL: la web sigue sin el tiburón',e)}
 /* las medidas se toman al cambiar la página, nunca al deslizar */
 const mide=()=>{alto=innerHeight;tope=Math.max(1,document.documentElement.scrollHeight-alto);const e=+estrecho(),am=document.querySelector('.alli').getBoundingClientRect(),al=am.top+scrollY,kc=$('kcal').getBoundingClientRect().top+scrollY;
  sitios=Object.keys(POSES).map(k=>{const P=POSES[k][e];
-  if(k==='fuera')return[e?al+alto*.42:al+am.height+alto*.22,P,0,k];if(k==='sale')return[kc-alto*(e?.1:.14),P,0,k];if(k==='kcal'&&e)return[al-alto*.02,P,0,k];
+  if(k==='fuera')return[e?al+alto*.42:al+am.height+alto*.22,P,0,k];if(k==='sale')return[kc-alto*(e?.1:.14),P,0,k];if(k==='kcal'&&e)return[al-alto*.02,P,0,k];if(k==='vuelve'){const m=$('monton').getBoundingClientRect();return[m.bottom+scrollY-alto*.35,P,0,k]}
   const r=$(k).getBoundingClientRect(),c=r.top+scrollY+Math.min(r.height,alto)/2;return[c+(r.height>alto*1.02&&(k==='kcal'||k==='final')?r.height-alto:0),P,r.height,k]})};
 /* adónde quiere ir: depende de por dónde vas en la página */
 function destino(){
@@ -42,15 +73,21 @@ function destino(){
 }
 /* y cómo llega: cada valor es un muelle sin rebote, así arranca, frena y gira con peso.
    La cuenta es exacta para cualquier intervalo: va igual a 60, a 90 o a 120 imágenes por segundo */
-const RAPIDEZ={x:5.8,y:5.8,z:5.2,yaw:5.2,pitch:4.5,roll:3.6,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2};
+const RAPIDEZ={x:3.4,y:4.6,z:4,yaw:7.5,pitch:5,roll:3.6,pag:6,cabeceo:5,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2};
 const E={},vE={};
 function muelle(k,meta,dt){if(!(k in E)){E[k]=meta;vE[k]=0;return meta}const w=RAPIDEZ[k],d=E[k]-meta,u=(vE[k]+w*d)*dt,e=Math.exp(-w*dt);vE[k]=(vE[k]-w*u)*e;return E[k]=meta+(d+u)*e}
 const lim=(v,m)=>m*Math.tanh(v/m);
 let yawAntes=null,giraV=0;
 function pinta(ms){
  const dt=quieto?9:Math.min(.1,Math.max(.001,(ms-ultimo)/1000));ultimo=ms;
- const D=destino(),p={};for(const k in D)p[k]=muelle(k,D[k],dt);
- muelle('mx',raton[0],dt);muelle('my',raton[1],dt);const s=ms/1000,cal=quieto?0:1;
+ const D=destino(),p={},s=ms/1000,cal=quieto?0:1;
+ // nada contigo: si bajas se queda un poco atrás y mete el morro para alcanzarte; si subes, al revés
+ const pag=scrollY/alto,baja=cal*lim(pag-muelle('pag',pag,dt),.9);
+ // y mira siempre hacia donde va. Se gira pasando de cara a ti: nunca nada marcha atrás ni da la vuelta entera
+ const va=cal*(D.x-(E.x??D.x)),gana=suave(Math.min(1,Math.max(0,(Math.abs(va)-.03)/.16)));D.yaw=mez(D.yaw,va>0?10:170,gana);
+ for(const k in D)p[k]=muelle(k,D[k],dt);
+ p.y+=lim(baja*.34,.26);
+ muelle('mx',raton[0],dt);muelle('my',raton[1],dt);
  // paseo tranquilo cuando no pasa nada
  p.x+=cal*(Math.sin(s*.41)*.022+Math.sin(s*.23+1)*.014+E.mx*.03);p.y+=cal*(Math.sin(s*.53)*.018+Math.sin(s*.31+2)*.013-E.my*.03);
  p.yaw+=cal*(Math.sin(s*.33)*4+Math.sin(s*.19+1)*3+E.mx*9);
@@ -60,13 +97,14 @@ function pinta(ms){
   if(g>=1){golpe=0;g=0}else{const e=estrecho(),fr=Math.round((p.yaw-88)/360)*360+88,atras=g<.2?suave(g/.2):g<.46?1-suave((g-.2)/.26):0,k=g<.14?0:g<.46?Math.pow((g-.14)/.32,2.1):g<.6?1:1-suave((g-.6)/.4),sac=g>.46&&g<.8?Math.sin((g-.46)*62)*Math.pow(1-(g-.46)/.34,1.4):0;
    p.x=mez(p.x,e?0:.22,k);p.y=mez(p.y,e?.05:-.02,k);p.z=mez(p.z,e?1.5:2.05,k)-atras*.55;p.yaw=mez(p.yaw,fr,Math.min(1,k*1.25+atras*.3))+sac*7;p.pitch=mez(p.pitch,3,k)+atras*5;p.roll=mez(p.roll,0,k)+sac*9;
    const ab=g<.2?0:g<.42?suave((g-.2)/.22):g<.475?1-Math.pow((g-.42)/.055,2):0;p.jaw=g<.475?mez(p.jaw,1.15,ab):mez(0,p.jaw,suave((g-.475)/.525));extra=g<.5?atras*.4+k*1.6:k*.6;
+   if(g>=.44&&!sonado){sonado=true;muerdeSon()}
    if(g>=.47&&trasMorder){const f=trasMorder;trasMorder=null;f();$('todo').classList.remove('golpe');void $('todo').offsetWidth;$('todo').classList.add('golpe')}}
  }
  const intro=entra&&entra(ms,p);if(intro?.suelta)yawAntes=null;
  // el cuerpo responde al movimiento: se inclina y se dobla hacia donde gira, y colea según corre
  if(yawAntes===null)yawAntes=p.yaw;giraV+=((p.yaw-yawAntes)/dt-giraV)*(1-Math.exp(-dt*12));yawAntes=p.yaw;const gira=quieto?0:lim(giraV,150);
- const cor=quieto?0:Math.hypot(vE.x*1.1,vE.y*.9,vE.z*.5,giraV/160);muelle('nado',Math.min(1.5,cor*.75)+extra,dt);
- p.pitch+=cal*(lim((vE.y*15)*Math.cos(p.yaw*Math.PI/180)**2,14)+Math.sin(s*.53+1.2)*1.6-E.my*4);p.roll+=lim(gira*.17,24)+cal*Math.sin(s*.37)*2.2;
+ const cor=quieto?0:Math.hypot(vE.x*1.1,vE.y*.9,vE.z*.5,giraV/160,baja*3.2);muelle('nado',Math.min(1.5,cor*.75)+extra,dt);
+ p.pitch+=muelle('cabeceo',cal*lim(vE.y*13-baja*62,30)*(.45+.55*Math.cos(p.yaw*Math.PI/180)**2),dt)+cal*(Math.sin(s*.53+1.2)*1.6-E.my*4);p.roll+=lim(gira*.17,24)+cal*Math.sin(s*.37)*2.2;
  fase=(fase+dt*(1.9+E.nado*4.6))%(Math.PI*200);const fondo=muelle('hondo',Math.min(1,scrollY/tope),dt);
  const os=(Math.pow(Math.max(0,fondo),.8)*.86).toFixed(3);if(os!==pinta.os)$('hondo').style.opacity=pinta.os=os;
  const q={...p,t:s,fase:quieto?2:fase,fuerza:.72+.12*Math.sin(s*.29)*cal+Math.min(.65,E.nado*.4),cabeza:muelle('cabeza',gira*.0013,dt),cola:muelle('cola',gira*.0015,dt),aleteo:cal*(Math.sin(fase*.5-.8)*.5+Math.sin(s*.7)*.3),ladeo:lim(gira/110,.8),luz:1.12-fondo*.35,baja:fondo*tope/alto*.5,niebla:[.03+.05*(1-fondo),.07+.09*(1-fondo),.2+.2*(1-fondo)],bruma:.1};
@@ -76,7 +114,7 @@ function pinta(ms){
 /* si el equipo no llega, baja la resolución por pasos en vez de ir a tirones */
 let lentos=0,cuenta=0,nivel=1;
 const bucle=ms=>{const d=ms-ultimo;if(visible){if(++cuenta>20&&d<300){lentos=Math.max(0,lentos+(d>21?1:-.25));if(lentos>24&&nivel>.45){nivel*=.8;lentos=0;cuenta=0;T&&T.talla(nivel)}}pinta(ms)}if(!quieto)requestAnimationFrame(bucle)};
-function muerde(f){if(golpe){trasMorder?.();trasMorder=null}if(quieto||!T){f?.();return}trasMorder=f||(()=>{});golpe=ultimo||performance.now()}
+function muerde(f){if(golpe){trasMorder?.();trasMorder=null}if(quieto||!T){muerdeSon();f?.();return}sonado=false;Son.ruido({de:160,a:1300,dura:.62,vol:.3,q:.8,ataque:.4});trasMorder=f||(()=>{});golpe=ultimo||performance.now()}
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')raton=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1]});
 document.addEventListener('visibilitychange',()=>visible=!document.hidden);
 // al esconderse la barra del navegador cambia el alto: eso no debe tocar el lienzo
@@ -117,7 +155,7 @@ $('muerde').onclick=()=>muerde();$('inicio').addEventListener('click',e=>{if(!e.
 /* tres series: cada una la marca de un mordisco */
 const SERIES=[['80 kg × 8','80 kg × 9','Una más que la última vez.'],['80 kg × 8','80 kg × 9','Otra más. Descansa.'],['80 kg × 7','82,5 kg × 8','Récord: nunca habías movido 82,5 kg.']];let van=0;
 function filas(){$('filas').innerHTML=SERIES.map((s,i)=>`<li class="${i<van?i===van-1?'ya nueva':'ya':i===van?'toca':''}"><span>${i+1}</span><span>Antes, ${s[0]}</span><b>${s[1]}</b></li>`).join('');$('hecha').textContent=van<3?'Serie hecha':'Otra vez'}
-$('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la primera.';return filas()}muerde(()=>{if(van<3)van++;$('dice').textContent=SERIES[van-1][2];filas()})};
+$('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la primera.';return filas()}muerde(()=>{if(van<3)van++;$('dice').textContent=SERIES[van-1][2];filas();Son.notas(van===3?[523,659,784,1047]:[523,784],{paso:.09,dura:.35,vol:.22,tipo:'triangle',en:.16})})};
 $('dice').textContent='Te toca la primera.';filas();
 
 /* la app de verdad, cuando te acercas */
@@ -162,3 +200,7 @@ fetch('https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.j
  if(!/^https:\/\/raw\.githubusercontent\.com\/pan23o\/porfolio\/[\w./-]+\.apk$/.test(v.url))return;
  const b=$('bajar');b.href=v.url;b.hidden=false;$('titular').textContent='Llévatela al móvil.';
  $('version').textContent=`Versión ${v.label}, ${nf(Math.round(v.size/1e5)/10)} MB. Para Android 9 o posterior.`+(parseFloat(v.label)<1.4?' El resumen del año llega con la 1.4.':'')}).catch(()=>{});
+
+/* lo demás que se toca suena a burbujas */
+document.addEventListener('click',e=>{if(e.target.closest('.saltos button,summary,a.boton'))burbuja()});
+document.addEventListener('input',e=>{const r=e.target;if(r.type==='range'&&Son.cada('mando',60))burbuja(300+600*(r.value-r.min)/(r.max-r.min))});

@@ -85,7 +85,7 @@ section:not(.mar){padding:clamp(90px,14vh,170px) var(--lado)}
 .kcal.kcal{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:100svh}
 .aqui,.alli{padding:clamp(56px,8vh,90px) var(--lado) 37svh}
 .aqui{padding-right:5vw}
-.alli{--d:34px;margin-left:calc(var(--d)*-1);padding-left:calc(5vw + var(--d));background:#ffd93b;color:#17141c;-webkit-mask:conic-gradient(from 45deg at 0 50%,#0000 0 0) 0 0,linear-gradient(#000 0 0);-webkit-mask:linear-gradient(#000 0 0) var(--d) 0/calc(100% - var(--d)) 100% no-repeat,conic-gradient(from 60deg at 0 50%,#000 60deg,#0000 0) 0 0/var(--d) calc(var(--d)*1.155) repeat-y;mask:linear-gradient(#000 0 0) var(--d) 0/calc(100% - var(--d)) 100% no-repeat,conic-gradient(from 60deg at 0 50%,#000 60deg,#0000 0) 0 0/var(--d) calc(var(--d)*1.155) repeat-y}
+.alli{position:relative;z-index:2;--d:34px;margin-left:calc(var(--d)*-1);padding-left:calc(5vw + var(--d));background:#ffd93b;color:#17141c;-webkit-mask:conic-gradient(from 45deg at 0 50%,#0000 0 0) 0 0,linear-gradient(#000 0 0);-webkit-mask:linear-gradient(#000 0 0) var(--d) 0/calc(100% - var(--d)) 100% no-repeat,conic-gradient(from 60deg at 0 50%,#000 60deg,#0000 0) 0 0/var(--d) calc(var(--d)*1.155) repeat-y;mask:linear-gradient(#000 0 0) var(--d) 0/calc(100% - var(--d)) 100% no-repeat,conic-gradient(from 60deg at 0 50%,#000 60deg,#0000 0) 0 0/var(--d) calc(var(--d)*1.155) repeat-y}
 .kcal h2{font-size:clamp(1.8rem,3.5vw,3.3rem)}
 .mando{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:end;margin-top:26px;max-width:480px}
 .mando output{font-size:1.5rem;line-height:1.2;font-stretch:115%;font-weight:850;font-variant-numeric:tabular-nums}
@@ -136,6 +136,11 @@ details p{padding:0 0 20px;max-width:56ch;color:#c3cdf0}
 .final p{margin:12px 0 24px;font-size:1.15rem}
 footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{margin-top:6px}
 .sin{padding:20px;text-align:center}
+
+/* el botón del sonido */
+.sonido{position:fixed;z-index:25;right:14px;bottom:14px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;cursor:pointer;background:var(--hondo);color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.sonido svg{width:23px;height:23px}.sonido[aria-pressed=true] .off,.sonido[aria-pressed=false] .on{display:none}
+.entrando .sonido{display:none}
 
 @media(max-width:900px){
  .app,.musculos,.dudas,.kcal.kcal{grid-template-columns:minmax(0,1fr)}

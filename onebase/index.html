@@ -221,7 +221,7 @@
 // Dentro del porfolio no se gastan pasos del historial: «atrás» vuelve a la estantería a la primera.
 if (self !== top) history.pushState = history.replaceState
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-YrFm8D80+VXYRJjySLobwmwjNHO6caX8ieCErwEN3s8=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-RnfNCjJgU/Tyuuad+P619m3iSaWJ6cLyJ+bZMj3f69w='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iMfy/0cG91ymIuQseLbqv2dAOFE/qRXhC/2x7f5TAvU=' 'sha256-vXqHOknKTPijsrOYn9yGQSHNEIB9r6JcGS0X9QJE/gc=' 'sha256-YrFm8D80+VXYRJjySLobwmwjNHO6caX8ieCErwEN3s8=' 'sha256-lij8t0cQdcmTjcQ/rbadN83V0U8CJ1rpBQBOtuqvOM4=' 'sha256-V4mrbxxY/A00Q9DwVhg2Sp5ozHDv9lycGV6g1qTQWrQ=' 'sha256-YBwJVmWUpBLmA/kURZvcVJ3XEJ5KDoVGnclc0Am3KLs=' 'sha256-mvcVctG4f9NTHFSGa7Pm609JGHBvlK8IpVJ/MlF0nRw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://djfjqecahztogacliavh.supabase.co wss://djfjqecahztogacliavh.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style id="onebase-startup-css">
 body>main>.dashboard,body>main>.toolbar,body>main>.table,body>main>.hint,body>main>.footerNote,body>main>.onebase-home-panel,body>header>.controls{display:none!important}
 #onebaseBoot{display:none}
@@ -9346,7 +9346,7 @@ try{
         soundEnabled=!soundEnabled;
         try{localStorage.setItem(SOUND_KEY,soundEnabled?'1':'0')}catch(_){}
         updateSoundButton(button);
-        if(soundEnabled)playTone(740,0,.11,.018);
+        if(soundEnabled)playBell(784,0,.5,.026);
       });
     }
     button.className='btn ghost onebase-sound-toggle'+(controlsVisible?'':' onebase-sound-floating');
@@ -9354,30 +9354,37 @@ try{
     updateSoundButton(button);
     if(soundBound)return;
     soundBound=true;
-    document.addEventListener('click',event=>{
+    // En window: el menú y las fichas paran el clic en document y no llegaría a sonar.
+    window.addEventListener('click',event=>{
       const target=event.target?.closest?.('button,a,[role="button"]');
-      if(!target||target.disabled||target.id==='onebaseSoundToggle'||target.hasAttribute('data-no-sound'))return;
+      if(!event.isTrusted||!target||target.disabled||target.id==='onebaseSoundToggle'||target.hasAttribute('data-no-sound'))return;
       if(!soundEnabled)return;
       const Ctx=window.AudioContext||window.webkitAudioContext;
       if(!Ctx)return;
       try{
         if(!soundContext)soundContext=new Ctx();
         if(soundContext.state==='suspended')void soundContext.resume();
-        const success=target.matches('.lv2-save,.ob-screen-add,.ob-screen-detail-actions .ob-screen-add,.ob-page-add,[data-lv2-save],#profileSave,#cloudLogin')||/guardar|añadir|completad/i.test(target.getAttribute('aria-label')||target.textContent||'');
-        playTone(success?660:440,0,success ? 0.16 : 0.075,success ? 0.025 : 0.012);
-        if(success)playTone(880,.07,.13,.015);
+        const label=target.getAttribute('aria-label')||target.textContent||'';
+        const success=target.matches('.lv2-save,.ob-screen-add,.ob-screen-detail-actions .ob-screen-add,.ob-page-add,[data-lv2-save],#profileSave,#cloudLogin')||/guardar|añadir|completad/i.test(label);
+        // Bronce: cada nota lleva su armónico. Guardar sube, borrar o cerrar baja, un favorito brilla.
+        if(success){playBell(523,0,.5,.03);playBell(784,.08,.6,.026);playBell(1047,.16,.8,.02)}
+        else if(/favorit/i.test(label)){playBell(1175,0,.35,.018);playBell(1568,.06,.5,.016)}
+        else if(/eliminar|borrar|quitar|cerrar|cancelar/i.test(label)){playBell(330,0,.22,.024);playBell(220,.07,.3,.024)}
+        else if(/cap[ií]tulo|episodio|^\s*[+＋]\s*1?\s*$/i.test(label)){playBell(659,0,.25,.022);playBell(988,.06,.4,.018)}
+        else playTone(294,0,.07,.03,196);
       }catch(_){}
     },true);
   }
-  function playTone(frequency,delay=0,duration=.09,volume=.014){
+  function playBell(frequency,delay,duration,volume){playTone(frequency,delay,duration,volume);playTone(frequency*2.76,delay,duration*.35,volume*.3)}
+  function playTone(frequency,delay=0,duration=.09,volume=.014,glideTo=0){
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return;
     try{
       if(!soundContext)soundContext=new Ctx();
       if(soundContext.state==='suspended')void soundContext.resume();
       const start=soundContext.currentTime+delay,osc=soundContext.createOscillator(),gain=soundContext.createGain();
-      osc.type='sine';osc.frequency.setValueAtTime(frequency,start);
-      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+      osc.type='sine';osc.frequency.setValueAtTime(frequency,start);if(glideTo)osc.frequency.exponentialRampToValueAtTime(glideTo,start+duration);
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume*3,start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
       osc.connect(gain);gain.connect(soundContext.destination);osc.start(start);osc.stop(start+duration+.02);
     }catch(_){}
   }
