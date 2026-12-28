@@ -153,6 +153,22 @@ fetch('https://raw.githubusercontent.com/pan23o/porfolio/kcalculator-avisos/avis
  if(!/^https:\/\/github\.com\/pan23o\/porfolio\/releases\/download\/[\w.-]+\/[\w.-]+\.apk$/.test(v.url))return;
  document.querySelectorAll('.baja').forEach(a=>a.href=v.url);document.querySelectorAll('.pesa').forEach(s=>s.textContent=`Versión ${v.label}, ${Math.round(v.size/1e6)} MB`)}).catch(()=>{});
 
+/* el déficit, con la misma cuenta que hace la app */
+{const sv=$('pizza'),N=20,R=118,pt=(r,g)=>`${(r*Math.sin(g)).toFixed(1)} ${(-r*Math.cos(g)).toFixed(1)}`;let c=10;
+ sv.innerHTML=Array.from({length:N},(_,i)=>{const a=i*2*Math.PI/N,b=a+2*Math.PI/N,m=(a+b)/2,q=(r,g,t,f)=>`<circle cx="${(r*Math.sin(g)).toFixed(1)}" cy="${(-r*Math.cos(g)).toFixed(1)}" r="${t}" fill="${f}"/>`;
+  return`<g style="--n:${i%4};--x:${(26*Math.sin(m)).toFixed(1)}px;--y:${(-26*Math.cos(m)).toFixed(1)}px"><path d="M0 0L${pt(R,a)}A${R} ${R} 0 0 1 ${pt(R,b)}Z" fill="#c9782b"/><path d="M0 0L${pt(R-11,a)}A${R-11} ${R-11} 0 0 1 ${pt(R-11,b)}Z" fill="#fff0b8" stroke="#e8b84a" stroke-width="1.5"/>${q(i%2?86:62,m,i%2?11:8,'#d9341f')}${q(i%2?46:98,m+(i%3-1)*.05,3.6,'#17643f')}</g>`}).join('');
+ const g=[...sv.children],bt=[0,5,10,15,20].map(v=>{const b=document.createElement('button');b.type='button';b.textContent=v?v+' %':'Nada';b.onclick=()=>{const antes=c;c=v;cuenta();if(v!==antes)for(let i=0;i<Math.abs(v-antes)/5;i++)pop(v>antes?420-i*50:300+i*60,i*.06)};$('deficit').append(b);return b});
+ function cuenta(){pinta($('m-gastas'));const t=+$('m-gastas').value,k=Math.round(t*(1-c/100)/10)*10,kg=Math.max(.05,Math.round((t-k)*7/7700*20)/20);
+  $('o-gastas').textContent=miles(t)+' kcal';$('come').textContent=miles(k)+' kcal';$('baja').textContent=c?`al día. Unos ${kg.toLocaleString('es-ES',{maximumFractionDigits:1})} kg menos por semana.`:'al día. Te quedas como estás.';
+  bt.forEach((b,i)=>b.setAttribute('aria-pressed',i*5===c));g.forEach((x,i)=>x.classList.toggle('fuera',i<c/5))}
+ $('m-gastas').oninput=()=>{cuenta();if(Son.cada('g',50))tic(400+($('m-gastas').value-2000)/3)};cuenta()}
+
+/* el mismo peso en las dos apps: lo que tocas en una llega a la otra */
+{const [k,t]=document.querySelectorAll('#mismo .uno'),pon=u=>u.querySelector('b').textContent=peso.toLocaleString('es-ES',{minimumFractionDigits:1})+' kg';let peso=74.5,va;pon(k);pon(t);
+ $('mismo').onclick=e=>{const d=+e.target.dataset.d;if(!d)return;const de=e.target.closest('.uno'),a=de===k?t:k,n=Math.min(150,Math.max(40,peso+d/2));if(n===peso)return;peso=n;pon(de);tic(d>0?700:480);clearTimeout(va);
+  const s=de===k?1:-1;if(!quieto)$('pasa').animate([{transform:`translateX(${-60*s}px) scale(.4)`,opacity:0},{opacity:1,offset:.4},{transform:`translateX(${60*s}px) scale(.4)`,opacity:0}],{duration:380,easing:'ease-in-out'});
+  va=setTimeout(()=>{pon(a);a.classList.remove('llega');void a.offsetWidth;a.classList.add('llega');pop(d>0?520:360)},quieto?0:320)}}
+
 /* la semana de Tiburón: la aleta cruza y deja cada entreno en su día */
 {const DIAS=[['L','lunes',320],['M','martes',285],['X','miércoles',0],['J','jueves',360],['V','viernes',0],['S','sábado',449],['D','domingo',0]],ol=$('semana'),al=$('aleta');
  ol.innerHTML=DIAS.map(d=>`<li style="--k:${d[2]/449}">${d[2]?`<b>${d[2]}</b><i></i>`:''}<span class="dia" title="${d[1]}">${d[0]}</span></li>`).join('');

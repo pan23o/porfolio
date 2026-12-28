@@ -138,6 +138,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .llama{justify-self:end;width:min(100%,440px)}.llama img{display:block;width:100%;height:auto}
 .racha h2{color:var(--sol);font-size:clamp(2.6rem,6.4vw,6.2rem)}.racha h2 span{display:block}
 
+/* el déficit: cada trozo de pizza es un 5 % del día */
+.ritmo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px clamp(30px,6vw,100px);align-items:center;background:var(--sol);color:var(--tinta)}
+.ritmo .menu button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.pizza{width:min(100%,520px);justify-self:center;overflow:visible}
+.pizza g{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .35s;transition-delay:calc(var(--n)*60ms)}.pizza g.fuera{transform:translate(var(--x),var(--y));opacity:.22}
+.come{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-weight:700}.come b{font:400 clamp(2.1rem,4.4vw,4.2rem)/1.05 Titulo;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
 /* los entrenos que llegan de Tiburón */
 .sudor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px clamp(30px,6vw,100px);align-items:center;background:var(--mar);color:#fff}
 .semana ol{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,1vw,14px);height:clamp(240px,40svh,360px)}
@@ -153,6 +160,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .semana p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:14px;min-height:5.2em;align-content:flex-start}
 .semana p b{font:400 clamp(1.9rem,3.4vw,3.2rem)/1 Titulo;color:var(--sol);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .semana p span{flex:1 1 15em;font-weight:600}
+.mismo{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:24px clamp(30px,6vw,100px);align-items:center;border-top:2px solid #ffffff40;padding-top:44px}
+.mismo h3{text-wrap:balance;font:400 clamp(1.5rem,2.6vw,2.4rem)/1.05 Titulo;letter-spacing:-.02em}.mismo p{margin-top:12px;max-width:44ch;font-size:1.1rem}
+.pesos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,40px)}
+.uno{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px;border-radius:20px;background:#000;border:3px solid var(--c);text-align:center}.uno.k{--c:var(--sol);--d:var(--tinta)}.uno.t{--c:#6f9aff;--d:#000}
+.uno small,.uno b{grid-column:1/-1}.uno small{font-size:16px;font-weight:700;color:var(--c)}.uno b{font:400 clamp(1.5rem,2.9vw,2.7rem)/1.1 Titulo;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.uno.llega b{animation:llega .4s}@keyframes llega{40%{scale:1.14;color:var(--c)}}
+.uno button{min-height:48px;border-radius:12px;background:var(--c);color:var(--d);font-weight:800;font-size:1.5rem}
+#pasa{position:absolute;z-index:1;top:50%;left:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;opacity:0;pointer-events:none}
 
 .acierto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(30px,6vw,100px);align-items:center;background:var(--lechuga);color:#fff}
 .acierto .menu button[aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
@@ -181,7 +196,7 @@ footer{padding:26px var(--lado);background:var(--tinta);color:#d5cfdd;font-size:
  .portada{grid-template-columns:1fr;padding-block:84px 70px;gap:34px}
  .dicho{display:contents}.portada h1{order:1}.frase{order:2;margin:-14px 0 0}.portada .descarga{order:2;margin:-4px 0 0}.mesa{order:3;width:min(100%,560px)}.portada .menu{order:4;margin-top:20px}.gramos{order:5;margin:0;max-width:none}
  .etiquetas b{font-size:13px;padding:4px 8px}.total{top:-3%;padding:8px 12px}
- .movil,.caja,.peso,.racha,.sudor,.acierto{grid-template-columns:minmax(0,1fr)}
+ .movil,.caja,.peso,.racha,.ritmo,.sudor,.acierto{grid-template-columns:minmax(0,1fr)}.pizza{width:min(100%,330px)}.ritmo .menu{gap:7px}.ritmo .menu button{padding-inline:10px}
  .movil .cuenta,.llama,.colores{justify-self:start}.movil .telefono{grid-column:auto;grid-row:auto}.telefono{height:760px;max-width:400px;justify-self:center}
  .caja .ticket{grid-column:auto;grid-row:auto;width:min(100%,340px);justify-self:center}.papel ol{min-height:0}
  .linea{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}.cinta{padding-right:0}

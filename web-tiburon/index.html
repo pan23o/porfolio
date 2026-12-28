@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000">
 <title>Tiburón, la app para apuntar tus entrenos</title>
 <link rel="canonical" href="https://pan23o.github.io/porfolio/web-tiburon/">
-<meta name="description" content="Tiburón te enseña lo que levantaste la última vez, cuenta el descanso y pasa tus kcal a KCALculator. Prueba la app aquí mismo.">
+<meta name="description" content="Apunta tus entrenos y cría un tiburón 3D que crece con lo que levantas. Prueba la app aquí mismo.">
 <meta property="og:title" content="Tiburón, la app para apuntar tus entrenos">
-<meta property="og:description" content="Apunta cada serie y caza tu récord. Prueba la app aquí mismo.">
+<meta property="og:description" content="Un tiburón que crece con lo que levantas. Prueba la app aquí mismo.">
 <meta property="og:url" content="https://pan23o.github.io/porfolio/web-tiburon/">
 <meta property="og:image" content="https://pan23o.github.io/porfolio/web-tiburon/portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,8 +28,19 @@
  </header>
  <h1><span>Caza tu</span> <span>récord</span></h1>
  <div class="pie enc">
-  <p>Tiburón apunta tus entrenos, te enseña lo que hiciste la última vez y cuenta el descanso por ti.</p>
+  <p>Apunta tus entrenos y mira crecer a tu tiburón, de bebé a rey del mar.</p>
   <button type="button" class="boton" id="muerde">Tócalo, si te atreves</button>
+ </div>
+</section>
+
+<section class="crece" id="crece">
+ <div class="enc">
+  <h2>Tu tiburón crece con lo que levantas</h2>
+  <p class="fase" role="status"><b id="fase">Bebé</b><span id="metros">40 cm</span><small id="como"></small></p>
+  <label class="mando"><span>Entrenos</span><output id="o-crece"></output><input type="range" id="m-crece" min="0" max="500" value="0"></label>
+  <div class="saltos" id="fases" role="group" aria-label="Las seis fases"></div>
+  <div class="brio"><p>Fuerza <b id="fuerza"></b> <span id="animo" role="status"></span></p><div class="tira" aria-hidden="true"><i id="barra"></i></div><button type="button" class="boton" id="entrena">Entrenar hoy</button><button type="button" class="boton hueco" id="falta">Faltar un día</button></div>
+  <p class="nota">Cuenta hecha con entrenos de 20 series y 7.000 kg. Los días de descanso que marques no le quitan fuerza.</p>
  </div>
 </section>
 
@@ -70,7 +81,7 @@
    <h2>…cuenta en KCALculator</h2>
    <p class="cifra" aria-live="polite"><b id="gasto"></b> kcal</p>
    <p id="platanos"></p>
-   <p>Guardas el entreno y allí aparece solo, con sus ejercicios, sus kilos y lo que has gastado. Se lo pasan dentro del móvil, sin internet.</p>
+   <p>Guardas el entreno y allí aparece solo, con sus ejercicios, sus kilos y lo que has gastado. Se lo pasan dentro del móvil, sin internet. Y tu peso es el mismo en las dos: lo cambias en una y sale en la otra.</p>
    <a class="boton negro" href="../web-kcalculator/">Ver KCALculator</a>
   </div>
  </div>
@@ -104,9 +115,10 @@
  </div>
  <div class="enc">
   <details><summary>¿Puedo traer lo que tengo en Hevy?</summary><p>Sí. Sacas el archivo CSV desde los ajustes de Hevy y Tiburón lo lee y te rehace las rutinas. También lee el archivo de medidas. Y si un día te quieres ir, exporta en ese mismo formato.</p></details>
+  <details><summary>¿Y si un día no puedo entrenar?</summary><p>Tu tiburón pierde un poco de fuerza, pero nunca tamaño. Marca tus días de descanso y esos no cuentan. Si entrenas, la recupera.</p></details>
   <details><summary>¿Quién ve mis entrenos?</summary><p>Tú. Sin cuenta, todo se queda en tu móvil. Si inicias sesión, tus entrenos, rutinas, medidas y objetivos se guardan también en internet, en Supabase. Las fotos no se suben nunca.</p></details>
   <details><summary>¿Hace falta una cuenta?</summary><p>No. Sirve para tener lo mismo en varios móviles, y es la misma cuenta que en KCALculator. Sin ella, la app puede guardar una copia automática en una carpeta del móvil.</p></details>
-  <details><summary>¿Qué hace falta para conectarla con KCALculator?</summary><p>Tener las dos en el mismo móvil, con KCALculator 6.6 o posterior. Si corriges o borras un entreno en Tiburón, allí cambia también.</p></details>
+  <details><summary>¿Qué hace falta para conectarla con KCALculator?</summary><p>Tener las dos en el mismo móvil, con KCALculator 6.6 o posterior. Para compartir también el peso, KCALculator 7.0 y Tiburón 1.9. Si corriges o borras un entreno en Tiburón, allí cambia también.</p></details>
   <details><summary>¿Las kcal son exactas?</summary><p>No, son una estimación. Salen de tu peso, el tiempo y lo duro que fue el entreno.</p></details>
   <details><summary>¿En qué móviles va?</summary><p>En Android 9 o posterior. La descarga ocupa unos 4 MB y luego se actualiza desde la propia app, con tu permiso.</p></details>
  </div>

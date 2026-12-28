@@ -49,10 +49,17 @@ for(const l of[1,-1]){
  aleta([-.24,-.1,l*.06],[-.31,-.16,l*.14],[-.41,-.18,l*.18],[-.37,-.13,l*.1],[-.39,-.08,l*.04],.009,[0,.93,l*.36]);
  malla(12,16,(u,v)=>{const a=u*Math.PI,b=v*6.28319;return[.8+.0205*Math.sin(a)*Math.cos(b),.034+.0195*Math.sin(a)*Math.sin(b),l*(.1105+.0165*Math.cos(a))*1,4]},1)}
 
-const VS=`attribute vec3 p,n;attribute vec2 d;uniform mat4 mv;uniform vec2 pr;uniform vec3 o;uniform float t,cabeza,cola,jaw,fuerza,aleteo,ladeo;varying vec3 vn,vp,vo;varying float vd;
+const VS=`attribute vec3 p,n;attribute vec2 d;uniform mat4 mv;uniform vec2 pr;uniform vec3 o;uniform highp float cria;uniform float t,cabeza,cola,jaw,fuerza,aleteo,ladeo,gordo;varying vec3 vn,vp,vo;varying float vd;
 void main(){vec3 q=p,m=n;vo=p;if(d.x>2.5&&d.x<3.5)q.y=mix(-.039,q.y,mix(.3,1.,smoothstep(0.,.22,jaw)));
+ // de bebé: ojos enormes, casi sin dientes y aletas cortas
+ if(d.x>3.5&&d.x<4.5){vec3 o=vec3(.8,.034,sign(p.z)*.1105);q=o+(q-o)*vec3(1.+1.9*cria,1.+1.9*cria,1.+1.1*cria)+vec3(-.03,.004,sign(p.z)*.012)*cria;}
+ if(d.x>2.5&&d.x<3.5)q.y=mix(q.y,-.039,cria*.85);
+ if(d.x>.5&&d.x<1.5){if(p.y>.17&&p.x>-.4){q.y=.17+(q.y-.17)*(1.-.5*cria);q.x+=.06*cria*(p.y-.17);}if(p.x<-.75)q.y=.03+(q.y-.03)*(1.-.35*cria);float l=max(abs(p.z)-.12,0.);q.z-=sign(p.z)*l*.55*cria;q.y+=l*.3*cria*step(.12,abs(p.z));}
  float a=mix(jaw*.13*smoothstep(.45,.95,p.x)*step(p.x,2.),-jaw*.64,d.y);if(p.x<.45&&d.y<.01)a=0.;
  vec2 h=vec2(.53,-.012),r=q.xy-h;float c=cos(a),s=sin(a);q.xy=h+vec2(c*r.x-s*r.y,s*r.x+c*r.y);m.xy=vec2(c*m.x-s*m.y,s*m.x+c*m.y);
+ q.yz*=1.+gordo*smoothstep(.56,.2,p.x)*smoothstep(-.9,-.2,p.x);q=mix(q,vec3(.25,0.,0.)+(q-vec3(.25,0.,0.))*vec3(1.22,1.62,1.62),cria*smoothstep(-.25,.5,p.x));
+ {float w=cria*smoothstep(-.25,.5,p.x);m=normalize(m/vec3((1.+.22*w)*(1.-.5*cria*smoothstep(.62,.7,q.x))*(1.-.44*cria*step(p.x,0.)),vec2((1.+.62*w)*(1.+.1*cria*smoothstep(-.75,.1,p.x)*smoothstep(.7,.2,p.x)))));}
+ q.x-=max(q.x-.66,0.)*.5*cria;q.x*=1.-.44*cria*step(p.x,0.);q.yz*=1.+.1*cria*smoothstep(-.75,.1,p.x)*smoothstep(.7,.2,p.x);
  // las aletas de los lados ceden con el agua y se cruzan al girar
  float sp=max(abs(p.z)-.15,0.);if(d.x>.5&&d.x<1.5)q.y+=sp*sp*(.55*aleteo+sign(p.z)*ladeo*1.1);
  // onda que nace en la cabeza y crece hacia la cola, más la curva del giro
@@ -63,16 +70,20 @@ void main(){vec3 q=p,m=n;vo=p;if(d.x>2.5&&d.x<3.5)q.y=mix(-.039,q.y,mix(.3,1.,sm
  float g=atan(dz),C=cos(g),S=sin(g),pz=q.z;q=vec3(q.x-S*pz,q.y,z+C*pz);m=vec3(C*m.x-S*m.z,m.y,S*m.x+C*m.z);
  vec4 e=mv*vec4(q,1.);vp=e.xyz;vn=mat3(mv)*m;vd=d.x;gl_Position=vec4(e.x*pr.x+o.x*-e.z,e.y*pr.y+o.y*-e.z,-e.z-.2,-e.z);}`;
 const FS=`#extension GL_OES_standard_derivatives:enable
-precision highp float;varying vec3 vn,vp,vo;varying float vd;uniform float t,luz,bajo,escala;uniform vec3 niebla;
+precision highp float;varying vec3 vn,vp,vo;varying float vd;uniform float t,luz,bajo,escala,marcas,fiera,palido,cria;uniform vec3 niebla,tono;
+float raja(vec2 p,vec2 a,vec2 b){vec2 q=b-a;float h=clamp(dot(p-a,q)/dot(q,q),0.,1.);return smoothstep(.0075*(1.-abs(h-.5)*1.5),.0015,length(p-a-q*h));}
 float az(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ru(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(az(i),az(i+vec3(1,0,0)),f.x),mix(az(i+vec3(0,1,0)),az(i+vec3(1,1,0)),f.x),f.y),mix(mix(az(i+vec3(0,0,1)),az(i+vec3(1,0,1)),f.x),mix(az(i+vec3(0,1,1)),az(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float ca(vec2 q){float v=0.;for(int i=0;i<3;i++){float f=float(i);q+=vec2(sin(q.y*1.7+t*.35+f),cos(q.x*1.5-t*.3+f*2.));v+=abs(sin(q.x+q.y));}return pow(1.-v/3.,2.4);}
-void main(){vec3 n=normalize(vn),v=normalize(-vp);if(dot(n,v)<0.)n=-n;
+void main(){vec3 n=normalize(vn),v=normalize(-vp);if(vd<.5){n=-n;float w=dot(n,v);if(w<0.)n=normalize(n-v*w*1.02);}else if(dot(n,v)<0.)n=-n;   // en el borde de la piel, sin destellos
+
+ // la aleta del lomo, mordida
+ if(fiera>.4&&vd>.5&&vd<1.5&&vo.y>.2&&vo.x>-.2){float m=min(length((vo.xy-vec2(-.035,.355))*vec2(1.,1.5))-.03,length((vo.xy-vec2(-.028,.27))*vec2(1.,1.4))-.017);if(m<0.)discard;}
  bool piel=vd<.5,al=vd>.5&&vd<1.5,boca=vd>1.5&&vd<2.5,di=vd>2.5&&vd<3.5,ojo=vd>3.5&&vd<4.5,enc=vd>4.5&&vd<5.5,mej=vd>5.5;
  float px=length(fwidth(vo)),r1=ru(vo*9.),r2=ru(vo*vec3(26.,34.,34.)),r3=ru(vo*vec3(120.,190.,190.)),fino=smoothstep(.012,.003,px);
  float lejos=smoothstep(.0045,.0016,px);float alt=(r2-.5)*.0017+(r3-.5)*.0005*fino,branq=0.,naris=0.;
  if(piel){float y=vo.y+.012,lim=smoothstep(.118,.085,abs(y));
-  for(int i=0;i<5;i++){float fi=float(i),x0=.452-fi*.034+y*.1+y*y*1.6,dx=vo.x-x0;branq=max(branq,smoothstep(.0065,.001,abs(dx))*lim*smoothstep(.10-.004*fi,.08,abs(y)));alt+=.0055*lejos*lim*smoothstep(-.03,0.,dx-.002)*smoothstep(.006,0.,dx-.002)*step(.05,abs(vo.z));}
+  for(int i=0;i<5;i++){float fi=float(i),x0=.452-fi*.034+y*.1+y*y*1.6,dx=vo.x-x0;branq=max(branq,(1.-.65*cria)*smoothstep(.0065,.001,abs(dx))*lim*smoothstep(.10-.004*fi,.08,abs(y)));alt+=.0055*lejos*lim*smoothstep(-.03,0.,dx-.002)*smoothstep(.006,0.,dx-.002)*step(.05,abs(vo.z));}
   alt-=.006*branq*lejos;alt*=smoothstep(.997,.975,vo.x);
   naris=smoothstep(.011,.004,length((vo.xy-vec2(.94,-.004))*vec2(1.,1.9)+vec2(0.,(vo.x-.94)*.6)))*step(.02,abs(vo.z));alt-=.004*naris;
   alt-=.0014*smoothstep(.006,.0,abs(vo.y-.045-.02*sin(vo.x*2.)))*smoothstep(.4,.2,vo.x);}
@@ -85,7 +96,12 @@ void main(){vec3 n=normalize(vn),v=normalize(-vp);if(dot(n,v)<0.)n=-n;
  float esp=38.,bri=.34;
  if(al){c=lomo*(1.05-.25*smoothstep(.1,.5,abs(vo.z)+max(vo.y,0.)*.8));if(vo.y<-.05&&vo.z*vo.z>.01){c=mix(c,pan*.8,smoothstep(.12,-.12,dot(n,vec3(0.,1.,0.))));c=mix(c,vec3(.03,.035,.05),smoothstep(.5,.62,abs(vo.z)));}}
  c*=1.-.9*branq;c*=1.-.85*naris;
- if(piel){float oj=length((vo.xy-vec2(.8,.034))*vec2(1.,1.05));c*=mix(1.,.35,smoothstep(.036,.021,oj)*step(.06,abs(vo.z)));}
+ if(piel){float oj=length((vo.xy-vec2(.8,.034))*vec2(1.,1.05));c*=mix(1.,.35,smoothstep(.036,.021,oj)*(1.-cria)*step(.06,abs(vo.z)));}
+ if(piel||al)c*=mix(vec3(1.),tono,1.-vientre*.75*float(piel));
+ if(piel&&marcas>.01){vec2 m=vo.xy+vec2(0.,(r2-.5)*.012);float k=0.;if(vo.z>0.){k=max(raja(m,vec2(.3,.12),vec2(.12,.02)),raja(m,vec2(.24,.13),vec2(.07,.035)));k=max(k,step(.6,marcas)*raja(m,vec2(.18,.135),vec2(.02,.05)));k=max(k,step(.6,marcas)*raja(m,vec2(.74,.1),vec2(.6,.045)));k=max(k,step(.9,marcas)*max(raja(m,vec2(.9,.045),vec2(.84,.008)),raja(m,vec2(-.2,.09),vec2(-.42,.03))));}else{k=raja(m,vec2(.05,.11),vec2(-.16,.03));k=max(k,raja(m,vec2(.66,.1),vec2(.56,.05)));k=max(k,step(.6,marcas)*max(raja(m,vec2(-.02,.12),vec2(-.24,.05)),raja(m,vec2(.3,.13),vec2(.16,.03))));k=max(k,step(.9,marcas)*raja(m,vec2(.88,.05),vec2(.78,.09)));}c=mix(c,vec3(.55,.48,.52),k*min(1.,marcas+.25)*.8);}
+ if(piel)c*=1.+.45*vientre*smoothstep(0.,.6,fiera);
+ if(piel){float mo=smoothstep(.075,.02,length((vo.xy-vec2(.63,.015))*vec2(1.,1.25)))*step(.08,abs(vo.z));c=mix(c,vec3(.95,.42,.5),mo*.55*smoothstep(.5,1.,cria));}
+ if(piel||al){float gr=dot(c,vec3(.33));c=mix(c,vec3(gr*1.25+.05),palido*.75);}
  float hondo=smoothstep(.52,.84,vo.x);
  if(boca){c=mix(vec3(.018,.003,.006),vec3(.36,.085,.105),hondo)*(.75+.5*r2);esp=24.;bri=.3*hondo;}
  if(enc){c=vec3(.40,.105,.125)*(.75+.5*r2);esp=30.;bri=.5;}
@@ -100,6 +116,8 @@ void main(){vec3 n=normalize(vn),v=normalize(-vp);if(dot(n,v)<0.)n=-n;
  if(!boca&&!enc&&!mej)col+=(c*1.6+.05)*vec3(.62,.76,1.)*ca(vo.xz*5.5+vec2(vo.y*2.,0.))*max(n.y,0.)*1.05*luz*(di||ojo?0.:1.);
  col+=vec3(.75,.86,1.)*(pow(max(dot(n,H),0.),esp)*bri+pow(max(dot(n,H),0.),7.)*.05)*luz*(.55+.9*r2)*(.6+.4*fr);
  col+=vec3(.20,.34,.85)*fr*(.12+arr*.95)*(boca||mej?.12:1.);
+ // brillo grande en el ojo de bebé
+ if(ojo)col+=vec3(1.5)*cria*(smoothstep(.0075,.0055,length(vo.xy-vec2(.8065,.0415)))+.5*smoothstep(.004,.0025,length(vo.xy-vec2(.793,.0265))));
  float f=clamp((-vp.z-3.4)*bajo,0.,.93);col=mix(col,niebla,f);
  col=pow(col/(1.+col*.16),vec3(.84));gl_FragColor=vec4(col,1.);}`;
 /* motas que flotan */
@@ -124,7 +142,7 @@ return function(lienzo){
   const R=[cy*cp,-cy*sp*cr+sy*sr,cy*sp*sr+sy*cr, sp,cp*cr,-cp*sr, -sy*cp,sy*sp*cr+cy*sr,-sy*sp*sr+cy*cr].map(v=>v*e);
   g.uniformMatrix4fv(S.u.mv,false,[R[0],R[3],R[6],0,R[1],R[4],R[7],0,R[2],R[5],R[8],0,0,0,-cam+q.z,1]);
   g.uniform2f(S.u.pr,F/as,F);g.uniform3f(S.u.o,q.x,q.y,0);
-  g.uniform1f(S.u.t,q.fase);g.uniform1f(S.u.cabeza,q.cabeza||0);g.uniform1f(S.u.cola,q.cola||0);g.uniform1f(S.u.aleteo,q.aleteo||0);g.uniform1f(S.u.ladeo,q.ladeo||0);g.uniform1f(S.u.escala,e);g.uniform1f(S.u.jaw,q.jaw);g.uniform1f(S.u.fuerza,q.fuerza??1);g.uniform1f(S.u.luz,q.luz);g.uniform1f(S.u.bajo,q.bruma||.12);g.uniform3fv(S.u.niebla,q.niebla||[.03,.06,.2]);
+  g.uniform1f(S.u.t,q.fase);g.uniform1f(S.u.cabeza,q.cabeza||0);g.uniform1f(S.u.cola,q.cola||0);g.uniform1f(S.u.aleteo,q.aleteo||0);g.uniform1f(S.u.ladeo,q.ladeo||0);g.uniform1f(S.u.escala,e);g.uniform1f(S.u.jaw,q.jaw);g.uniform1f(S.u.fuerza,q.fuerza??1);g.uniform1f(S.u.luz,q.luz);g.uniform1f(S.u.bajo,q.bruma||.12);const o=q.forma||{};for(const k of['gordo','cria','marcas','fiera','palido'])g.uniform1f(S.u[k],o[k]||0);g.uniform3fv(S.u.tono,o.tono||[1,1,1]);g.uniform3fv(S.u.niebla,q.niebla||[.03,.06,.2]);
   pon(bv,S.a('p'),3);pon(bn,S.a('n'),3);pon(bd,S.a('d'),2);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,bi);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0);
  }
  return{dibuja,talla,vertices:V.length/3};
