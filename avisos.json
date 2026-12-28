@@ -1,17 +1,15 @@
 {
  "latest": {
-  "code": 102,
-  "label": "1.2",
-  "sha": "83a3b9759c6209a0cbc3dbbf3f3580b378f2a724c35d5a3aa6fa3352dc30d0ca",
-  "size": 3197529,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.2.apk",
+  "code": 103,
+  "label": "1.3",
+  "sha": "8029929a735afe56a90c9a78101d3048592eb489e89fce84e370a2dcacaf7216",
+  "size": 4257927,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.3.apk",
   "notes": [
-   "Todos los ejercicios tienen ya su dibujo",
-   "La app se actualiza desde dentro, con tu permiso",
-   "Cronómetro para planchas y series por tiempo",
-   "Botones en el aviso de descanso: −15 s, +15 s y saltar",
-   "Reparto muscular comparado con antes",
-   "Copia automática en la carpeta que elijas"
+   "Dibujos nuevos: muñeco gris con el músculo que trabaja en rojo",
+   "Pantallas nuevas: Inicio, Entrenamiento y Perfil",
+   "Entreno más claro, con descanso y nota en cada ejercicio",
+   "Buscador a pantalla completa con filtros y recientes"
   ]
  }
 }
