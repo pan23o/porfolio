@@ -1,15 +1,18 @@
 {
  "bases": {
-  "1af3b454e0c688e4314abd051fb73a2476bf4bb0c993c8e51e09c23edd2607d7": 60
+  "1af3b454e0c688e4314abd051fb73a2476bf4bb0c993c8e51e09c23edd2607d7": 60,
+  "ecb1ec5b5299d7b29dabc04f5af5c68ac802171c847473769a848109befc0974": 61
  },
  "latest": {
-  "code": 60,
-  "label": "6.0",
-  "sha": "1af3b454e0c688e4314abd051fb73a2476bf4bb0c993c8e51e09c23edd2607d7",
-  "size": 411167555,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.0/KCALculator-6.0.apk",
+  "code": 61,
+  "label": "6.1",
+  "sha": "ecb1ec5b5299d7b29dabc04f5af5c68ac802171c847473769a848109befc0974",
+  "size": 411183940,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.1/KCALculator-6.1.apk",
   "notes": [
-   "La IA de las fotos es bastante más grande y acierta más platos."
+   "Ahora cuenta las kcal de los entrenos que guarda Samsung Health. Dale el permiso nuevo en Perfil → Health Connect.",
+   "Un entreno de Hevy ya no tapa los pasos del resto del día.",
+   "Si Android no enseña la ventana de permisos, la app abre el ajuste directamente."
   ]
  }
 }
