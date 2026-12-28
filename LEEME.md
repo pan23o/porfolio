@@ -1,6 +1,6 @@
 # Tiburón: paquete para la web
 
-- `app/index.html`: la app de verdad con datos inventados, todo en un solo archivo de 4,9 MB, dibujos incluidos. Sin peticiones a internet, sin pushState y sin guardar nada; al recargar vuelve al principio. Fechas respecto a hoy. Se ve bien desde 340 px.
+- `app/index.html`: la app de verdad con datos inventados, todo en un solo archivo de 5 MB, dibujos incluidos. Sin peticiones a internet, sin pushState y sin guardar nada; al recargar vuelve al principio. Fechas respecto a hoy. Se ve bien desde 340 px.
   Pantallas: `#entreno` (a medias y con el descanso corriendo), `#rutinas`, `#historial` (pestaña Inicio), `#progreso` (pestaña Perfil), `#ejercicios`. El resumen del año se abre desde el botón azul de Inicio (diciembre y enero) o con `A.resumen()`.
 - `marca/`: logo, logo pequeño (32 px o menos), marino, icono y la aleta del descanso.
 - `letra/`: Archivo variable (woff2) y su licencia, SIL OFL 1.1.
@@ -12,11 +12,11 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 1.4)
+## Qué hace (versión 1.5)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Rutinas en carpetas y ocho programas hechos.
-- 226 ejercicios en español con pasos, error que evitar y mapa muscular; 220 con dibujo: un muñeco gris con el músculo que trabaja en rojo, casi todos animados. Y los que tú crees, con foto.
+- 230 ejercicios en español con pasos, error que evitar y mapa muscular; 224 con dibujo: un muñeco gris con el músculo que trabaja en rojo, casi todos animados. Y los que tú crees, con foto.
 - Historial con calendario, récords, 1RM estimado, gráficas, racha y series por músculo.
 - Racha semanal, calendario del año, informe de cada mes y resumen del año a pantalla completa, con el tiburón 3D de la web, que sigue el dedo y caza peces.
 - Fotos en los entrenos y de progreso. Tarjeta para compartir un entreno o el año.
@@ -26,7 +26,7 @@ Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por de
 - Se actualiza sola desde la app, con tu permiso.
 - Calculadora de discos y de calentamiento. Kilos o libras.
 - Kcal de cada entreno, estimadas con el peso, el tiempo y el esfuerzo. Las manda a KCALculator (con KCALculator 6.6 o posterior) y a Health Connect.
-- Importa el CSV de Hevy (también en español, y compartiéndolo desde Hevy), recrea las rutinas y exporta en el mismo formato. Copia de seguridad en un archivo.
+- Importa los CSV de Hevy, entrenos y medidas (también en español, y compartiéndolo desde Hevy), recrea las rutinas y exporta en el mismo formato. Copia de seguridad en un archivo.
 
 No tiene: red social, vídeos de los ejercicios, versión para iPhone ni para reloj, ni copia en la nube.
 
