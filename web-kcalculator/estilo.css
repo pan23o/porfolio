@@ -28,6 +28,7 @@ section:not(.portada):before{content:"";position:absolute;top:-1px;left:var(--b)
 
 .boton{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:10px 24px;border-radius:12px;background:var(--sol);color:var(--tinta);font-weight:750;text-decoration:none;transition:translate .15s}
 .boton:hover{translate:0 -2px}.boton:active{translate:0 1px}
+.descarga{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px}.descarga .boton{margin:0;background:var(--tinta);color:#fff}.descarga small{font-size:16px;font-weight:650}
 .menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .menu button{min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid currentColor;font-weight:700;font-size:16px}
 .menu button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
@@ -165,7 +166,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .dudas details{border-top:2px solid var(--tinta)}.dudas details:last-child{border-bottom:2px solid var(--tinta)}
 .dudas summary{padding:16px 0;font-weight:750;font-size:1.15rem;cursor:pointer}
 .dudas p{padding:0 0 20px;max-width:60ch}
-.final .boton{background:var(--tinta);color:#fff}
+.final .boton{background:var(--tinta);color:#fff}.final .otras{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
 footer{padding:26px var(--lado);background:var(--tinta);color:#d5cfdd;font-size:15px}
 .sin{padding:20px;background:#fff}
 
@@ -178,7 +179,7 @@ footer{padding:26px var(--lado);background:var(--tinta);color:#d5cfdd;font-size:
  .quieta{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:34px;padding-block:78px 7svh}.tele3d{--w:min(56vw,24svh);justify-self:center;align-self:end;margin:0}.etapas{min-height:178px}.etapas p{margin-top:12px;font-size:1.1rem}
  section{padding-block:120px 80px}
  .portada{grid-template-columns:1fr;padding-block:84px 70px;gap:34px}
- .dicho{display:contents}.portada h1{order:1}.frase{order:2;margin:-14px 0 0}.mesa{order:3;width:min(100%,560px)}.portada .menu{order:4;margin-top:20px}.gramos{order:5;margin:0;max-width:none}
+ .dicho{display:contents}.portada h1{order:1}.frase{order:2;margin:-14px 0 0}.portada .descarga{order:2;margin:-4px 0 0}.mesa{order:3;width:min(100%,560px)}.portada .menu{order:4;margin-top:20px}.gramos{order:5;margin:0;max-width:none}
  .etiquetas b{font-size:13px;padding:4px 8px}.total{top:-3%;padding:8px 12px}
  .movil,.caja,.peso,.racha,.sudor,.acierto{grid-template-columns:minmax(0,1fr)}
  .movil .cuenta,.llama,.colores{justify-self:start}.movil .telefono{grid-column:auto;grid-row:auto}.telefono{height:760px;max-width:400px;justify-self:center}

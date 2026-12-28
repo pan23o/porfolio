@@ -148,6 +148,11 @@ document.fonts.ready.then(()=>{pesa();sirve(0,true)});
   addEventListener('scroll',mira,{passive:true});addEventListener('resize',mira);mira()}}
 document.addEventListener('click',e=>{if(e.target.closest('summary,a.boton'))pop(330)});
 
+/* la descarga: siempre la última versión publicada. Si esto falla, queda la que va escrita en la página */
+fetch('https://raw.githubusercontent.com/pan23o/porfolio/kcalculator-avisos/avisos.json').then(r=>r.json()).then(({latest:v})=>{
+ if(!/^https:\/\/github\.com\/pan23o\/porfolio\/releases\/download\/[\w.-]+\/[\w.-]+\.apk$/.test(v.url))return;
+ document.querySelectorAll('.baja').forEach(a=>a.href=v.url);document.querySelectorAll('.pesa').forEach(s=>s.textContent=`Versión ${v.label}, ${Math.round(v.size/1e6)} MB`)}).catch(()=>{});
+
 /* la semana de Tiburón: la aleta cruza y deja cada entreno en su día */
 {const DIAS=[['L','lunes',320],['M','martes',285],['X','miércoles',0],['J','jueves',360],['V','viernes',0],['S','sábado',449],['D','domingo',0]],ol=$('semana'),al=$('aleta');
  ol.innerHTML=DIAS.map(d=>`<li style="--k:${d[2]/449}">${d[2]?`<b>${d[2]}</b><i></i>`:''}<span class="dia" title="${d[1]}">${d[0]}</span></li>`).join('');
