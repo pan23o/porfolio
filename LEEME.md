@@ -32,8 +32,8 @@ Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por de
 - Kcal de cada entreno, estimadas con el peso, el tiempo y el esfuerzo. Las manda a KCALculator (con KCALculator 6.6 o posterior) y a Health Connect.
 - Importa el CSV de Hevy (también en español, y compartiéndolo desde Hevy), recrea las rutinas y exporta en el mismo formato. Copia de seguridad en un archivo.
 
-No tiene: red social, vídeos de los ejercicios, versión para iPhone ni para reloj, ni copia en la nube.
+No tiene: red social, vídeos de los ejercicios, versión para iPhone ni para reloj.
 
 ## Datos
-Android 9 o posterior. APK de 4,3 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas. Todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
+Android 9 o posterior. APK de 4,3 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas y, si inicias sesión, para sincronizar. Sin cuenta, todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
 Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el músculo en rojo: **la web tiene que llevar visible «Exercise data by RepDB (repdb.co)» con enlace a https://repdb.co**. No se pueden usar como referencia para generar imágenes con IA ni ofrecer sueltos. El cuerpo es de react-native-body-highlighter (MIT).
