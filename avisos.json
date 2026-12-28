@@ -9,18 +9,19 @@
   "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062": 66,
   "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c": 67,
   "112b5d62272e53e6664d5da8bed082180bb9d308c1868a465389560737412b0f": 68,
-  "02532ad9f138a6768f5333602daa30bf6272a497e52ce2b222a6d6d4a7c3b886": 70
+  "02532ad9f138a6768f5333602daa30bf6272a497e52ce2b222a6d6d4a7c3b886": 70,
+  "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c": 71
  },
  "latest": {
-  "code": 70,
-  "label": "7.0",
-  "sha": "02532ad9f138a6768f5333602daa30bf6272a497e52ce2b222a6d6d4a7c3b886",
-  "size": 411224897,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-7.0/KCALculator-7.0.apk",
+  "code": 71,
+  "label": "7.1",
+  "sha": "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c",
+  "size": 411228996,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-7.1/KCALculator-7.1.apk",
   "notes": [
-   "Elige tu déficit (5, 10, 15 o 20 %) en Perfil, Mi objetivo.",
-   "Los días que entrenas cambian tus kcal y macros, y ves la proteína que te falta. La semana enseña más datos.",
-   "Tu peso es el mismo en KCALculator y en Tiburón. Quedan solo los colores que comparten las dos."
+   "Desde ahora las actualizaciones bajan solo lo nuevo: casi siempre pocos MB en vez de 411.",
+   "Tiburón 2.0 enseña un resumen semanal de lo que comes y entrenas.",
+   "Arreglado: si cerrabas la app justo después de apuntar, podía perderse lo último."
   ]
  }
 }
