@@ -5,18 +5,19 @@
   "444672fe410d1cf4886d0b97ffdaebe38eff9d4c053f3adccc43d5abace8a89e": 62,
   "b3a12ab8f046af0552ba9c3878527bfd671389eb3c6380048f4ca9a34e326817": 63,
   "8cdba349f6633edc6f29586a2a6666d0c37a327f7bfbf3ffec596cf664da3000": 64,
-  "8168af278657b95c44cf4d2233a649cb5c60b71b04ade261175c9dcbe6093214": 65
+  "8168af278657b95c44cf4d2233a649cb5c60b71b04ade261175c9dcbe6093214": 65,
+  "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062": 66
  },
  "latest": {
-  "code": 65,
-  "label": "6.5",
-  "sha": "8168af278657b95c44cf4d2233a649cb5c60b71b04ade261175c9dcbe6093214",
-  "size": 411208516,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.5/KCALculator-6.5.apk",
+  "code": 66,
+  "label": "6.6",
+  "sha": "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062",
+  "size": 411212611,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.6/KCALculator-6.6.apk",
   "notes": [
-   "Conexiones: una sola pantalla, con un botón por app.",
-   "Hevy: conexión directa y automática con Hevy Pro, sin Health Connect.",
-   "Menos texto en toda la app."
+   "Tiburón: tus entrenos entran solos, con sus series y sus kcal.",
+   "Hevy desaparece de la app. Tu historial se conserva.",
+   "Cada entreno cuenta una sola vez, aunque también lo registre el reloj."
   ]
  }
 }
