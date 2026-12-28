@@ -1,16 +1,13 @@
 {
  "latest": {
-  "code": 200,
-  "label": "2.0",
-  "sha": "d943c04948c470d57fe79f49517c24fcfd7a05e676b94fe8349d27da22073a0d",
-  "size": 4368822,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.0.apk",
+  "code": 201,
+  "label": "2.1",
+  "sha": "f6574e72a6260fbf4c0fde52e29997cb66c984a8e8c4387ab3f5af21b87b8658",
+  "size": 4369470,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.1.apk",
   "notes": [
-   "Tu tiburón: nace cría y crece con tus kilos, series y récords hasta megalodón. Tócalo y muerde",
-   "Si fallas un día pierde un poco de fuerza. Marca tus días de descanso y esos no cuentan",
-   "Mira cómo ha crecido desde tu primer entreno, y al acabar cada uno",
-   "El aviso de fin de descanso dice ejercicio, kilos y repeticiones: se lee en la pulsera",
-   "Comida y entreno: tu semana junto a KCALculator (con KCALculator 7.1)"
+   "Tu tiburón evoluciona mejor: de un bebé cabezón y con ojazos a un tiburón blanco feroz y lleno de cicatrices",
+   "Fases nuevas: bebé, cría, joven, gran blanco, fiera y rey del mar, con tamaños de tiburón de verdad"
   ]
  }
 }
