@@ -7,18 +7,19 @@
   "8cdba349f6633edc6f29586a2a6666d0c37a327f7bfbf3ffec596cf664da3000": 64,
   "8168af278657b95c44cf4d2233a649cb5c60b71b04ade261175c9dcbe6093214": 65,
   "d4f7bf602e33125f0aa8acdb766c780c25af43eaab2b57612ecf8668dcfb1062": 66,
-  "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c": 67
+  "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c": 67,
+  "112b5d62272e53e6664d5da8bed082180bb9d308c1868a465389560737412b0f": 68
  },
  "latest": {
-  "code": 67,
-  "label": "6.7",
-  "sha": "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c",
-  "size": 411212612,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.7/KCALculator-6.7.apk",
+  "code": 68,
+  "label": "6.8",
+  "sha": "112b5d62272e53e6664d5da8bed082180bb9d308c1868a465389560737412b0f",
+  "size": 411220804,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.8/KCALculator-6.8.apk",
   "notes": [
-   "Tiburón: entra todo tu historial, cada entreno en su día.",
-   "Si Hevy o el reloj apuntan el mismo entreno, cuenta solo el de Tiburón.",
-   "Cambiar o borrar un entreno en Tiburón corrige también los días pasados."
+   "Siete temas nuevos: Tiburón, Negro, Grafito, Blanco, Orilla, Sangre y Selva.",
+   "Elige el tuyo en Perfil, al tocar tu nombre.",
+   "Tus entrenos de Tiburón se leen también nada más abrir la app."
   ]
  }
 }
