@@ -1,14 +1,15 @@
 {
  "latest": {
-  "code": 107,
-  "label": "1.7",
-  "sha": "1bbe10e4a7dd1fd95e965e62fe158fc675cdf57d4c2dd2ed740d95fd1571d6de",
-  "size": 4347510,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.7.apk",
+  "code": 108,
+  "label": "1.8",
+  "sha": "eeff75b55ac1926f1900f7e2d084b1d86971807868dbe1628e3425f5f9eacc80",
+  "size": 4352186,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.8.apk",
   "notes": [
-   "Inicia sesión con la misma cuenta que en KCALculator",
-   "Tus entrenos, rutinas, medidas y objetivos, iguales en todos tus móviles",
-   "Funciona sin cuenta y sin internet, como siempre"
+   "Ocho temas de color, en Ajustes: Negro, Grafito, Blanco, KCAL y más",
+   "Tu foto y tu nombre arriba, con la racha",
+   "Botón para recuperar la contraseña",
+   "El recordatorio de entreno ya no tapa el aviso de versión nueva"
   ]
  }
 }
