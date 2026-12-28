@@ -1,0 +1,164 @@
+'use strict';
+const SILUETA = 'M50 4C57 4 60 9 60 15C60 21 57 25 56 27L56 31C62 35 72 35 77 40C81 45 81 53 82 60C85 68 87 76 88 86L91 98L87 105L83 98L80 86C77 78 75 70 73 62C72 70 69 78 68 86C71 96 73 106 72 118C71 128 69 134 69 142C70 152 69 164 66 178L66 186L70 192L58 192L57 180C56 166 56 154 57 144C55 130 53 116 50 108Z'
+const FRENTE = {
+  trapecio: 'M56 30L68 35L52 35Z', hombro: 'M69 36C77 37 80 43 80 51L73 49C71 44 69 40 66 37Z', pecho: 'M51 37L65 38C69 42 71 47 71 51C67 57 58 58 51 55Z',
+  biceps: 'M74 51L80 53C82 59 82 65 82 69L77 70C75 64 73 58 74 51Z', antebrazo: 'M78 72L83 71C86 78 87 86 87 94L84 96C81 88 79 80 78 72Z', abdomen: 'M51 58L59 59C61 70 60 82 57 96L51 102Z',
+  oblicuos: 'M61 59L70 56C69 66 67 75 66 84L60 90C62 80 63 70 61 59Z', cuadriceps: 'M58 102L68 90C72 104 71 120 67 138L60 139C57 126 57 114 58 102Z', aductores: 'M51 105L56 103C56 114 56 122 57 132C54 124 52 114 51 105Z', abductores: 'M68 86L70 92L71 104L69 97L66 90Z', gemelos: 'M59 144L67 144C69 156 67 166 64 176L60 176C58 166 58 154 59 144Z'
+}
+const ESPALDA = {
+  trapecio: 'M51 28L56 29L67 35C61 40 56 50 51 60Z', hombro: 'M69 36C77 37 80 43 80 51L73 49C71 44 69 40 67 37Z', espalda: 'M66 38C70 42 71 46 71 51L57 56C59 48 62 42 66 38Z', triceps: 'M74 51L80 53C82 59 82 65 82 69L77 70C75 64 73 58 74 51Z',
+  antebrazo: 'M78 72L83 71C86 78 87 86 87 94L84 96C81 88 79 80 78 72Z', dorsal: 'M56 58L71 53C71 62 68 71 66 78L56 74L52 63Z', lumbar: 'M51 66L55 76L66 80L66 85L51 88Z', gluteo: 'M51 90L66 87C71 94 71 102 68 108C62 112 54 111 51 107Z',
+  isquios: 'M54 113C60 114 66 113 70 110C70 122 69 130 67 140L59 140C56 130 54 122 54 113Z', gemelos: 'M58 143L68 143C70 153 68 162 65 168L60 168C57 160 57 151 58 143Z', abductores: 'M67 84L70 92L71 101L69 95L66 86Z'
+}
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nf=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2,useGrouping:'always'});
+const grupo=(caja,lista,f)=>{lista.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{marca(caja,i);f(i)};caja.append(b)});marca(caja,0)};
+const marca=(caja,i)=>[...caja.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+/* el tiburón: una postura por sección y, entre medias, nada de una a otra */
+const estrecho=()=>innerWidth<=900,mez=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t);
+const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 90 a ti
+ inicio:[{x:.05,y:-.3,z:.5,yaw:38,pitch:-8,roll:9,talla:1.36,jaw:.35},{x:-.02,y:-.1,z:.4,yaw:59,pitch:-9,roll:10,talla:.9,jaw:.4}],
+ series:[{x:.5,y:-.02,z:0,yaw:118,pitch:-4,roll:-6,talla:1.45,jaw:.12},{x:.08,y:.42,z:0,yaw:118,pitch:-4,roll:-6,talla:.85,jaw:.12}],
+ app:[{x:.52,y:.42,z:-1.6,yaw:186,pitch:5,roll:0,talla:1.5,jaw:0},{x:0,y:-.25,z:-3,yaw:180,pitch:5,roll:0,talla:.8,jaw:0}],
+ sale:[{x:-1.9,y:-.45,z:0,yaw:270,pitch:0,roll:0,talla:1.02,jaw:.1},{x:-2.8,y:-.1,z:0,yaw:270,pitch:0,roll:0,talla:.62,jaw:.1}],
+ kcal:[{x:.02,y:-.63,z:.3,yaw:354,pitch:4,roll:5,talla:1.02,jaw:.4},{x:-.02,y:.12,z:0,yaw:336,pitch:-14,roll:5,talla:.62,jaw:.45}],
+ fuera:[{x:2.6,y:-.3,z:.3,yaw:360,pitch:4,roll:0,talla:1.02,jaw:0},{x:3.4,y:.1,z:0,yaw:360,pitch:0,roll:0,talla:.62,jaw:0}],
+ musculos:[{x:-.4,y:.5,z:-4.5,yaw:540,pitch:0,roll:0,talla:1.5,jaw:0},{x:.1,y:-.3,z:-8,yaw:540,pitch:0,roll:0,talla:1.2,jaw:0}],
+ dudas:[{x:.5,y:-.3,z:-5,yaw:372,pitch:0,roll:0,talla:1.4,jaw:0},{x:.4,y:-.2,z:-9,yaw:372,pitch:0,roll:0,talla:1.2,jaw:0}],
+ final:[{x:0,y:.2,z:1.1,yaw:449,pitch:5,roll:0,talla:1.35,jaw:.95},{x:0,y:.2,z:.4,yaw:449,pitch:5,roll:0,talla:1.05,jaw:.95}]};
+let entra=null,T=null,sitios=[],raton=[0,0],fase=0,ultimo=0,golpe=0,trasMorder=null,visible=true,tope=1,alto=innerHeight,ancho=0;
+try{T=Tiburon($('tiburon'))}catch(e){console.warn('Sin WebGL: la web sigue sin el tiburón',e)}
+/* las medidas se toman al cambiar la página, nunca al deslizar */
+const mide=()=>{alto=innerHeight;tope=Math.max(1,document.documentElement.scrollHeight-alto);const e=+estrecho(),am=document.querySelector('.alli').getBoundingClientRect(),al=am.top+scrollY,kc=$('kcal').getBoundingClientRect().top+scrollY;
+ sitios=Object.keys(POSES).map(k=>{const P=POSES[k][e];
+  if(k==='fuera')return[e?al+alto*.42:al+am.height+alto*.22,P,0,k];if(k==='sale')return[kc-alto*(e?.1:.14),P,0,k];if(k==='kcal'&&e)return[al-alto*.02,P,0,k];
+  const r=$(k).getBoundingClientRect(),c=r.top+scrollY+Math.min(r.height,alto)/2;return[c+(r.height>alto*1.02&&(k==='kcal'||k==='final')?r.height-alto:0),P,r.height,k]})};
+/* adónde quiere ir: depende de por dónde vas en la página */
+function destino(){
+ const c=scrollY+alto/2;let i=0;while(i<sitios.length-2&&c>sitios[i+1][0])i++;
+ const[a,p]=sitios[i],[b,q]=sitios[i+1],t=suave(Math.min(1,Math.max(0,((c-a)/(b-a)-.1)/.8))),r={};for(const k in p)r[k]=mez(p[k],q[k],t);return r;
+}
+/* y cómo llega: cada valor es un muelle sin rebote, así arranca, frena y gira con peso.
+   La cuenta es exacta para cualquier intervalo: va igual a 60, a 90 o a 120 imágenes por segundo */
+const RAPIDEZ={x:5.8,y:5.8,z:5.2,yaw:5.2,pitch:4.5,roll:3.6,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2};
+const E={},vE={};
+function muelle(k,meta,dt){if(!(k in E)){E[k]=meta;vE[k]=0;return meta}const w=RAPIDEZ[k],d=E[k]-meta,u=(vE[k]+w*d)*dt,e=Math.exp(-w*dt);vE[k]=(vE[k]-w*u)*e;return E[k]=meta+(d+u)*e}
+const lim=(v,m)=>m*Math.tanh(v/m);
+let yawAntes=null,giraV=0;
+function pinta(ms){
+ const dt=quieto?9:Math.min(.1,Math.max(.001,(ms-ultimo)/1000));ultimo=ms;
+ const D=destino(),p={};for(const k in D)p[k]=muelle(k,D[k],dt);
+ muelle('mx',raton[0],dt);muelle('my',raton[1],dt);const s=ms/1000,cal=quieto?0:1;
+ // paseo tranquilo cuando no pasa nada
+ p.x+=cal*(Math.sin(s*.41)*.022+Math.sin(s*.23+1)*.014+E.mx*.03);p.y+=cal*(Math.sin(s*.53)*.018+Math.sin(s*.31+2)*.013-E.my*.03);
+ p.yaw+=cal*(Math.sin(s*.33)*4+Math.sin(s*.19+1)*3+E.mx*9);
+ let g=0,extra=0;
+ if(golpe){// toma impulso, embiste, cierra, sacude la presa y se va
+  g=(ms-golpe)/1500;
+  if(g>=1){golpe=0;g=0}else{const e=estrecho(),fr=Math.round((p.yaw-88)/360)*360+88,atras=g<.2?suave(g/.2):g<.46?1-suave((g-.2)/.26):0,k=g<.14?0:g<.46?Math.pow((g-.14)/.32,2.1):g<.6?1:1-suave((g-.6)/.4),sac=g>.46&&g<.8?Math.sin((g-.46)*62)*Math.pow(1-(g-.46)/.34,1.4):0;
+   p.x=mez(p.x,e?0:.22,k);p.y=mez(p.y,e?.05:-.02,k);p.z=mez(p.z,e?1.5:2.05,k)-atras*.55;p.yaw=mez(p.yaw,fr,Math.min(1,k*1.25+atras*.3))+sac*7;p.pitch=mez(p.pitch,3,k)+atras*5;p.roll=mez(p.roll,0,k)+sac*9;
+   const ab=g<.2?0:g<.42?suave((g-.2)/.22):g<.475?1-Math.pow((g-.42)/.055,2):0;p.jaw=g<.475?mez(p.jaw,1.15,ab):mez(0,p.jaw,suave((g-.475)/.525));extra=g<.5?atras*.4+k*1.6:k*.6;
+   if(g>=.47&&trasMorder){const f=trasMorder;trasMorder=null;f();$('todo').classList.remove('golpe');void $('todo').offsetWidth;$('todo').classList.add('golpe')}}
+ }
+ const intro=entra&&entra(ms,p);if(intro?.suelta)yawAntes=null;
+ // el cuerpo responde al movimiento: se inclina y se dobla hacia donde gira, y colea según corre
+ if(yawAntes===null)yawAntes=p.yaw;giraV+=((p.yaw-yawAntes)/dt-giraV)*(1-Math.exp(-dt*12));yawAntes=p.yaw;const gira=quieto?0:lim(giraV,150);
+ const cor=quieto?0:Math.hypot(vE.x*1.1,vE.y*.9,vE.z*.5,giraV/160);muelle('nado',Math.min(1.5,cor*.75)+extra,dt);
+ p.pitch+=cal*(lim((vE.y*15)*Math.cos(p.yaw*Math.PI/180)**2,14)+Math.sin(s*.53+1.2)*1.6-E.my*4);p.roll+=lim(gira*.17,24)+cal*Math.sin(s*.37)*2.2;
+ fase=(fase+dt*(1.9+E.nado*4.6))%(Math.PI*200);const fondo=muelle('hondo',Math.min(1,scrollY/tope),dt);
+ const os=(Math.pow(Math.max(0,fondo),.8)*.86).toFixed(3);if(os!==pinta.os)$('hondo').style.opacity=pinta.os=os;
+ const q={...p,t:s,fase:quieto?2:fase,fuerza:.72+.12*Math.sin(s*.29)*cal+Math.min(.65,E.nado*.4),cabeza:muelle('cabeza',gira*.0013,dt),cola:muelle('cola',gira*.0015,dt),aleteo:cal*(Math.sin(fase*.5-.8)*.5+Math.sin(s*.7)*.3),ladeo:lim(gira/110,.8),luz:1.12-fondo*.35,baja:fondo*tope/alto*.5,niebla:[.03+.05*(1-fondo),.07+.09*(1-fondo),.2+.2*(1-fondo)],bruma:.1};
+ if(intro?.q)Object.assign(q,intro.q);
+ pinta.q=q;T&&T.dibuja(q);
+}
+/* si el equipo no llega, baja la resolución por pasos en vez de ir a tirones */
+let lentos=0,cuenta=0,nivel=1;
+const bucle=ms=>{const d=ms-ultimo;if(visible){if(++cuenta>20&&d<300){lentos=Math.max(0,lentos+(d>21?1:-.25));if(lentos>24&&nivel>.45){nivel*=.8;lentos=0;cuenta=0;T&&T.talla(nivel)}}pinta(ms)}if(!quieto)requestAnimationFrame(bucle)};
+function muerde(f){if(golpe){trasMorder?.();trasMorder=null}if(quieto||!T){f?.();return}trasMorder=f||(()=>{});golpe=ultimo||performance.now()}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')raton=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1]});
+document.addEventListener('visibilitychange',()=>visible=!document.hidden);
+// al esconderse la barra del navegador cambia el alto: eso no debe tocar el lienzo
+const recoloca=()=>{const l=$('tiburon'),n=l.clientWidth+'x'+l.clientHeight;if(n!==ancho){ancho=n;T&&T.talla(nivel)}mide();if(quieto)pinta(0)};
+addEventListener('resize',recoloca);new ResizeObserver(()=>{mide();if(quieto)pinta(0)}).observe($('todo'));
+
+/* la entrada: viene de lejos con la boca abierta, muerde la pantalla y por el agujero sale el logo. Dos segundos, y se salta tocando */
+if(document.documentElement.classList.contains('entrando')){const raiz=document.documentElement,caja=$('entra'),hoja=$('hoja-m'),atras=$('fondo-m'),trozos=$('trozos'),sello=$('sello');
+ const fin=()=>{entra=null;raiz.classList.remove('entrando');caja.remove();removeEventListener('wheel',salta);removeEventListener('keydown',salta);removeEventListener('touchmove',salta)};
+ let t0=0,t=0,cuadros=0,suelto=false,mordido=false,piezas=[];const salta=()=>{if(t<1.4)t0-=(1.4-t)*1000};
+ if(!T||scrollY>4)fin();else{
+  const MORDIDA=.78,FUERA=1.42,FINAL=1.95,az=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+  // la hoja se convierte en una boca: dientes gordos hacia dentro, más cortos en las comisuras, y la encía por encima
+  const cv=x=>Math.pow(Math.max(0,1-x*x),.6);
+  const boca=(W,A,H,w,h,l)=>{const X=x=>(W/2+x*w).toFixed(1),Y=y=>(H/2+y).toFixed(1);let d=`M0 0H${W}V${A}H0ZM${X(-1)} ${Y(0)}`;
+   const fila=(n,s)=>{for(let i=0;i<n;i++){const x=u=>s*(-1+2*(i+u)/n),k=cv(x(.5)),g=u=>-s*h*cv(x(u)),pu=-s*(h*k-h*l*(.3+.7*k)*(.9+.2*az(i+n)));d+=`Q${X(x(.1))} ${Y(mez(g(.1),pu,.62))} ${X(x(.5))} ${Y(pu)}Q${X(x(.9))} ${Y(mez(g(.9),pu,.62))} ${X(x(1))} ${Y(g(1))}`}};fila(9,1);fila(8,-1);return d+'Z'};
+  const encia=(W,H,w,h)=>{const a=[];for(let i=0;i<=96;i++){const g=i/48*Math.PI,x=-Math.cos(g);a.push((W/2+x*w).toFixed(1)+' '+(H/2-(i<=48?1:-1)*h*cv(x)).toFixed(1))}return`M${a.join('L')}Z`};
+  addEventListener('wheel',salta,{passive:true});addEventListener('touchmove',salta,{passive:true});addEventListener('keydown',salta);caja.onclick=salta;
+  entra=(ms,p)=>{if(++cuadros<3){t0=ms;hoja.setAttribute('d',`M0 0H${innerWidth}V${innerHeight*1.3|0}H0Z`);caja.classList.add('lista')}t=(ms-t0)/1000;if(t>=FINAL){fin();return}
+   const W=caja.clientWidth,H=innerHeight,M=Math.min(W,H),alt=caja.clientHeight,c=estrecho();
+   if(t>=MORDIDA){const a=Math.min(1,(t-MORDIDA)/.09),b=Math.max(0,(t-FUERA+.08)/(FINAL-FUERA+.02)),am=.5+.5*a+.02*Math.sin(t*9),k=Math.pow(b,2.1),w=mez(c?W*.485:Math.min(W*.4,H*.84),W*3,k)*am,h=mez(c?W*.4:H*.36,H*3.2,k)*am;
+    hoja.setAttribute('d',boca(W,alt,H,w,h,.42*(1-.45*k)));hoja.setAttribute('fill-rule','evenodd');atras.setAttribute('d',encia(W,H,w,h));atras.setAttribute('stroke-width',(Math.min(h,H*.6)*.13*am).toFixed(1));if(t>FUERA)raiz.classList.add('fuera');
+    if(!mordido){mordido=true;$('todo').classList.add('golpe');
+     piezas=Array.from({length:14},(_,i)=>{const g=i/14*6.283+az(i),v=M*(.5+az(i+9)*.9),s=M*(.018+az(i+4)*.035),e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',`M${-s} ${-s*.6}L${s*1.1} ${-s*.3}L${s*.1} ${s}Z`);trozos.append(e);return{e,x:W/2+Math.cos(g)*M*.34,y:H/2+Math.sin(g)*M*.3,vx:Math.cos(g)*v,vy:Math.sin(g)*v-M*.5,w:(az(i+2)-.5)*900}})}
+    const u=t-MORDIDA;for(const q of piezas)q.e.setAttribute('transform',`translate(${q.x+q.vx*u} ${q.y+q.vy*u+M*2.4*u*u}) rotate(${q.w*u})`);
+    // el logo crece en el agujero y se va a su sitio de la cabecera
+    const m=$('marca').getBoundingClientRect(),e0=(c?W*.56:Math.min(W*.4,H*.84)*1.12)/m.width,v=Math.min(1,Math.max(0,(t-FUERA)/(FINAL-FUERA-.04))),ir=v*v*(3-2*v),l=Math.min(1,Math.max(0,(t-MORDIDA-.2)/.24)),bote=1+Math.sin(l*Math.PI)*.12,e=mez(e0*bote*(.6+.4*l),1,ir);
+    sello.style.opacity=l;sello.style.transform=`translate(${mez(W/2-m.width*e/2,m.left,ir)}px,${mez(H/2-m.height*e/2,m.top,ir)}px) scale(${e})`}
+   if(t<FUERA-.1){const k=Math.min(1,Math.max(0,t/(MORDIDA-.06))),z=k*k*(1.6-.6*k),u=Math.max(0,t-MORDIDA),s=u>0&&u<.24?Math.sin(u*58)*(1-u/.24):0,baja=Math.pow(Math.max(0,(u-.1)/.42),2)*3.4;
+    Object.assign(p,{x:(1-k)*.25*Math.sin(k*5),y:mez(.3,c?-.02:-.04,k)-baja,z:mez(-15,c?1.35:1.95,z)-u*.9,yaw:88+(1-k)*22*Math.sin(k*7)+s*9,pitch:3-baja*16,roll:(1-k)*14+s*10,talla:c?1.05:1.36,jaw:t<MORDIDA-.1?1.2*suave(Math.min(1,Math.max(0,(t-.22)/.36))):Math.max(0,1.2*(1-Math.pow((t-MORDIDA+.1)/.1,2)))});
+    return{suelta:cuadros<4,q:{niebla:[.9,.925,1],bruma:.13*(1-k*.6),motas:0,luz:1.25,fuerza:1.1}}}
+   // desde abajo entra nadando a su postura de portada
+   if(!suelto){suelto=true;const D=destino();for(const k in D){E[k]=D[k];vE[k]=0}E.y=-2.1;E.x=D.x-.35;E.yaw=D.yaw+34;for(const k of['y','x','yaw'])p[k]=E[k];return{suelta:true}}
+  }}}
+mide();if(quieto)addEventListener('scroll',()=>pinta(0),{passive:true});requestAnimationFrame(bucle);
+$('muerde').onclick=()=>muerde();$('inicio').addEventListener('click',e=>{if(!e.target.closest('a,button'))muerde()});
+
+/* tres series: cada una la marca de un mordisco */
+const SERIES=[['80 kg × 8','80 kg × 9','Una más que la última vez.'],['80 kg × 8','80 kg × 9','Otra más. Descansa.'],['80 kg × 7','82,5 kg × 8','Récord: nunca habías movido 82,5 kg.']];let van=0;
+function filas(){$('filas').innerHTML=SERIES.map((s,i)=>`<li class="${i<van?i===van-1?'ya nueva':'ya':i===van?'toca':''}"><span>${i+1}</span><span>Antes, ${s[0]}</span><b>${s[1]}</b></li>`).join('');$('hecha').textContent=van<3?'Serie hecha':'Otra vez'}
+$('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la primera.';return filas()}muerde(()=>{if(van<3)van++;$('dice').textContent=SERIES[van-1][2];filas()})};
+$('dice').textContent='Te toca la primera.';filas();
+
+/* la app de verdad, cuando te acercas */
+const PANTALLAS=[['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Rutinas','Abre una, o entra en Explorar y añade uno de los programas hechos.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
+let marco,pant=0;
+// la app está hecha para 340 px o más: en móviles más estrechos se encoge entera
+const cabe=()=>{const t=$('telefono');t.style.setProperty('--z',Math.min(1,t.clientWidth/340))};cabe();addEventListener('resize',cabe);
+// el resumen del año no tiene dirección propia: se abre desde dentro de la app
+const va=k=>{const w=marco.contentWindow;if(k==='resumen'){w.irDemo('historial');w.eval('A.resumen()')}else w.irDemo(k)};
+function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(k==='resumen'?'historial':k);if(k==='resumen')marco.onload=()=>va(k);marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
+const observa=new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();abre()}},{rootMargin:'400px'});observa.observe($('telefono'));
+grupo($('saltos'),PANTALLAS.map(p=>p[1]),i=>{pant=i;$('pista').textContent=PANTALLAS[i][2];
+ if(!marco){observa.disconnect();abre()}else try{va(PANTALLAS[i][0])}catch{abre()}
+ const t=$('telefono').getBoundingClientRect();if(t.top>innerHeight*.6)$('telefono').scrollIntoView({block:'center'})});
+$('pista').textContent=PANTALLAS[0][2];
+
+/* tarjetas: cada una se posa encima y la de debajo se encoge un poco */
+{const cs=[...$('cartas').children];cs.forEach((c,i)=>c.style.setProperty('--i',i));let pide=false;
+ const apila=()=>{pide=false;const H=innerHeight,r=$('cartas').getBoundingClientRect();if(r.bottom<0||r.top>H)return;const tops=cs.map(c=>c.getBoundingClientRect().top);
+  cs.forEach((c,i)=>{const sig=i+1<cs.length?Math.min(1,Math.max(0,1-(tops[i+1]-H*.09-(i+1)*20)/(H*.7))):0;c.style.setProperty('--s',(1-sig*.05).toFixed(4));c.style.setProperty('--v',Math.min(1,Math.max(0,1-(tops[i]-H*.09)/(H*.7))).toFixed(3))})};
+ if(!quieto){addEventListener('scroll',()=>{if(!pide){pide=true;requestAnimationFrame(apila)}},{passive:true});addEventListener('resize',apila);apila()}}
+
+/* kcal: la fórmula de la app (MET menos 1, por peso y horas) */
+const MET=[3.5,5,6];let duro=1;
+function kcal(){const m=+$('min').value,k=+$('kg').value,g=Math.round((MET[duro]-1)*k*m/60),n=Math.round(g/105);
+ $('o-min').textContent=m+' min';$('o-kg').textContent=k+' kg';for(const i of['min','kg']){const e=$(i);e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}
+ $('gasto').textContent=nf(g);$('gasto').classList.toggle('mil',g>999);$('platanos').textContent=n<1?'Ni un plátano, pero suma.':`Más o menos, lo que llevan ${n===1?'un plátano':n+' plátanos'}.`}
+$('min').oninput=$('kg').oninput=kcal;grupo($('esfuerzo'),['Normal','Duro','Muy duro'],i=>{duro=i;kcal()});marca($('esfuerzo'),1);kcal();
+
+/* músculos: ejercicios y dibujo de la app */
+const MUSCULO={pecho:'Pecho',hombro:'Hombro',triceps:'Tríceps',biceps:'Bíceps',antebrazo:'Antebrazo',dorsal:'Dorsal',espalda:'Espalda alta',trapecio:'Trapecio',lumbar:'Lumbar',abdomen:'Abdomen',oblicuos:'Oblicuos',cuadriceps:'Cuádriceps',isquios:'Isquios',gluteo:'Glúteo'};
+const EJ=[['Press de banca','pecho',['triceps','hombro'],'Escápulas juntas y pies firmes. Baja la barra a la parte baja del pecho y empuja hacia arriba y un poco atrás.'],['Sentadilla','cuadriceps',['gluteo','isquios','lumbar'],'Pies al ancho de los hombros. Baja con el pecho alto y las rodillas hacia las puntas.'],['Peso muerto','isquios',['gluteo','lumbar','espalda','trapecio'],'Barra pegada a las espinillas y espalda neutra. Empuja el suelo con las piernas.'],['Dominadas','dorsal',['biceps','espalda'],'Empieza bajando los hombros y tira de los codos hacia las costillas.'],['Press de hombros','hombro',['triceps'],'Codos algo por delante del cuerpo. Baja hasta la altura de las orejas.'],['Hip thrust','gluteo',['isquios'],'Barbilla al pecho. Sube hasta que la cadera quede en línea y aprieta.'],['Curl con barra Z','biceps',['antebrazo'],'Igual que con barra recta, con menos tensión en la muñeca.'],['Plancha','abdomen',['oblicuos'],'Codos bajo los hombros, glúteo y abdomen apretados.']];
+
+const cara=(P,n)=>{const h=`<path class="piel" d="${SILUETA}"/>`+Object.entries(P).map(([k,d])=>`<path data-m="${k}" d="${d}"/>`).join('');return `<svg viewBox="4 0 92 196" role="img" aria-label="${n}">${h}<g transform="matrix(-1 0 0 1 100 0)">${h}</g></svg>`};
+$('cuerpos').innerHTML=cara(FRENTE,'Músculos por delante')+cara(ESPALDA,'Músculos por detrás');
+function trabaja(i){const[,m,s,t]=EJ[i];document.querySelectorAll('[data-m]').forEach(p=>p.setAttribute('class',p.dataset.m===m?'uno':s.includes(p.dataset.m)?'dos':''));
+ $('trabaja').innerHTML=`<b>${MUSCULO[m]}</b>, con ayuda de <span>${lista(s.map(k=>MUSCULO[k].toLowerCase()))}</span>.`;$('tecnica').textContent=t}
+grupo($('ejercicios'),EJ.map(e=>e[0]),trabaja);trabaja(0);
+
+/* la descarga: siempre la última versión que haya publicada */
+fetch('https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json').then(r=>r.json()).then(({latest:v})=>{
+ if(!/^https:\/\/raw\.githubusercontent\.com\/pan23o\/porfolio\/[\w./-]+\.apk$/.test(v.url))return;
+ const b=$('bajar');b.href=v.url;b.hidden=false;$('titular').textContent='Llévatela al móvil.';
+ $('version').textContent=`Versión ${v.label}, ${nf(Math.round(v.size/1e5)/10)} MB. Para Android 9 o posterior.`+(parseFloat(v.label)<1.4?' El resumen del año llega con la 1.4.':'')}).catch(()=>{});

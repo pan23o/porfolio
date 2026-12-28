@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000">
+<title>Tiburón, la app para apuntar tus entrenos</title>
+<link rel="canonical" href="https://pan23o.github.io/porfolio/web-tiburon/">
+<meta name="description" content="Tiburón te enseña lo que levantaste la última vez, cuenta el descanso y pasa tus kcal a KCALculator. Prueba la app aquí mismo.">
+<meta property="og:title" content="Tiburón, la app para apuntar tus entrenos">
+<meta property="og:description" content="Apunta cada serie y caza tu récord. Prueba la app aquí mismo.">
+<meta property="og:url" content="https://pan23o.github.io/porfolio/web-tiburon/">
+<meta property="og:image" content="https://pan23o.github.io/porfolio/web-tiburon/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg">
+<link rel="preload" href="../letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')document.documentElement.classList.add('entrando')</script>
+</head>
+<body>
+<a class="salta" href="#app">Ir a la app</a>
+<div class="oceano" aria-hidden="true"><i></i><b id="hondo"></b></div>
+<canvas id="tiburon" aria-hidden="true"></canvas>
+<div class="entra" id="entra" aria-hidden="true"><svg><path id="hoja-m"/><path id="fondo-m"/><g id="trozos"></g></svg><p class="marca sello" id="sello"><svg viewBox="10 60 492 404" aria-hidden="true"><path fill-rule="evenodd" d="M122 72H496L448 168H146L16 198L48 126Z M188 196H270L238 260L204 280Z M300 196H384L350 292L396 456L264 370L216 304L264 268Z"/></svg>Tiburón</p></div>
+<main id="todo">
+<section class="mar" id="inicio">
+ <header class="enc">
+  <p class="marca" id="marca"><svg viewBox="10 60 492 404" aria-hidden="true"><path fill-rule="evenodd" d="M122 72H496L448 168H146L16 198L48 126Z M188 196H270L238 260L204 280Z M300 196H384L350 292L396 456L264 370L216 304L264 268Z"/></svg>Tiburón</p>
+  <a class="boton claro" href="#app">Probar la app</a>
+ </header>
+ <h1><span>Caza tu</span> <span>récord</span></h1>
+ <div class="pie enc">
+  <p>Tiburón apunta tus entrenos, te enseña lo que hiciste la última vez y cuenta el descanso por ti.</p>
+  <button type="button" class="boton" id="muerde">Tócalo, si te atreves</button>
+ </div>
+</section>
+
+<section class="series" id="series">
+ <div class="enc">
+  <h2>La última vez hiciste 8. Hoy, 9.</h2>
+  <div class="hoja">
+   <h3>Press de banca</h3>
+   <ol id="filas"></ol>
+   <p id="dice" role="status"></p>
+   <button type="button" class="boton" id="hecha">Serie hecha</button>
+  </div>
+ </div>
+</section>
+
+<section class="app" id="app">
+ <div class="cuenta enc">
+  <h2>Esta es la app. Úsala.</h2>
+  <p>La misma que va en el móvil, con tres meses de entrenos inventados. Lo que toques aquí no se guarda.</p>
+  <div class="saltos" id="saltos" role="group" aria-label="Elige una pantalla de la app"></div>
+  <p class="pista" id="pista" role="status"></p>
+ </div>
+ <div class="telefono enc" id="telefono"><p>Abriendo la app…</p></div>
+</section>
+
+<section class="kcal" id="kcal">
+ <div class="aqui">
+  <div class="enc">
+   <h2>Lo que sudas en Tiburón…</h2>
+   <label class="mando"><span>Entreno</span><output id="o-min"></output><input type="range" id="min" min="20" max="120" step="5" value="60"></label>
+   <label class="mando"><span>Tu peso</span><output id="o-kg"></output><input type="range" id="kg" min="45" max="130" step="1" value="75"></label>
+   <div class="saltos" id="esfuerzo" role="group" aria-label="Esfuerzo"></div>
+  </div>
+ </div>
+ <div class="alli">
+  <div class="enc">
+   <h2>…cuenta en KCALculator</h2>
+   <p class="cifra" aria-live="polite"><b id="gasto"></b> kcal</p>
+   <p id="platanos"></p>
+   <p>Guardas el entreno y allí aparece solo, con sus ejercicios, sus kilos y lo que has gastado. Se lo pasan dentro del móvil, sin cuentas ni internet.</p>
+   <a class="boton negro" href="../web-kcalculator/">Ver KCALculator</a>
+  </div>
+ </div>
+</section>
+
+<section class="musculos" id="musculos">
+ <div class="cuerpos enc" id="cuerpos"></div>
+ <div class="cuenta enc">
+  <h2>226 ejercicios. Cada uno te dice qué trabaja.</h2>
+  <div class="saltos" id="ejercicios" role="group" aria-label="Elige un ejercicio"></div>
+  <div aria-live="polite"><p class="trabaja" id="trabaja"></p><p id="tecnica"></p></div>
+ </div>
+</section>
+
+<section class="monton" id="monton">
+ <h2 class="enc">Lo que lleva dentro</h2>
+ <ol class="enc" id="cartas">
+  <li class="azul"><div><h3>Tu año, contado por el tiburón</h3><p>Cuántos kilos has movido, tus récords y tu ejercicio del año. El tiburón sigue tu dedo mientras bajas.</p></div><img src="img/resumen.webp" width="780" height="1080" loading="lazy" alt="Resumen del año de Tiburón, con el tiburón nadando entre peces"></li>
+  <li class="clara"><div><h3>Cada ejercicio, explicado</h3><p>Los pasos, el error que evitar y el músculo que trabaja, en rojo.</p></div><img src="img/ejercicio.webp" width="780" height="1080" loading="lazy" alt="Cómo se hace una sentadilla, con el dibujo y los pasos"></li>
+  <li class="negra"><div><h3>Cada serie, como la haces</h3><p>Calentamiento, descendentes, al fallo, RPE y superseries. Y te calcula los discos de la barra.</p></div><img src="img/entreno.webp" width="780" height="1080" loading="lazy" alt="Un entreno en marcha, con series marcadas y el descanso"></li>
+  <li class="celeste"><div><h3>No pierdas la racha</h3><p>Calendario del año, informe de cada mes y un widget con tus semanas seguidas.</p></div><img src="img/constancia.webp" width="780" height="1080" loading="lazy" alt="Calendario del año y racha de once semanas"></li>
+ </ol>
+</section>
+
+<section class="dudas" id="dudas">
+ <div class="enc">
+  <h2>Lo que se pregunta</h2>
+  <p class="no">No lleva red social, vídeos, nube, reloj ni versión para iPhone.</p>
+ </div>
+ <div class="enc">
+  <details><summary>¿Puedo traer lo que tengo en Hevy?</summary><p>Sí. Sacas el archivo CSV desde los ajustes de Hevy y Tiburón lo lee y te rehace las rutinas. Y si un día te quieres ir, exporta en ese mismo formato.</p></details>
+  <details><summary>¿Quién ve mis entrenos?</summary><p>Tú. Se quedan en tu móvil: no hay cuentas. La app solo usa internet para buscar y bajar versiones nuevas. Puede guardar una copia automática en una carpeta del móvil.</p></details>
+  <details><summary>¿Qué hace falta para conectarla con KCALculator?</summary><p>Tener las dos en el mismo móvil, con KCALculator 6.6 o posterior. Si corriges o borras un entreno en Tiburón, allí cambia también.</p></details>
+  <details><summary>¿Las kcal son exactas?</summary><p>No, son una estimación. Salen de tu peso, el tiempo y lo duro que fue el entreno.</p></details>
+  <details><summary>¿En qué móviles va?</summary><p>En Android 9 o posterior. La descarga ocupa unos 4 MB y luego se actualiza desde la propia app, con tu permiso.</p></details>
+ </div>
+</section>
+
+<section class="final" id="final">
+ <h2 class="enc" id="titular">Pruébala aquí mismo.</h2>
+ <p class="enc" id="version">Para Android 9 o posterior.</p>
+ <div class="enc dos"><a class="boton claro" id="bajar" hidden>Descargar para Android</a><a class="boton hueco" href="#app">Probar la app</a></div>
+</section>
+</main>
+<footer class="enc"><p>Hecha por Iván Ledesma, igual que <a href="../web-kcalculator/">KCALculator</a>. <a href="https://pan23o.github.io/porfolio/">Ver más trabajos</a></p><p>Dibujos de los ejercicios: <a href="https://repdb.co">Exercise data by RepDB (repdb.co)</a></p><p>Hevy es una marca de sus dueños y no tiene relación con Tiburón. <a href="../legal.html">Aviso legal y privacidad</a></p></footer>
+<noscript><p class="sin">Esta web necesita JavaScript para las demostraciones.</p></noscript>
+<script src="tiburon.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

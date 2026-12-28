@@ -1,11 +1,11 @@
-// El porfolio: el móvil con las cuatro demostraciones, la acreditación, las comparaciones y Alfred.
+// El porfolio: el móvil con las cinco demostraciones, la acreditación, las comparaciones y Alfred.
 {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)')
 
   // El móvil: cada aplicación hace una cosa de verdad
   {
     const movil = $('.movil'), isla = $('.isla', movil), abre = $('.abre'), teclas = $$('.llaves button'), pant = $$('.pant'), voz = new Audio()
-    const NOMBRES = {kcalculator: 'KCALculator', alfred: 'Alfred', lolbits: 'LOLBITS', onebase: 'OneBase'}
+    const NOMBRES = {kcalculator: 'KCALculator', alfred: 'Alfred', lolbits: 'LOLBITS', onebase: 'OneBase', tiburon: 'Tiburón'}
     let turno = 0
     const espera = ms => new Promise(si => setTimeout(si, quieto.matches ? Math.min(ms, 60) : ms))
     const di = (t, ocupada) => { $('span', isla).textContent = t; isla.classList.toggle('ocupada', !!ocupada) }
@@ -58,6 +58,18 @@
         di('Victoria')
         $('span', boton).textContent = 'Repetir'
         sube($('.anillo', p), 7.4, 74, 1, mio)
+      },
+      // Tiburón: cada serie hecha supera a la última vez y arranca el descanso
+      async serie (boton, p) {
+        const li = $$('.series li', p), n = li.filter(x => x.classList.contains('hecha')).length, d = $('.descanso', p), mio = ++turno
+        d.classList.remove('corre')
+        if (n === 3) { li.forEach(x => x.classList.remove('hecha')); $('span', boton).textContent = 'Serie hecha'; $('b', d).textContent = '1:30'; return di('Tiburón') }
+        li[n].classList.add('hecha')
+        p.classList.remove('muerde'); void p.offsetWidth; p.classList.add('muerde')
+        if (n === 2) { $('span', boton).textContent = 'Otra vez'; $('b', d).textContent = 'Terminado'; return di('Récord: 82,5 kg') }
+        di('Una más que la última vez'); d.classList.add('corre')
+        for (let s = 90; s > 0 && mio === turno; s--) { $('b', d).textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; await new Promise(si => setTimeout(si, 1000)) }
+        if (mio === turno) { d.classList.remove('corre'); $('b', d).textContent = '0:00'; di('A por la siguiente') }
       },
       capitulo () { ve(vistos === 12 ? 0 : vistos + 1) }
     }
