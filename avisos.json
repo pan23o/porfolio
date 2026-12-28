@@ -3,18 +3,19 @@
   "1af3b454e0c688e4314abd051fb73a2476bf4bb0c993c8e51e09c23edd2607d7": 60,
   "ecb1ec5b5299d7b29dabc04f5af5c68ac802171c847473769a848109befc0974": 61,
   "444672fe410d1cf4886d0b97ffdaebe38eff9d4c053f3adccc43d5abace8a89e": 62,
-  "b3a12ab8f046af0552ba9c3878527bfd671389eb3c6380048f4ca9a34e326817": 63
+  "b3a12ab8f046af0552ba9c3878527bfd671389eb3c6380048f4ca9a34e326817": 63,
+  "8cdba349f6633edc6f29586a2a6666d0c37a327f7bfbf3ffec596cf664da3000": 64
  },
  "latest": {
-  "code": 63,
-  "label": "6.3",
-  "sha": "b3a12ab8f046af0552ba9c3878527bfd671389eb3c6380048f4ca9a34e326817",
-  "size": 411200321,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.3/KCALculator-6.3.apk",
+  "code": 64,
+  "label": "6.4",
+  "sha": "8cdba349f6633edc6f29586a2a6666d0c37a327f7bfbf3ffec596cf664da3000",
+  "size": 411200323,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-6.4/KCALculator-6.4.apk",
   "notes": [
-   "Si no llegan los pasos o los entrenos, la app dice qué falla y abre el permiso exacto.",
-   "Los pasos pueden salir del sensor del móvil aunque Samsung Health no los comparta.",
-   "Arreglado: «Gestionar permisos» no abría nada en Android 14 o superior."
+   "Hevy: la app dice por qué no llega tu entreno, y puedes añadirlo a mano.",
+   "Los entrenos sin calorías ahora cuentan por su duración y tu peso.",
+   "Los pesos de las fotos aprenden de tus raciones, también en comidas nuevas."
   ]
  }
 }
