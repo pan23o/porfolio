@@ -283,7 +283,7 @@ dialog .claro{background:#34343d!important;color:var(--tinta)!important}
 .util span{margin-inline-end:auto;font-size:15px;font-weight:600;color:#cfc8db;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .util button{min-height:44px;padding:0 14px;border-radius:10px;font-weight:650;font-size:15px}
 .util button:hover{background:#ffffff1f}
-.util [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.util button[aria-pressed=true]{background:#fff;color:var(--tinta)}
 .escena{flex:1;position:relative;overflow:hidden;background:#000}
 .escena p{position:absolute;inset:0;display:grid;place-items:center}
 iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#0a0a0c}
@@ -341,7 +341,7 @@ figcaption{margin-top:8px;color:#e0d9ea}
 .lema{color:var(--suave)}.cuenta .menos{color:#0a6b41}.v-colores button{border-radius:16px;height:54px}
 
 /* Pantalla de cada aplicación */
-.app{background:none;color:var(--texto)}.app h2{color:var(--c)}.app .lema{color:var(--texto)}
+.app{background:none;color:var(--texto)}.app h2{color:var(--c)}.app.k h2{font-size:clamp(2.4rem,4.1vw,3.7rem)}.app .lema{color:var(--texto)}
 .tabs{border-radius:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--borde)}.tabs button{border-radius:15px;padding-inline:13px}.tabs [aria-selected=true],.fichas ol li:before{background:var(--c);color:var(--t)}
 .fichas ol li{grid-template-columns:40px 1fr}.fichas ol li:before{height:40px;border-radius:13px}.aviso{border-color:var(--borde);color:var(--suave)}.info .btn{--k:var(--c)!important;--kt:var(--t);background:var(--k);color:var(--kt)}
 .marco{border-radius:30px;background:#000;height:calc(100svh - var(--barra) - 128px);box-shadow:inset 0 0 0 1px #ffffff2b,0 0 100px color-mix(in srgb,var(--luz) 22%,transparent)}.solo-movil{border-radius:52px;border-color:#000;box-shadow:0 0 0 2px #56565f,0 0 100px color-mix(in srgb,var(--luz) 22%,transparent)}.caps{background:#101014}
