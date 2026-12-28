@@ -1,14 +1,16 @@
 {
  "latest": {
-  "code": 109,
-  "label": "1.9",
-  "sha": "b08deee6ffbe8cb9a11386b1b157954d59be98e148b81044cf15c2a836607c74",
-  "size": 4358054,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-1.9.apk",
+  "code": 200,
+  "label": "2.0",
+  "sha": "d943c04948c470d57fe79f49517c24fcfd7a05e676b94fe8349d27da22073a0d",
+  "size": 4368822,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.0.apk",
   "notes": [
-   "Tu peso se comparte con KCALculator: lo apuntas en una y sale en las dos (con KCALculator 7.0)",
-   "Bienvenida para quien estrena la app: nombre, foto, días por semana y primera rutina",
-   "Desde Ajustes puedes conseguir KCALculator si aún no la tienes"
+   "Tu tiburón: nace cría y crece con tus kilos, series y récords hasta megalodón. Tócalo y muerde",
+   "Si fallas un día pierde un poco de fuerza. Marca tus días de descanso y esos no cuentan",
+   "Mira cómo ha crecido desde tu primer entreno, y al acabar cada uno",
+   "El aviso de fin de descanso dice ejercicio, kilos y repeticiones: se lee en la pulsera",
+   "Comida y entreno: tu semana junto a KCALculator (con KCALculator 7.1)"
   ]
  }
 }
