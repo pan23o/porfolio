@@ -1,14 +1,13 @@
 {
  "latest": {
-  "code": 307,
-  "label": "3.7",
-  "sha": "da5589ee577ac5954780081f7fca3039b878ad7ddf06e1e69c5fd50e44ee6801",
-  "size": 18578341,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.7.apk",
+  "code": 308,
+  "label": "3.8",
+  "sha": "8ae7d9b52fe85f6478d1830cabfd2c6988527836bc16079442ea50392a23d622",
+  "size": 18578961,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.8.apk",
   "notes": [
-   "75 ejercicios nuevos de gimnasio, 401 en total: máquinas, poleas, multipower, a una mano, a una pierna, abdomen y gomas",
-   "Imágenes corregidas: máquinas completas y el músculo se ve bien en peso muerto, buenos días, tríceps y más",
-   "Al importar de Hevy reconoce muchos más ejercicios en español"
+   "Tarjetas para compartir más limpias: el tiburón ahora es una silueta blanca minimalista",
+   "El azul se funde con el negro poco a poco, y las letras TIBURÓN del fondo también"
   ]
  }
 }
