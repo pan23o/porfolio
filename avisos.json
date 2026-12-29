@@ -1,12 +1,13 @@
 {
  "latest": {
-  "code": 311,
-  "label": "3.11",
-  "sha": "3c61107e5218952b5fc807ee6fa509554a478b866f944d98af97f56185152218",
-  "size": 18584261,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.11.apk",
+  "code": 312,
+  "label": "3.12",
+  "sha": "e0fd788bae4496a095cfd875048eb752ff6c48ec95e9bcb5ca47d5b17b2f8d93",
+  "size": 18593493,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.12.apk",
   "notes": [
-   "Tiburón nuevo en las tarjetas para compartir: enorme, con la boca abierta y lanzándose a morder tus números"
+   "El tiburón de las tarjetas cambia de postura según el día que entrenas",
+   "Bienvenida nueva, con el tiburón de la marca"
   ]
  }
 }
