@@ -12,7 +12,7 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 3.10)
+## Qué hace (versión 3.11)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
@@ -75,3 +75,6 @@ Los textos son propios. Las imágenes de los ejercicios (3.6) son propias, hecha
 
 ## Novedades de la 3.10
 - **El tiburón de las tarjetas, con anatomía de gran blanco**: morro cónico, mandíbula corta, dientes triangulares y aletas del lomo y del pecho a la vista. Sigue siendo una silueta plana que sube a morder la cifra.
+
+## Novedades de la 3.11
+- **Tiburón nuevo en las tarjetas**: dibujo de líneas blancas, enorme, que se lanza desde abajo a morder la cifra. Trazo en `marca/bestia.txt`.
