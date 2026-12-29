@@ -12,7 +12,7 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 3.7)
+## Qué hace (versión 3.8)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
@@ -25,7 +25,7 @@ Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por de
 - 401 ejercicios en español con pasos, error que evitar y mapa muscular, todos con su animación en 3D: una figura musculada que hace el movimiento con el músculo que trabaja en rojo. Y los que tú crees, con foto.
 - Historial con calendario, récords, 1RM estimado, gráficas, racha y series por músculo.
 - Racha semanal, calendario del año, informe de cada mes y resumen del año a pantalla completa, con el tiburón 3D de la web, que sigue el dedo y caza peces.
-- Fotos en los entrenos y de progreso. Tarjetas para compartir un entreno o el año a tamaño de historia (1080 x 1920), con tu tiburón en 3D, los días o los músculos.
+- Fotos en los entrenos y de progreso. Tarjetas para compartir un entreno o el año a tamaño de historia (1080 x 1920), con la silueta del tiburón, los días o los músculos.
 - Mi semana: eliges qué rutina toca cada día. Lo que te saltas te sigue saliendo hasta el domingo, y el lunes se empieza de cero.
 - Widget con la racha y aviso fijo con el entreno en marcha.
 - Medidas, reparto por zonas del cuerpo y cronómetro para las series por tiempo.
@@ -65,3 +65,7 @@ Los textos son propios. Las imágenes de los ejercicios (3.6) son propias, hecha
 - **75 ejercicios más de gimnasio**, 401 en total, todos con su animación: máquinas, poleas, multipower, trabajo a una mano o a una pierna, abdomen y gomas.
 - **Imágenes mejoradas**: las máquinas se ven completas y en peso muerto, buenos días y tríceps se ve bien el músculo que trabaja.
 - Al importar de Hevy reconoce muchos más nombres en español.
+
+## Novedades de la 3.8
+- **Tarjetas para compartir más limpias**: el tiburón pasa a ser una silueta blanca, plana y minimalista (`src/silueta.js`), en vez del modelo 3D.
+- El azul se funde con el negro poco a poco, y las letras «TIBURÓN» del fondo aparecen en el mismo degradado.
