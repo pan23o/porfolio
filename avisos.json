@@ -1,14 +1,13 @@
 {
  "latest": {
-  "code": 302,
-  "label": "3.2",
-  "sha": "bca7bc6b99d1175e5f713b3b4c58beaf70a0b221d9c294fed3d4e1d0137a8aec",
-  "size": 10977184,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.2.apk",
+  "code": 303,
+  "label": "3.3",
+  "sha": "1aa9aa55576c31e46e63c7c75e1958de4e69235ffc5aaa9975374abb006a9006",
+  "size": 10977480,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.3.apk",
   "notes": [
-   "La tarjeta de tu año, nueva: a pantalla completa para historias y con tu tiburón en 3D",
-   "Tres diseños: tu tiburón, tus días y tus músculos",
-   "Los nombres largos ya no salen cortados"
+   "Comparte cada entreno a pantalla completa, con tu tiburón a por la presa de la semana",
+   "O elige el diseño de músculos, con tus ejercicios y tu mejor serie de cada uno"
   ]
  }
 }
