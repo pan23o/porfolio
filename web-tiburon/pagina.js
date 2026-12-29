@@ -19,24 +19,30 @@ const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 /* el tiburón: una postura por sección y, entre medias, nada de una a otra */
 const estrecho=()=>innerWidth<=900,mez=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t);
 const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 90 a ti
- inicio:[{x:.05,y:-.3,z:.5,yaw:38,pitch:-8,roll:9,talla:1.36,jaw:.35},{x:-.02,y:-.1,z:.4,yaw:59,pitch:-9,roll:10,talla:.9,jaw:.4}],
- crece:[{x:.53,y:.02,z:0,yaw:126,pitch:-3,roll:-4,talla:1.18,jaw:.2,crece:1},{x:.1,y:.52,z:0,yaw:126,pitch:-3,roll:-4,talla:.6,jaw:.2,crece:1}],
- series:[{x:.5,y:-.02,z:0,yaw:118,pitch:-4,roll:-6,talla:1.45,jaw:.12},{x:.08,y:.42,z:0,yaw:118,pitch:-4,roll:-6,talla:.85,jaw:.12}],
- app:[{x:.52,y:.42,z:-1.6,yaw:172,pitch:4,roll:0,talla:1.5,jaw:0},{x:0,y:-.25,z:-3,yaw:170,pitch:4,roll:0,talla:.8,jaw:0}],
+ inicio:[{x:.03,y:-.36,z:.4,yaw:42,pitch:-3,roll:7,talla:1.06,jaw:.35},{x:-.03,y:-.08,z:.3,yaw:54,pitch:-7,roll:8,talla:.66,jaw:.4}],
+ crece:[{x:.61,y:.04,z:0,yaw:128,pitch:-3,roll:-4,talla:1.04,jaw:.2,crece:1},{x:.1,y:.53,z:0,yaw:128,pitch:-3,roll:-4,talla:.5,jaw:.2,crece:1}],
+ series:[{x:.6,y:-.02,z:0,yaw:118,pitch:-4,roll:-6,talla:1.2,jaw:.12},{x:.1,y:.47,z:0,yaw:118,pitch:-4,roll:-6,talla:.64,jaw:.12}],
+ app:[{x:.62,y:.66,z:-1.6,yaw:172,pitch:4,roll:0,talla:1.35,jaw:0},{x:0,y:-.25,z:-3,yaw:170,pitch:4,roll:0,talla:.8,jaw:0,tenue:1}],
  sale:[{x:-2,y:-.35,z:0,yaw:172,pitch:0,roll:0,talla:1.02,jaw:.1},{x:-2.8,y:-.1,z:0,yaw:172,pitch:0,roll:0,talla:.62,jaw:.1}],
  kcal:[{x:-.5,y:-.62,z:.2,yaw:10,pitch:3,roll:4,talla:.92,jaw:.4},{x:-.02,y:.12,z:0,yaw:14,pitch:-8,roll:5,talla:.62,jaw:.45}],
  fuera:[{x:2.6,y:-.5,z:.2,yaw:6,pitch:0,roll:0,talla:.92,jaw:0},{x:3.4,y:.1,z:0,yaw:6,pitch:0,roll:0,talla:.62,jaw:0}],
- musculos:[{x:-.4,y:.5,z:-4.5,yaw:166,pitch:0,roll:0,talla:1.5,jaw:0},{x:.1,y:-.3,z:-8,yaw:166,pitch:0,roll:0,talla:1.2,jaw:0}],
+ musculos:[{x:-.4,y:.5,z:-4.5,yaw:166,pitch:0,roll:0,talla:1.5,jaw:0},{x:.1,y:-.3,z:-8,yaw:166,pitch:0,roll:0,talla:1.2,jaw:0,tenue:1}],
  monton:[{x:-2.4,y:.5,z:-1.5,yaw:170,pitch:0,roll:0,talla:1.2,jaw:0},{x:-3.4,y:.2,z:-3,yaw:170,pitch:0,roll:0,talla:.9,jaw:0}],
  vuelve:[{x:-2.4,y:-.2,z:-1.5,yaw:10,pitch:0,roll:0,talla:1.2,jaw:0},{x:-3.4,y:-.2,z:-3,yaw:10,pitch:0,roll:0,talla:.9,jaw:0}],
- dudas:[{x:.5,y:-.3,z:-5,yaw:14,pitch:0,roll:0,talla:1.4,jaw:0},{x:.4,y:-.2,z:-9,yaw:14,pitch:0,roll:0,talla:1.2,jaw:0}],
- final:[{x:0,y:.2,z:1.1,yaw:89,pitch:5,roll:0,talla:1.35,jaw:.95},{x:0,y:.2,z:.4,yaw:89,pitch:5,roll:0,talla:1.05,jaw:.95}]};
-for(const l of Object.values(POSES))for(const p of l)p.crece??=0;
+ dudas:[{x:-.95,y:-.75,z:-3.5,yaw:14,pitch:0,roll:0,talla:1.4,jaw:0},{x:.4,y:-.2,z:-9,yaw:14,pitch:0,roll:0,talla:1.2,jaw:0,tenue:1}],
+ final:[{x:0,y:.24,z:1.1,yaw:89,pitch:5,roll:0,talla:1.2,jaw:.95},{x:0,y:.24,z:.4,yaw:89,pitch:5,roll:0,talla:.8,jaw:.95}]};
+for(const l of Object.values(POSES))for(const p of l){p.crece??=0;p.tenue??=0}// tenue: en el móvil pasa por detrás del texto y no puede estorbar
 /* tu tiburón: las mismas fases, medidas y cuerpos que en la app */
-const FASES=[['Bebé',0,.4,.5,.08,1,0,0,[1.75,1.85,1.95]],['Cría',500,1.2,.53,.03,.55,0,0,[1.5,1.55,1.65]],['Joven',2500,2.4,.59,-.02,.16,0,0,[1.2,1.2,1.25]],['Gran blanco',10000,3.8,.66,.05,0,.4,.15,[1.05,1.02,1]],['Fiera',26000,5.2,.76,.11,0,.8,.6,[.95,.9,.85]],['Rey del mar',60000,6.5,.86,.16,0,1,1,[.85,.78,.7]]];
-let edad=0,brio=80;
-const cuerpo=(n,f,c)=>{const i=Math.min(4,Math.floor(n)),k=Math.min(1,n-i),A=FASES[i],B=FASES[i+1],x=j=>mez(A[j],B[j],k),d=1-f/100;
- return{t:mez(1,x(3)/.66,c),forma:{gordo:c*(x(4)-.34*Math.pow(d,1.3)),cria:c*x(5),marcas:c*x(6),fiera:c*x(7)*(1-d*.6),palido:c*Math.pow(d,1.4),tono:A[8].map((v,j)=>mez(1,mez(v,B[8][j],k),c))}}};
+const FASES=[// nombre, puntos, metros, tamaño en la web
+ ['Bebé',0,.4,.5],['Cría',500,1.2,.54],['Joven',2500,2.4,.6],['Gran blanco',10000,3.8,.67],['Megalodón',26000,10,.79],['Mosasaurio',60000,15,.86]];
+const CUERPOS=[
+ {ani:'whaler',boca:.4,fino:1,cria:1,claro:.85,lomo:.75,gris:.45,tinte:[1,1,1],fiera:0},{ani:'whaler',boca:.4,fino:1,cria:.45,claro:.75,lomo:.9,gris:.4,tinte:[.98,1,1.02],fiera:0},{ani:'whaler',boca:.4,fino:1.1,cria:0,claro:.65,lomo:1,gris:.4,tinte:[.92,1,1.08],fiera:.1},
+ {ani:'blanco',fino:1,cria:0,claro:.78,lomo:.3,gris:.2,tinte:[.96,1,1.03],fiera:.35},{ani:'creto',fino:1.06,cria:0,claro:.95,gris:.6,tinte:[.93,1,1.05],fiera:.8},{ani:'tylo',fino:1,cria:0,claro:.8,gris:.75,liso:.5,tinte:[.72,1,1.18],fiera:1}];
+let edad=0,brio=80,animal='creto',cambio=0;
+const cuerpo=(n,f,c)=>{const i=Math.min(4,Math.floor(n)),k=Math.min(1,n-i),d=1-f/100;
+ // el cuerpo es el del animal que se ve; entre los tres primeros, que son el mismo, crece poco a poco
+ const u=CUERPOS.findIndex(q=>q.ani===animal),h=animal==='whaler'?Math.min(2,Math.max(0,n)):u,a=CUERPOS[Math.floor(h)],b=CUERPOS[Math.ceil(h)],x=z=>mez(a[z],b[z],h%1);
+ return{t:mez(1,mez(FASES[i][3],FASES[i+1][3],k)/.66,c),forma:{...a,fino:x('fino'),claro:x('claro'),cria:x('cria'),fiera:x('fiera')*(1-d*.6*c),gordo:c*(.05*f/100-.3*Math.pow(d,1.3)),palido:c*Math.pow(d,1.4)}}};
 /* sonidos hechos con código, sin archivos: solo suenan después de tocar algo, y el botón los calla */
 const Son=(()=>{
  let c=null,sal=null,buf=null,si=true;const ult={};try{si=localStorage.getItem('sonido')!=='no'}catch{}
@@ -68,6 +74,18 @@ const muerdeSon=()=>{Son.tono(150,{hasta:34,dura:.45,vol:.9});for(const en of[0,
 Son.prueba=burbuja;let sonado=true;
 let entra=null,T=null,sitios=[],raton=[0,0],fase=0,ultimo=0,golpe=0,trasMorder=null,visible=true,tope=1,alto=innerHeight,ancho=0;
 try{T=Tiburon($('tiburon'))}catch(e){console.warn('Sin WebGL: la web sigue sin el tiburón',e)}
+// cada animal pesa entre 1 y 2 MB: el de la portada se pide nada más abrir y sube nadando en cuanto llega; los demás, solo si te acercas a su sección
+let sinAnimal=!T,llego=false;if(T){
+ addEventListener('sinanimal',()=>sinAnimal=true);
+ addEventListener('animal',()=>{if(!llego&&Tiburon.hay('creto')){llego=true;if(!entra&&!quieto){E.y=-2.1;vE.y=0}}if(quieto)pinta(0)});Tiburon.pide('creto');
+ const cerca=(m,...l)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();l.forEach(Tiburon.pide)}},{rootMargin:m}).observe($('crece'));cerca('1200px','whaler','blanco');cerca('0px','tylo')}
+// qué animal toca: en «crece», el de la fase; en el resto de la página, siempre el megalodón
+const toca=c=>c>.5?CUERPOS[Math.min(5,Math.floor(edad+.001))].ani:'creto';
+// y cómo cambia: el mosasaurio, en pleno mordisco con la boca delante de ti; los otros, dando una vuelta sobre sí mismos
+function muda(ms,c){const a=toca(c);
+ if(cambio){const g=(ms-cambio)/620;if(g>=.5&&Tiburon.hay(a))animal=a;if(g>=1)cambio=0;else return 360*suave(g)}
+ else if(a!==animal&&!golpe&&T&&Tiburon.hay(a)){if(quieto)animal=a;else if(c>.5&&(a==='tylo'||animal==='tylo'))muerde(()=>{const b=toca(1);if(Tiburon.hay(b))animal=b});else cambio=ms}
+ return 0}
 /* las medidas se toman al cambiar la página, nunca al deslizar */
 const mide=()=>{alto=innerHeight;tope=Math.max(1,document.documentElement.scrollHeight-alto);const e=+estrecho(),am=document.querySelector('.alli').getBoundingClientRect(),al=am.top+scrollY,kc=$('kcal').getBoundingClientRect().top+scrollY;
  sitios=Object.keys(POSES).map(k=>{const P=POSES[k][e];
@@ -76,11 +94,12 @@ const mide=()=>{alto=innerHeight;tope=Math.max(1,document.documentElement.scroll
 /* adónde quiere ir: depende de por dónde vas en la página */
 function destino(){
  const c=scrollY+alto/2;let i=0;while(i<sitios.length-2&&c>sitios[i+1][0])i++;
- const[a,p]=sitios[i],[b,q]=sitios[i+1],t=suave(Math.min(1,Math.max(0,((c-a)/(b-a)-.1)/.8))),r={};for(const k in p)r[k]=mez(p[k],q[k],t);return r;
+ const[a,p]=sitios[i],[b,q]=sitios[i+1],t=suave(Math.min(1,Math.max(0,((c-a)/(b-a)-.1)/.8))),r={};for(const k in p)r[k]=mez(p[k],q[k],t);// al final de todo, sube con el texto: así nunca lo tapa
+ if(i===sitios.length-2&&c>b)r.y+=(c-b)/alto*2;return r;
 }
 /* y cómo llega: cada valor es un muelle sin rebote, así arranca, frena y gira con peso.
    La cuenta es exacta para cualquier intervalo: va igual a 60, a 90 o a 120 imágenes por segundo */
-const RAPIDEZ={x:3.4,y:4.6,z:4,yaw:7.5,pitch:5,roll:3.6,pag:6,cabeceo:5,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2,crece:5,edad:5,brio:4};
+const RAPIDEZ={x:3.4,y:4.6,z:4,yaw:7.5,pitch:5,roll:3.6,pag:6,cabeceo:5,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2,crece:5,tenue:6,edad:5,brio:4};
 const E={},vE={};
 function muelle(k,meta,dt){if(!(k in E)){E[k]=meta;vE[k]=0;return meta}const w=RAPIDEZ[k],d=E[k]-meta,u=(vE[k]+w*d)*dt,e=Math.exp(-w*dt);vE[k]=(vE[k]-w*u)*e;return E[k]=meta+(d+u)*e}
 const lim=(v,m)=>m*Math.tanh(v/m);
@@ -98,7 +117,7 @@ function pinta(ms){
  // paseo tranquilo cuando no pasa nada
  p.x+=cal*(Math.sin(s*.41)*.022+Math.sin(s*.23+1)*.014+E.mx*.03);p.y+=cal*(Math.sin(s*.53)*.018+Math.sin(s*.31+2)*.013-E.my*.03);
  p.yaw+=cal*(Math.sin(s*.33)*4+Math.sin(s*.19+1)*3+E.mx*9);
- const cu=cuerpo(muelle('edad',edad,dt),muelle('brio',brio,dt),Math.min(1,Math.max(0,p.crece)));p.talla*=cu.t;p.jaw=p.jaw*(1-cu.forma.cria*.95)+cu.forma.fiera*.2;
+ const vuelta=muda(ms,p.crece),cu=cuerpo(muelle('edad',edad,dt),muelle('brio',brio,dt),Math.min(1,Math.max(0,p.crece)));const mo=animal==='tylo';p.roll+=vuelta;p.talla*=cu.t*(mo?mez(.9,1,Math.min(1,p.crece)):1);p.jaw=p.jaw*(mo?.65:1)*(1-cu.forma.cria*.95)+Math.min(1,p.crece)*cu.forma.fiera*.42;
  let g=0,extra=0;
  if(golpe){// toma impulso, embiste, cierra, sacude la presa y se va
   g=(ms-golpe)/1500;
@@ -114,8 +133,9 @@ function pinta(ms){
  const cor=quieto?0:Math.hypot(vE.x*1.1,vE.y*.9,vE.z*.5,giraV/160,baja*3.2);muelle('nado',Math.min(1.5,cor*.75)+extra,dt);
  p.pitch+=muelle('cabeceo',cal*lim(vE.y*13-baja*62,30)*(.45+.55*Math.cos(p.yaw*Math.PI/180)**2),dt)+cal*(Math.sin(s*.53+1.2)*1.6-E.my*4);p.roll+=lim(gira*.17,24)+cal*Math.sin(s*.37)*2.2;
  fase=(fase+dt*(1.9+E.nado*4.6))%(Math.PI*200);const fondo=muelle('hondo',Math.min(1,scrollY/tope),dt);
- const os=(Math.pow(Math.max(0,fondo),.8)*.86).toFixed(3);if(os!==pinta.os)$('hondo').style.opacity=pinta.os=os;
- const q={...p,forma:cu.forma,t:s,fase:quieto?2:fase,fuerza:.72+.12*Math.sin(s*.29)*cal+Math.min(.65,E.nado*.4),cabeza:muelle('cabeza',gira*.0013,dt),cola:muelle('cola',gira*.0015,dt),aleteo:cal*(Math.sin(fase*.5-.8)*.5+Math.sin(s*.7)*.3),ladeo:lim(gira/110,.8),luz:1.12-fondo*.35,baja:fondo*tope/alto*.5,niebla:[.03+.05*(1-fondo),.07+.09*(1-fondo),.2+.2*(1-fondo)],bruma:.1};
+ const os=(Math.pow(Math.max(0,fondo),.8)*.74).toFixed(3);if(os!==pinta.os)$('hondo').style.opacity=pinta.os=os;
+ const te=(1-.68*Math.min(1,Math.max(0,golpe?0:p.tenue))).toFixed(2);if(te!==pinta.te)$('tiburon').style.opacity=pinta.te=te;
+ const q={...p,forma:cu.forma,t:s,fase:quieto?2:fase,fuerza:.72+.12*Math.sin(s*.29)*cal+Math.min(.65,E.nado*.4),cabeza:muelle('cabeza',gira*.0013,dt),cola:muelle('cola',gira*.0015,dt),aleteo:cal*(Math.sin(fase*.5-.8)*.5+Math.sin(s*.7)*.3),ladeo:lim(gira/110,.8),luz:1.12-fondo*.35,baja:fondo*tope/alto*.5,niebla:[.02+.03*(1-fondo),.05+.12*(1-fondo),.09+.18*(1-fondo)],bruma:.1,rayos:0};
  if(intro?.q)Object.assign(q,intro.q);
  pinta.q=q;T&&T.dibuja(q);
 }
@@ -132,7 +152,7 @@ addEventListener('resize',recoloca);new ResizeObserver(()=>{mide();if(quieto)pin
 /* la entrada: viene de lejos con la boca abierta, muerde la pantalla y por el agujero sale el logo. Dos segundos, y se salta tocando */
 if(document.documentElement.classList.contains('entrando')){const raiz=document.documentElement,caja=$('entra'),hoja=$('hoja-m'),atras=$('fondo-m'),trozos=$('trozos'),sello=$('sello');
  const fin=()=>{entra=null;raiz.classList.remove('entrando');caja.remove();removeEventListener('wheel',salta);removeEventListener('keydown',salta);removeEventListener('touchmove',salta)};
- let t0=0,t=0,cuadros=0,suelto=false,mordido=false,piezas=[];const salta=()=>{if(t<1.4)t0-=(1.4-t)*1000};
+ let espera=0,t0=0,t=0,cuadros=0,suelto=false,mordido=false,piezas=[];const salta=()=>{if(t<1.4)t0-=(1.4-t)*1000};
  if(!T||scrollY>4)fin();else{
   const MORDIDA=.78,FUERA=1.42,FINAL=1.95,az=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
   // la hoja se convierte en una boca: dientes gordos hacia dentro, más cortos en las comisuras, y la encía por encima
@@ -141,7 +161,8 @@ if(document.documentElement.classList.contains('entrando')){const raiz=document.
    const fila=(n,s)=>{for(let i=0;i<n;i++){const x=u=>s*(-1+2*(i+u)/n),k=cv(x(.5)),g=u=>-s*h*cv(x(u)),pu=-s*(h*k-h*l*(.3+.7*k)*(.9+.2*az(i+n)));d+=`Q${X(x(.1))} ${Y(mez(g(.1),pu,.62))} ${X(x(.5))} ${Y(pu)}Q${X(x(.9))} ${Y(mez(g(.9),pu,.62))} ${X(x(1))} ${Y(g(1))}`}};fila(9,1);fila(8,-1);return d+'Z'};
   const encia=(W,H,w,h)=>{const a=[];for(let i=0;i<=96;i++){const g=i/48*Math.PI,x=-Math.cos(g);a.push((W/2+x*w).toFixed(1)+' '+(H/2-(i<=48?1:-1)*h*cv(x)).toFixed(1))}return`M${a.join('L')}Z`};
   addEventListener('wheel',salta,{passive:true});addEventListener('touchmove',salta,{passive:true});addEventListener('keydown',salta);caja.onclick=salta;
-  entra=(ms,p)=>{if(++cuadros<3){t0=ms;hoja.setAttribute('d',`M0 0H${innerWidth}V${innerHeight*1.3|0}H0Z`);caja.classList.add('lista')}t=(ms-t0)/1000;if(t>=FINAL){fin();return}
+  entra=(ms,p)=>{if(!Tiburon.hay('creto')){espera||=ms;if(sinAnimal||ms-espera>2200)fin();return}
+   if(++cuadros<3){t0=ms;hoja.setAttribute('d',`M0 0H${innerWidth}V${innerHeight*1.3|0}H0Z`);caja.classList.add('lista')}t=(ms-t0)/1000;if(t>=FINAL){fin();return}
    const W=caja.clientWidth,H=innerHeight,M=Math.min(W,H),alt=caja.clientHeight,c=estrecho();
    if(t>=MORDIDA){const a=Math.min(1,(t-MORDIDA)/.09),b=Math.max(0,(t-FUERA+.08)/(FINAL-FUERA+.02)),am=.5+.5*a+.02*Math.sin(t*9),k=Math.pow(b,2.1),w=mez(c?W*.485:Math.min(W*.4,H*.84),W*3,k)*am,h=mez(c?W*.4:H*.36,H*3.2,k)*am;
     hoja.setAttribute('d',boca(W,alt,H,w,h,.42*(1-.45*k)));hoja.setAttribute('fill-rule','evenodd');atras.setAttribute('d',encia(W,H,w,h));atras.setAttribute('stroke-width',(Math.min(h,H*.6)*.13*am).toFixed(1));if(t>FUERA)raiz.classList.add('fuera');
@@ -161,7 +182,7 @@ mide();if(quieto)addEventListener('scroll',()=>pinta(0),{passive:true});requestA
 $('muerde').onclick=()=>muerde();$('inicio').addEventListener('click',e=>{if(!e.target.closest('a,button'))muerde()});
 
 /* crece con lo que levantas y pierde fuerza si faltas */
-{const XP=170,r=$('m-crece'),bt=[],nombre=m=>m<1?nf(Math.round(m*100))+' cm':nf(Math.round(m*10)/10)+' m',como=m=>m<1?'Cabe en una bañera':m<2?'Como una persona tumbada':m<4?'Como una barca pequeña':m<6?'Más largo que un coche':'Como una furgoneta larga';
+{const XP=170,r=$('m-crece'),bt=[],nombre=m=>m<1?nf(Math.round(m*100))+' cm':nf(Math.round(m*10)/10)+' m',como=m=>m<1?'Cabe en una bañera':m<2?'Como una persona tumbada':m<4?'Como una barca pequeña':m<6?'Más largo que un coche':m<10?'Como una furgoneta larga':m<15?'Como un autobús':'Más largo que un autobús';
  let auto=0,antes=-1;
  const ve=()=>{edad=r.value/100;const i=Math.min(5,Math.floor(edad)),A=FASES[i],B=FASES[Math.min(5,i+1)],k=edad-i,m=mez(A[2],B[2],k),n=Math.round(mez(A[1],B[1],k)/XP);
   $('fase').textContent=A[0];$('metros').textContent=nombre(m);$('como').textContent=como(m);$('o-crece').textContent=nf(n);r.style.setProperty('--p',edad*20+'%');r.setAttribute('aria-valuetext',`${n} entrenos: ${A[0]}, ${nombre(m)}`);
@@ -172,7 +193,7 @@ $('muerde').onclick=()=>muerde();$('inicio').addEventListener('click',e=>{if(!e.
  r.oninput=()=>{para();ve();if(Son.cada('crece',70))Son.tono(300-edad*36,{hasta:200-edad*24,dura:.1,vol:.16})};
  $('entrena').onclick=()=>{brio=Math.min(100,brio+8);fuerza();muerde()};
  $('falta').onclick=()=>{brio=Math.max(10,brio-6);fuerza();Son.tono(260,{hasta:120,dura:.3,vol:.2,tipo:'triangle'})};
- ve();fuerza();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(+r.value===0)va(340,quieto?0:3600)}},{threshold:.5}).observe(r)}
+ ve();fuerza();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(+r.value===0)va(400,quieto?0:3800)}},{threshold:.5}).observe(r)}
 
 /* tres series: cada una la marca de un mordisco */
 const SERIES=[['80 kg × 8','80 kg × 9','Una más que la última vez.'],['80 kg × 8','80 kg × 9','Otra más. Descansa.'],['80 kg × 7','82,5 kg × 8','Récord: nunca habías movido 82,5 kg.']];let van=0;
@@ -181,22 +202,25 @@ $('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la prim
 $('dice').textContent='Te toca la primera.';filas();
 
 /* la app de verdad, cuando te acercas */
-const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes ver las seis fases.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Rutinas','Abre una, o entra en Explorar y añade uno de los programas hechos.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
+const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes ver las seis fases.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Rutinas','Abre una, o entra en Explorar y añade uno de los programas hechos.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
 let marco,pant=0;
 // la app está hecha para 340 px o más: en móviles más estrechos se encoge entera
 const cabe=()=>{const t=$('telefono');t.style.setProperty('--z',Math.min(1,t.clientWidth/340))};cabe();addEventListener('resize',cabe);
 // el resumen del año no tiene dirección propia: se abre desde dentro de la app
-const va=k=>{const w=marco.contentWindow;if(k==='resumen'){w.irDemo('historial');w.eval('A.resumen()')}else if(k==='bicho'){w.irDemo('historial');w.eval("va('bicho')")}else w.irDemo(k)};
+const va=k=>{const w=marco.contentWindow;if(k==='resumen'){w.irDemo('historial');w.eval('A.resumen()')}else if(k==='bicho'){w.irDemo('historial');w.eval("va('bicho')")}else if(k==='comida'){w.irDemo('historial');w.eval("va('comida',1)")}else w.irDemo(k)};
 const TEMAS=[['tiburon','Tiburón','#000','#2b4bd6'],['negro','Negro','#000','#fff'],['grafito','Grafito','#17181a','#c9ced6'],['blanco','Blanco','#fff','#000'],['kcal','KCAL','#000','#ffda3a'],['orilla','Orilla','#fff','#0b1a4a'],['sangre','Sangre','#000','#d92736'],['selva','Selva','#000','#3ddc84']];let tema=0;
 const viste=()=>marco.contentWindow.eval(`A.tema('${TEMAS[tema][0]}')`);
 grupo($('temas'),TEMAS.map(()=>''),i=>{tema=i;$('tema').textContent=TEMAS[i][1];if(marco)try{viste()}catch{}});
 [...$('temas').children].forEach((b,i)=>{b.setAttribute('aria-label',TEMAS[i][1]);b.title=TEMAS[i][1];b.style.setProperty('--f',TEMAS[i][2]);b.style.setProperty('--c',TEMAS[i][3])});
-function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(k==='resumen'||k==='bicho'?'historial':k);marco.onload=()=>{if(tema)viste();if(k==='resumen'||k==='bicho')va(k)};marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
+function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(['resumen','bicho','comida'].includes(k)?'historial':k);marco.onload=()=>{if(tema)viste();if(['resumen','bicho','comida'].includes(k))va(k)};marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
 const observa=new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();abre()}},{rootMargin:'400px'});observa.observe($('telefono'));
 grupo($('saltos'),PANTALLAS.map(p=>p[1]),i=>{pant=i;$('pista').textContent=PANTALLAS[i][2];
  if(!marco){observa.disconnect();abre()}else try{va(PANTALLAS[i][0])}catch{abre()}
  const t=$('telefono').getBoundingClientRect();if(t.top>innerHeight*.6)$('telefono').scrollIntoView({block:'center'})});
 $('pista').textContent=PANTALLAS[0][2];
+// «Ver una semana», aquí o desde la web de KCALculator (#comida)
+const veComida=()=>{$('saltos').children[PANTALLAS.findIndex(p=>p[0]==='comida')].click();$('telefono').scrollIntoView({block:'center'})};
+$('ve-comida').onclick=veComida;if(location.hash==='#comida')addEventListener('load',veComida);
 
 /* tarjetas: cada una se posa encima y la de debajo se encoge un poco */
 {const cs=[...$('cartas').children];cs.forEach((c,i)=>c.style.setProperty('--i',i));let pide=false;

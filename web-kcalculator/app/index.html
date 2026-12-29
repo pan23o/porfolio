@@ -237,8 +237,29 @@ const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>', esc=s=>
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>iso(new Date()),shift=(s,i)=>{let d=new Date(s+'T12:00');d.setDate(d.getDate()+i);return iso(d)}
 let date=today(),db={days:{},foods:[],split:[25,35,15,25]},storage=true
 let blocked=false,checkpoint=''
+// the diary is also in a file of the app, written at once; stamps say which of the two is newer
+const stamp71=()=>{try{return +localStorage.stamp71||0}catch{return 0}}
+let last71=0
+function keep71(text){
+ try{
+  last71=Math.max(Date.now(),last71+1,stamp71()+1)
+  localStorage.stamp71=last71
+  if(native&&Kcal.keep71)Kcal.keep71(String(last71),text)
+ }catch{}
+}
+function newest71(){
+ const own=localStorage.kcal2
+ try{
+  const raw=native&&Kcal.last71?Kcal.last71():''
+  if(!raw)return own
+  const cut=raw.indexOf('\n'),t=+raw.slice(0,cut),text=raw.slice(cut+1),d=JSON.parse(text)
+  if(!(t>stamp71())||!d.days||!Array.isArray(d.foods))return own
+  try{localStorage.kcal2=text;localStorage.stamp71=t}catch{}
+  return text
+ }catch{return own}
+}
 try{
- const stored=localStorage.kcal2
+ const stored=newest71()
  if(stored){
   const parsed=JSON.parse(stored)
   if(!parsed.days||!Array.isArray(parsed.foods)||!Array.isArray(parsed.split)||!Object.values(parsed.days).every(day=>Array.isArray(day)&&day.every(e=>Array.isArray(e.f)&&e.f.length>=5&&Number.isFinite(e.g))))throw Error()
@@ -4107,16 +4128,13 @@ profile=function(){
  
  <button class="hot full" onclick="editProfile14()">Editar mis datos</button><button class="plain full" onclick="start29(1)">${db.daily29?(cut70(db)?'Déficit del '+cut70(db)+' % · ':'Mantenimiento · ')+levels29[db.level29]:'Calcular gasto diario'}</button>
  ${db.goal==='Recomposición corporal'?'<button class="pref14 full" onclick="gymPanel()">Progreso de fuerza'+(db.desired31?' · '+dec(db.desired31)+' kg de referencia':'')+icon('right')+'</button>':''}
- <div class="list14"><button class="pref14" onclick="start29(5)">Mi objetivo ${icon('right')}</button>
- ${db.age>=19?'<button class="pref14" onclick="refsPanel30()">Macros diarios '+icon('right')+'</button>':''}
- 
- <button class="pref14" onclick="carryPanel()">Racha de Yazio <span>${streak()} días</span>${icon("right")}</button><button class="pref14" ${tracking41(db)&&daily29(db)?'onclick="edit46()">Mi diario':'onclick="schedule32()">Recordatorios'} ${icon('right')}</button><button class="pref14" onclick="widgets33()">Widgets ${icon('fire')}</button></div>
+ <div class="list14"><button class="prefconst notes47=["Desde ahora las actualizaciones bajan solo lo nuevo: casi siempre pocos MB en vez de 411.", "Tibur\u00f3n 2.0 ense\u00f1a un resumen semanal de lo que comes y entrenas.", "Arreglado: si cerrabas la app justo despu\u00e9s de apuntar, pod\u00eda perderse lo \u00faltimo."])">Racha de Yazio <span>${streak()} días</span>${icon("right")}</button><button class="pref14" ${tracking41(db)&&daily29(db)?'onclick="edit46()">Mi diario':'onclick="schedule32()">Recordatorios'} ${icon('right')}</button><button class="pref14" onclick="widgets33()">Widgets ${icon('fire')}</button></div>
  <h3 class="group14">Conexiones</h3><div class="list14">
  ${link('conn65','Samsung Health y Tiburón','connections')}</div>`)
  refreshBadges()
 }
 
-const notes47=["Elige tu d\u00e9ficit (5, 10, 15 o 20 %) en Perfil, Mi objetivo.", "Los d\u00edas que entrenas cambian tus kcal y macros, y ves la prote\u00edna que te falta. La semana ense\u00f1a m\u00e1s datos.", "Tu peso es el mismo en KCALculator y en Tibur\u00f3n. Quedan solo los colores que comparten las dos."]
+const notes47=["El esc\u00e1ner compara dos zonas del plato con la foto completa.", "Al repetir una foto se recuperan los gramos corregidos en tu diario.", "En Ingredientes puedes recuperar una sugerencia descartada."]
 const openUpdates47=updates22
 updates22=function(){
  openUpdates47()
@@ -4581,7 +4599,7 @@ rank28=function(d,p){
 let restoring53=false,weightKnown53=+db.weight||0
 const readOnlyNow53=()=>blocked&&!restoring53
 function room53(draft){
- const put=()=>{localStorage.kcal2=draft;if(localStorage.kcal2!==draft)throw Error()}
+ const put=()=>{localStorage.kcal2=draft;if(localStorage.kcal2!==draft)throw Error();keep71(draft)}
  try{return put()}catch(e){
   // the diary matters more than thumbnails and learned photos: free those first
   const all=library21().slice(),kept=localStorage.plates21
@@ -6011,6 +6029,23 @@ finish29=function(){
  try{first=!localStorage.welcome30}catch{}
  finishShark70()
  if(first&&!wizard29&&native&&Kcal.tiburon70)shark70()
+}
+// 7.1: the totals of each finished day, for the weekly summary of Tiburón. No dishes, photos or hours, and only inside this phone
+function food71(){
+ const from=shift(today(),-120),list=[]
+ for(const d of Object.keys(db.days).filter(d=>d>=from&&d<today()&&has(d)).sort()){
+  const t=sum(db.days[d]),n=t.map(v=>Math.round(v)),base=Object.hasOwnProperty.call(db.bases||{},d)?Math.round(db.bases[d]):0
+  if(!(n[0]>0&&n[0]<=20000)||!(n[1]<=2000&&n[2]<=4000&&n[3]<=2000))continue
+  // nothing in the three means that the food was written down with its kcal only
+  const known=t[1]+t[2]+t[3]>0
+  list.push({d,kcal:n[0],p:known?n[1]:null,c:known?n[2]:null,g:known?n[3]:null,obj:base>0&&base<=20000&&db.goal!=='Solo registrar'?base:null})
+ }
+ return {v:1,list}
+}
+const receiveBase71=receive
+receive=function(d,k,v){
+ receiveBase71(d,k,v)
+ if(k==='shark66'&&native&&Kcal.comidas71)Kcal.comidas71(JSON.stringify(food71()))
 }
 render();if(document.documentElement)launch36()
 </script><script>

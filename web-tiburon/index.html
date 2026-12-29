@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000">
 <title>Tiburón, la app para apuntar tus entrenos</title>
 <link rel="canonical" href="https://pan23o.github.io/porfolio/web-tiburon/">
-<meta name="description" content="Apunta tus entrenos y cría un tiburón 3D que crece con lo que levantas. Prueba la app aquí mismo.">
+<meta name="description" content="Apunta tus entrenos y cría un tiburón que crece con lo que levantas, hasta ser un mosasaurio de 15 metros. Prueba la app aquí mismo.">
 <meta property="og:title" content="Tiburón, la app para apuntar tus entrenos">
 <meta property="og:description" content="Un tiburón que crece con lo que levantas. Prueba la app aquí mismo.">
 <meta property="og:url" content="https://pan23o.github.io/porfolio/web-tiburon/">
@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg">
 <link rel="preload" href="../letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app/animales/creto.js" as="script">
 <link rel="stylesheet" href="estilo.css">
 <script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')document.documentElement.classList.add('entrando')</script>
 </head>
@@ -28,7 +29,7 @@
  </header>
  <h1><span>Caza tu</span> <span>récord</span></h1>
  <div class="pie enc">
-  <p>Apunta tus entrenos y mira crecer a tu tiburón, de bebé a rey del mar.</p>
+  <p>Apunta tus entrenos y mira crecer a tu tiburón, de bebé a megalodón. Y de ahí, a mosasaurio.</p>
   <button type="button" class="boton" id="muerde">Tócalo, si te atreves</button>
  </div>
 </section>
@@ -81,8 +82,9 @@
    <h2>…cuenta en KCALculator</h2>
    <p class="cifra" aria-live="polite"><b id="gasto"></b> kcal</p>
    <p id="platanos"></p>
-   <p>Guardas el entreno y allí aparece solo, con sus ejercicios, sus kilos y lo que has gastado. Se lo pasan dentro del móvil, sin internet. Y tu peso es el mismo en las dos: lo cambias en una y sale en la otra.</p>
-   <a class="boton negro" href="../web-kcalculator/">Ver KCALculator</a>
+   <p>Guardas el entreno y allí aparece solo, con sus ejercicios, sus kilos y lo que has gastado. Se lo pasan dentro del móvil, sin internet. Y tu peso es el mismo en las dos.</p>
+   <p>De vuelta, Tiburón te enseña tu semana: lo que comes al lado de lo que entrenas.</p>
+   <div class="dos"><button type="button" class="boton negro" id="ve-comida">Ver una semana</button><a class="boton negro" href="../web-kcalculator/">Ver KCALculator</a></div>
   </div>
  </div>
 </section>
@@ -103,7 +105,7 @@
   <li class="negra"><div><h3>Te dice qué toca hoy</h3><p>El peso y las repeticiones, según tus últimas veces. Si te estancas, te avisa. Y si te pones una meta, calcula cuándo llegas.</p></div><img src="img/hoy.webp" width="780" height="1080" loading="lazy" alt="Press de banca con la propuesta de hoy: 75 kilos por 6 repeticiones o más"></li>
   <li class="azul"><div><h3>Tu año, contado por el tiburón</h3><p>Cuántos kilos has movido, tus récords y tu ejercicio del año. El tiburón sigue tu dedo mientras bajas.</p></div><img src="img/resumen.webp" width="780" height="1080" loading="lazy" alt="Resumen del año de Tiburón, con el tiburón nadando entre peces"></li>
   <li class="clara"><div><h3>Cada ejercicio, explicado</h3><p>Los pasos, el error que evitar y el músculo que trabaja, en rojo.</p></div><img src="img/ejercicio.webp" width="780" height="1080" loading="lazy" alt="Cómo se hace una sentadilla, con el dibujo y los pasos"></li>
-  <li class="negra"><div><h3>Cada serie, como la haces</h3><p>Calentamiento, descendentes, al fallo, RPE y superseries. Y marcas la serie desde el aviso, sin desbloquear el móvil.</p></div><img src="img/entreno.webp" width="780" height="1080" loading="lazy" alt="Un entreno en marcha, con series marcadas y el descanso"></li>
+  <li class="negra"><div><h3>Cada serie, como la haces</h3><p>Calentamiento, descendentes, al fallo, RPE y superseries. Si repites un ejercicio con otro agarre, cada uno recuerda sus kilos. Y marcas la serie desde el aviso, sin desbloquear el móvil.</p></div><img src="img/entreno.webp" width="780" height="1080" loading="lazy" alt="Un entreno en marcha, con series marcadas y el descanso"></li>
   <li class="celeste"><div><h3>No pierdas la racha</h3><p>Calendario del año, informe de cada mes y un aviso los días que sueles entrenar.</p></div><img src="img/constancia.webp" width="780" height="1080" loading="lazy" alt="Calendario del año y racha de once semanas"></li>
  </ol>
 </section>
@@ -118,9 +120,9 @@
   <details><summary>¿Y si un día no puedo entrenar?</summary><p>Tu tiburón pierde un poco de fuerza, pero nunca tamaño. Marca tus días de descanso y esos no cuentan. Si entrenas, la recupera.</p></details>
   <details><summary>¿Quién ve mis entrenos?</summary><p>Tú. Sin cuenta, todo se queda en tu móvil. Si inicias sesión, tus entrenos, rutinas, medidas y objetivos se guardan también en internet, en Supabase. Las fotos no se suben nunca.</p></details>
   <details><summary>¿Hace falta una cuenta?</summary><p>No. Sirve para tener lo mismo en varios móviles, y es la misma cuenta que en KCALculator. Sin ella, la app puede guardar una copia automática en una carpeta del móvil.</p></details>
-  <details><summary>¿Qué hace falta para conectarla con KCALculator?</summary><p>Tener las dos en el mismo móvil, con KCALculator 6.6 o posterior. Para compartir también el peso, KCALculator 7.0 y Tiburón 1.9. Si corriges o borras un entreno en Tiburón, allí cambia también.</p></details>
+  <details><summary>¿Qué hace falta para conectarla con KCALculator?</summary><p>Tener las dos en el mismo móvil, con KCALculator 6.6 o posterior. Para el peso, KCALculator 7.0 y Tiburón 1.9. Para ver tu semana de comida, KCALculator 7.1 y Tiburón 2.0: solo pasan los totales de cada día terminado, ni platos ni fotos. Si corriges o borras un entreno en Tiburón, allí cambia también.</p></details>
   <details><summary>¿Las kcal son exactas?</summary><p>No, son una estimación. Salen de tu peso, el tiempo y lo duro que fue el entreno.</p></details>
-  <details><summary>¿En qué móviles va?</summary><p>En Android 9 o posterior. La descarga ocupa unos 4 MB y luego se actualiza desde la propia app, con tu permiso.</p></details>
+  <details><summary>¿En qué móviles va?</summary><p>En Android 9 o posterior. La descarga ocupa unos 8 MB y luego se actualiza desde la propia app, con tu permiso.</p></details>
  </div>
 </section>
 
@@ -130,7 +132,7 @@
  <div class="enc dos"><a class="boton claro" id="bajar" hidden>Descargar para Android</a><a class="boton hueco" href="#app">Probar la app</a></div>
 </section>
 </main>
-<footer class="enc"><p>Hecha por Iván Ledesma, igual que <a href="../web-kcalculator/">KCALculator</a>. <a href="https://pan23o.github.io/porfolio/">Ver más trabajos</a></p><p>Dibujos de los ejercicios: <a href="https://repdb.co">Exercise data by RepDB (repdb.co)</a></p><p>Hevy es una marca de sus dueños y no tiene relación con Tiburón. <a href="../legal.html">Aviso legal y privacidad</a></p></footer>
+<footer class="enc"><p>Hecha por Iván Ledesma, igual que <a href="../web-kcalculator/">KCALculator</a>. <a href="https://pan23o.github.io/porfolio/">Ver más trabajos</a></p><p>Dibujos de los ejercicios: <a href="https://repdb.co">Exercise data by RepDB (repdb.co)</a></p><p>Animales en 3D, modificados: <a href="https://sketchfab.com/3d-models/animated-swimming-great-white-shark-loop-297ed35c6a5f43749b0ae189d991a3f1">Great White Shark</a>, de LasquetiSpice; <a href="https://sketchfab.com/3d-models/cretoxyrhina-cb6c498b19cf432ea8effdd71ab6b8d3">Cretoxyrhina</a> y <a href="https://sketchfab.com/3d-models/tylosaurus-17a0332ed82b4383ae9fda9fa32b1080">Tylosaurus</a>, de Julian Johnson-Mortimer (los tres, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="https://sketchfab.com/3d-models/cc0-indonesian-whaler-shark-c8c0853a047e4fefa0ce98be353bcf6a">Escaneo de un tiburón real</a>, de ffish.asia y floraZia.com (CC0).</p><p>Hevy es una marca de sus dueños y no tiene relación con Tiburón. <a href="../legal.html">Aviso legal y privacidad</a></p></footer>
 <noscript><p class="sin">Esta web necesita JavaScript para las demostraciones.</p></noscript>
 <script src="tiburon.js"></script>
 <script src="pagina.js"></script>

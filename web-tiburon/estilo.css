@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(../letras/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--marca:#0b1a4a;--accion:#2b4bd6;--hondo:#0a1230;--texto:#f1f4ff;--suave:#9aa7d4;--claro:#a9c1ff;--lado:clamp(18px,5vw,84px)}
+:root{--marca:#0b1a4a;--accion:#2b4bd6;--hondo:#0a1230;--texto:#f1f4ff;--suave:#bcc8ee;--claro:#a9c1ff;--lado:clamp(18px,5vw,84px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip;background:#02050f;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--texto);font:18px/1.5 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
@@ -22,9 +22,9 @@ h2{font-size:clamp(1.9rem,4.1vw,3.7rem)}
 .boton.negro{background:#17141c;color:#fff}.boton.negro:hover{background:#2d2836}
 
 /* el mar, fijo detrás de todo; el tiburón va entre los fondos y el texto (.enc) */
-.oceano{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(120% 85% at 62% -12%,#3f68e8 0,#1c3aa6 24%,#0b1a4a 55%,#040919 100%)}
+.oceano{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(130% 100% at 62% -10%,#3a93bf 0,#1f6a96 24%,#0d3a5c 58%,#051a2c 100%)}
 .oceano i{position:absolute;inset:-30% -10% 10%;background:repeating-conic-gradient(from 158deg at 62% -6%,#b9ccff00 0,#b9ccff06 1deg,#b9ccff1e 2.6deg,#b9ccff06 4.4deg,#b9ccff00 6deg 7deg,#b9ccff12 8.6deg,#b9ccff00 10.6deg 12deg);-webkit-mask:linear-gradient(#000 20%,#0000 82%);mask:linear-gradient(#000 20%,#0000 82%);will-change:transform;transform-origin:62% 0;animation:rayos 13s ease-in-out infinite alternate}
-.oceano b{position:absolute;inset:0;background:#02050f;opacity:0}
+.oceano b{position:absolute;inset:0;background:#020b16;opacity:0}
 @keyframes rayos{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
 #tiburon{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
 .enc{position:relative;z-index:2}
@@ -57,8 +57,8 @@ h1 span{display:block}h1 span+span{text-align:right}
 section:not(.mar){padding:clamp(90px,14vh,170px) var(--lado)}
 .cuenta p{margin-top:18px;max-width:50ch}
 .saltos{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.saltos button{min-height:46px;padding:8px 22px 8px 16px;background:#1a2f7a;font-weight:650;font-size:16px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
-.saltos button:hover{background:#25409c}
+.saltos button{min-height:46px;padding:8px 22px 8px 16px;background:#4265d8;font-weight:650;font-size:16px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+.saltos button:hover{background:#3555c0}
 .saltos button[aria-pressed=true]{background:var(--texto);color:#000}
 .saltos button[aria-pressed=true]:focus-visible{outline-color:var(--accion)}
 
@@ -116,7 +116,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:34px;border:0;border-radiu
 .alli .cifra{margin-top:12px;font-size:1.7rem;font-stretch:125%;font-weight:850}
 .alli .cifra b{font-size:clamp(5rem,min(11.5vw,20svh),11rem);line-height:.86;font-weight:900;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 #platanos{font-weight:700;font-size:1.15rem}
-.alli .boton{margin-top:24px}.alli :focus-visible{outline-color:#17141c}.alli .boton:focus-visible{outline-color:#ffd93b}
+.alli .dos{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:24px}.alli :focus-visible{outline-color:#17141c}.alli .boton:focus-visible{outline-color:#ffd93b}
 
 /* músculos */
 .musculos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:50px 7vw;align-items:center}
@@ -180,3 +180,4 @@ footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{mar
  .telefono{border-width:5px;border-radius:30px;width:calc(100vw - 20px);max-width:390px;margin:0 -8px}.telefono iframe{border-radius:25px}
 }
 @media(prefers-reduced-motion:reduce){.monton img{translate:none}html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+#final .hueco{background:#4265d8}#final .hueco:hover{background:#3555c0}

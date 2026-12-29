@@ -10,8 +10,12 @@ import zipfile
 from pathlib import Path
 
 app = Path(__file__).resolve().parent.parent / 'web-kcalculator' / 'app' / 'index.html'
-with zipfile.ZipFile(sys.argv[1]) as z:
-    s = z.read('assets/index.html').decode('utf8').replace('\r\n', '\n')
+if sys.argv[1].endswith('.html'):  # también vale la página suelta de assets
+    s = Path(sys.argv[1]).read_bytes().decode('utf8')
+else:
+    with zipfile.ZipFile(sys.argv[1]) as z:
+        s = z.read('assets/index.html').decode('utf8')
+s = s.replace('\r\n', '\n')
 
 MODELOS = r'const (?:trained|model|head|visual|deep|ensemble)\d+='
 numeros = re.compile(r'\[(?:-?[\d.]+(?:e-?\d+)?,\s*){11,}-?[\d.]+(?:e-?\d+)?\]')

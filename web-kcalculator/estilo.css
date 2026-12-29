@@ -161,6 +161,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .semana p b{font:400 clamp(1.9rem,3.4vw,3.2rem)/1 Titulo;color:var(--sol);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .semana p span{flex:1 1 15em;font-weight:600}
 .mismo{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:24px clamp(30px,6vw,100px);align-items:center;border-top:2px solid #ffffff40;padding-top:44px}
+#junto{align-items:center}#junto img{width:min(100%,330px);height:auto;justify-self:center;border:7px solid #000;border-radius:30px}#junto .boton{margin-top:22px}
 .mismo h3{text-wrap:balance;font:400 clamp(1.5rem,2.6vw,2.4rem)/1.05 Titulo;letter-spacing:-.02em}.mismo p{margin-top:12px;max-width:44ch;font-size:1.1rem}
 .pesos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,40px)}
 .uno{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px;border-radius:20px;background:#000;border:3px solid var(--c);text-align:center}.uno.k{--c:var(--sol);--d:var(--tinta)}.uno.t{--c:#6f9aff;--d:#000}
