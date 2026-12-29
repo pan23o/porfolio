@@ -137,11 +137,9 @@ input[type=range]::-moz-range-thumb{width:30px;height:34px;border:0;border-radiu
 
 /* músculos */
 .musculos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:50px 7vw;align-items:center}
-.cuerpos{display:flex;justify-content:center;gap:4%}
-.cuerpos svg{width:48%;max-height:80vh}
-.cuerpos path{fill:#22367f;transition:fill .3s}.cuerpos .piel{fill:#0a1230}
-.cuerpos .dos{fill:#4c6fff}.cuerpos .uno{fill:#fff}
-.trabaja span{color:#8fa8ff;font-weight:700}
+.figura{display:block;position:relative;width:100%;max-width:640px;margin-inline:auto;padding:0;border:0;aspect-ratio:4/3;overflow:hidden;background:#fff;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
+.figura img{display:block;height:100%;max-width:none;will-change:transform}
+.deporte{font-weight:650;color:#8fa8ff}.trabaja b{color:#ff6a6e}.trabaja span{color:#ffb3b5;font-weight:700}
 #tecnica{color:#b9c5ec}
 
 /* tarjetas que se apilan al bajar */
@@ -180,7 +178,7 @@ footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{mar
  .app,.musculos,.dudas,.kcal.kcal{grid-template-columns:minmax(0,1fr)}
  .telefono,.temas{grid-column:auto;grid-row:auto}.temas{margin-top:-26px}#temas{gap:6px}#temas button{height:48px}
  .telefono{justify-self:center;height:min(760px,82svh)}
- .musculos .cuenta{order:-1}
+ .figura{clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
  .caza{grid-template-columns:minmax(0,1fr);gap:16px}.presa{gap:27svh}.presa .vida .boton{margin-top:0}#presas button{height:52px;padding:4px}#presas{gap:6px}#especies{gap:6px;max-width:none;margin-top:12px}.fase b{font-size:min(1.7rem,6.6vw)}#especies button{font-size:13px}#especies img{height:42px}
  .monton li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;height:min(76svh,640px);padding:30px 22px 0;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
  .monton li>div{align-self:start}.monton img{align-self:start;justify-self:center;width:min(100%,330px);margin-top:26px;border-width:7px;border-radius:30px 30px 0 0}.monton ol{gap:20vh}.monton li p{margin-top:12px;font-size:1.08rem}

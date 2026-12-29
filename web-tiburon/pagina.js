@@ -1,15 +1,4 @@
 'use strict';
-const SILUETA = 'M50 4C57 4 60 9 60 15C60 21 57 25 56 27L56 31C62 35 72 35 77 40C81 45 81 53 82 60C85 68 87 76 88 86L91 98L87 105L83 98L80 86C77 78 75 70 73 62C72 70 69 78 68 86C71 96 73 106 72 118C71 128 69 134 69 142C70 152 69 164 66 178L66 186L70 192L58 192L57 180C56 166 56 154 57 144C55 130 53 116 50 108Z'
-const FRENTE = {
-  trapecio: 'M56 30L68 35L52 35Z', hombro: 'M69 36C77 37 80 43 80 51L73 49C71 44 69 40 66 37Z', pecho: 'M51 37L65 38C69 42 71 47 71 51C67 57 58 58 51 55Z',
-  biceps: 'M74 51L80 53C82 59 82 65 82 69L77 70C75 64 73 58 74 51Z', antebrazo: 'M78 72L83 71C86 78 87 86 87 94L84 96C81 88 79 80 78 72Z', abdomen: 'M51 58L59 59C61 70 60 82 57 96L51 102Z',
-  oblicuos: 'M61 59L70 56C69 66 67 75 66 84L60 90C62 80 63 70 61 59Z', cuadriceps: 'M58 102L68 90C72 104 71 120 67 138L60 139C57 126 57 114 58 102Z', aductores: 'M51 105L56 103C56 114 56 122 57 132C54 124 52 114 51 105Z', abductores: 'M68 86L70 92L71 104L69 97L66 90Z', gemelos: 'M59 144L67 144C69 156 67 166 64 176L60 176C58 166 58 154 59 144Z'
-}
-const ESPALDA = {
-  trapecio: 'M51 28L56 29L67 35C61 40 56 50 51 60Z', hombro: 'M69 36C77 37 80 43 80 51L73 49C71 44 69 40 67 37Z', espalda: 'M66 38C70 42 71 46 71 51L57 56C59 48 62 42 66 38Z', triceps: 'M74 51L80 53C82 59 82 65 82 69L77 70C75 64 73 58 74 51Z',
-  antebrazo: 'M78 72L83 71C86 78 87 86 87 94L84 96C81 88 79 80 78 72Z', dorsal: 'M56 58L71 53C71 62 68 71 66 78L56 74L52 63Z', lumbar: 'M51 66L55 76L66 80L66 85L51 88Z', gluteo: 'M51 90L66 87C71 94 71 102 68 108C62 112 54 111 51 107Z',
-  isquios: 'M54 113C60 114 66 113 70 110C70 122 69 130 67 140L59 140C56 130 54 122 54 113Z', gemelos: 'M58 143L68 143C70 153 68 162 65 168L60 168C57 160 57 151 58 143Z', abductores: 'M67 84L70 92L71 101L69 95L66 86Z'
-}
 const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2,useGrouping:'always'});
 const grupo=(caja,lista,f)=>{lista.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{marca(caja,i);f(i)};caja.append(b)});marca(caja,0)};
@@ -241,7 +230,7 @@ $('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la prim
 $('dice').textContent='Te toca la primera.';filas();
 
 /* la app de verdad, cuando te acercas */
-const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes cambiar de especie.'],['presa','Modo presa','La presa de esta semana y tu colección. Toca una que ya esté cazada para verla nadar.'],['amigos','Amigos','Dos amigos inventados. Entra en Álex para ver el duelo y pícale.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Tu semana','Toca la tira de los días y elige qué rutina va en cada uno.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
+const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes cambiar de especie.'],['presa','Modo presa','La presa de esta semana y tu colección. Toca una que ya esté cazada para verla nadar.'],['amigos','Amigos','Dos amigos inventados. Entra en Álex para ver el duelo y pícale.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Tu semana','Toca la tira de los días y elige qué rutina va en cada uno.'],['ejercicios','Ejercicios','Filtra por deporte y entra en uno: verás el movimiento, con el músculo que trabaja en rojo.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
 let marco,pant=0;
 // la app está hecha para 340 px o más: en móviles más estrechos se encoge entera
 const cabe=()=>{const t=$('telefono');t.style.setProperty('--z',Math.min(1,t.clientWidth/340))};cabe();addEventListener('resize',cabe);
@@ -272,6 +261,7 @@ $('ve-comida').onclick=veComida;if(location.hash==='#comida')addEventListener('l
 const album=(caja,id,D)=>{const im=$(id);im.alt=D[0][2];grupo($(caja),D.map(d=>d[0]),i=>{im.src=`img/${D[i][1]}.webp`;im.alt=D[i][2]})};
 album('disenos','historia',[['Entreno','historia-3','Tarjeta de un entreno con el tiburón a por la presa de la semana'],['Tu año','historia-0','Tarjeta del año con un gran blanco y 786.912 kilos movidos'],['Días','historia-1','Tarjeta del año con 39 días de entreno en el calendario'],['Músculos','historia-2','Tarjeta del año con los músculos más trabajados']]);
 album('v-semana','f-semana',[['Hoy','semana-0','Entrenamiento: hoy martes toca Tirón y queda pendiente el Empuje del lunes'],['Tus días','semana-1','Mi semana: una rutina o descanso para cada día'],['Pendiente','semana-2','Día de descanso con el entreno del lunes sin hacer']]);
+album('v-ejercicio','f-ejercicio',[['Paso a paso','ejercicio','Cómo se hace una sentadilla, con la figura y los pasos'],['CrossFit','ejercicios-crossfit','Lista de ejercicios de CrossFit'],['Boxeo','ejercicios-boxeo','Lista de ejercicios de boxeo'],['Judo','ejercicios-judo','Lista de ejercicios de judo']]);
 album('v-tiburon','f-tiburon',[['Tu tiburón','tiburon','Un gran blanco de 5,74 metros con fuerza 88 de 100'],['Especies','elige','Elige tu tiburón: blanco, martillo, tigre, zorro o ballena'],['Presa','presa','Modo presa: el tiburón detrás de una raya águila'],['Duelo','duelo','Duelo de la semana con Álex: su tiburón delante del tuyo y la vida de cada uno']]);
 
 /* kcal: la fórmula de la app (MET menos 1, por peso y horas) */
@@ -281,15 +271,23 @@ function kcal(){const m=+$('min').value,k=+$('kg').value,g=Math.round((MET[duro]
  $('gasto').textContent=nf(g);$('gasto').classList.toggle('mil',g>999);$('platanos').textContent=n<1?'Ni un plátano, pero suma.':`Más o menos, lo que llevan ${n===1?'un plátano':n+' plátanos'}.`}
 $('min').oninput=$('kg').oninput=kcal;grupo($('esfuerzo'),['Normal','Duro','Muy duro'],i=>{duro=i;kcal()});marca($('esfuerzo'),1);kcal();
 
-/* músculos: ejercicios y dibujo de la app */
-const MUSCULO={pecho:'Pecho',hombro:'Hombro',triceps:'Tríceps',biceps:'Bíceps',antebrazo:'Antebrazo',dorsal:'Dorsal',espalda:'Espalda alta',trapecio:'Trapecio',lumbar:'Lumbar',abdomen:'Abdomen',oblicuos:'Oblicuos',cuadriceps:'Cuádriceps',isquios:'Isquios',gluteo:'Glúteo'};
-const EJ=[['Press de banca','pecho',['triceps','hombro'],'Escápulas juntas y pies firmes. Baja la barra a la parte baja del pecho y empuja hacia arriba y un poco atrás.'],['Sentadilla','cuadriceps',['gluteo','isquios','lumbar'],'Pies al ancho de los hombros. Baja con el pecho alto y las rodillas hacia las puntas.'],['Peso muerto','isquios',['gluteo','lumbar','espalda','trapecio'],'Barra pegada a las espinillas y espalda neutra. Empuja el suelo con las piernas.'],['Dominadas','dorsal',['biceps','espalda'],'Empieza bajando los hombros y tira de los codos hacia las costillas.'],['Press de hombros','hombro',['triceps'],'Codos algo por delante del cuerpo. Baja hasta la altura de las orejas.'],['Hip thrust','gluteo',['isquios'],'Barbilla al pecho. Sube hasta que la cadera quede en línea y aprieta.'],['Curl con barra Z','biceps',['antebrazo'],'Igual que con barra recta, con menos tensión en la muñeca.'],['Plancha','abdomen',['oblicuos'],'Codos bajo los hombros, glúteo y abdomen apretados.']];
-
-const cara=(P,n)=>{const h=`<path class="piel" d="${SILUETA}"/>`+Object.entries(P).map(([k,d])=>`<path data-m="${k}" d="${d}"/>`).join('');return `<svg viewBox="4 0 92 196" role="img" aria-label="${n}">${h}<g transform="matrix(-1 0 0 1 100 0)">${h}</g></svg>`};
-$('cuerpos').innerHTML=cara(FRENTE,'Músculos por delante')+cara(ESPALDA,'Músculos por detrás');
-function trabaja(i){const[,m,s,t]=EJ[i];document.querySelectorAll('[data-m]').forEach(p=>p.setAttribute('class',p.dataset.m===m?'uno':s.includes(p.dataset.m)?'dos':''));
- $('trabaja').innerHTML=`<b>${MUSCULO[m]}</b>, con ayuda de <span>${lista(s.map(k=>MUSCULO[k].toLowerCase()))}</span>.`;$('tecnica').textContent=t}
-grupo($('ejercicios'),EJ.map(e=>e[0]),trabaja);trabaja(0);
+/* ejercicios: la misma tira de cuadros que en la app, movida a saltos. Rojo fuerte, lo que trabaja; rojo flojo, lo que ayuda */
+const EJ=[// nombre, tira, cuadros, deporte, músculo, los que ayudan y cómo se hace
+ ['Press de banca','press-de-banca-barra',6,'Gimnasio','Pecho',['tríceps','hombro'],'Escápulas juntas y pies firmes. Baja la barra a la parte baja del pecho y empuja hacia arriba y un poco atrás.'],
+ ['Sentadilla','sentadilla-barra',6,'Gimnasio','Cuádriceps',['glúteo','isquios','lumbar'],'Pies al ancho de los hombros. Baja con el pecho alto y las rodillas hacia las puntas.'],
+ ['Peso muerto','peso-muerto-barra',6,'Gimnasio','Isquios',['glúteo','lumbar','espalda alta','trapecio'],'Barra pegada a las espinillas y espalda neutra. Empuja el suelo con las piernas.'],
+ ['Dominadas','dominadas',6,'Gimnasio','Dorsal',['bíceps','espalda alta'],'Empieza bajando los hombros y tira de los codos hacia las costillas.'],
+ ['Wall ball','wall-ball',7,'CrossFit','Cuádriceps',['glúteo','hombro'],'Baja con el balón al pecho y lánzalo con el impulso de las piernas.'],
+ ['SkiErg','skierg',7,'HYROX','Cardio',['dorsal','tríceps','abdomen'],'Tira con el tronco y la cadera, y los brazos acompañan.'],
+ ['Gancho','gancho',6,'Boxeo','Oblicuos',['hombro','pecho'],'Codo a la altura del hombro y giro de cadera.'],
+ ['Patada circular','patada-circular',7,'MMA','Oblicuos',['glúteo','cuádriceps','abductores'],'Abre la cadera y atraviesa el golpe.'],
+ ['Uchi mata','uchi-mata',7,'Judo','Glúteo',['isquios','espalda alta','cuádriceps'],'La pierna sube entre las suyas mientras tiras.']];
+{let ej=0,k=0,anda=!quieto,ve=false;const f=$('figura'),im=f.firstElementChild,cuadro=()=>{const n=EJ[ej][2],o=[0,0,0,...Array(n).keys(),n-1,n-1,n-1,...[...Array(n-1).keys()].reverse()];im.style.transform=`translateX(${-100/n*(quieto?n-1:o[k%o.length])}%)`};
+ const pon=async i=>{const[n,id,t,d,m,s,c]=EJ[i];ej=i;$('deporte').textContent=d;$('trabaja').innerHTML=`<b>${m}</b>, con ayuda de <span>${lista(s)}</span>.`;$('tecnica').textContent=c;
+  const u=`app/ej/${id}.webp`,p=new Image;p.src=u;try{await p.decode()}catch{}if(ej!==i)return;im.src=u;im.alt=n+', con el músculo que trabaja en rojo';im.style.width=t*100+'%';k=0;cuadro()};
+ grupo($('ejercicios'),EJ.map(e=>e[0]),pon);f.onclick=()=>{anda=!anda;f.setAttribute('aria-pressed',!anda)};if(quieto)f.disabled=true;
+ new IntersectionObserver(e=>{ve=e[0].isIntersecting;if(ve&&!im.alt)pon(ej)},{rootMargin:'300px'}).observe(f);
+ setInterval(()=>{if(ve&&anda&&!document.hidden){k++;cuadro()}},105)}
 
 /* la descarga: siempre la última versión que haya publicada */
 fetch('https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json').then(r=>r.json()).then(({latest:v})=>{
