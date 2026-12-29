@@ -10,18 +10,26 @@
   "d5448f40f79f075a5c2e5aac568c598310c9fadb5a2b053bf2c1a8edccd2b40c": 67,
   "112b5d62272e53e6664d5da8bed082180bb9d308c1868a465389560737412b0f": 68,
   "02532ad9f138a6768f5333602daa30bf6272a497e52ce2b222a6d6d4a7c3b886": 70,
-  "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c": 71
+  "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c": 71,
+  "233bd5f98039b62d0bf1f7ca59553acda169a9f9a9e12e9a36f52a280391a283": 72
  },
  "latest": {
-  "code": 71,
-  "label": "7.1",
-  "sha": "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c",
-  "size": 411228996,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-7.1/KCALculator-7.1.apk",
+  "code": 72,
+  "label": "7.2",
+  "sha": "233bd5f98039b62d0bf1f7ca59553acda169a9f9a9e12e9a36f52a280391a283",
+  "size": 411257666,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-7.2/KCALculator-7.2.apk",
   "notes": [
-   "Desde ahora las actualizaciones bajan solo lo nuevo: casi siempre pocos MB en vez de 411.",
-   "Tiburón 2.0 enseña un resumen semanal de lo que comes y entrenas.",
-   "Arreglado: si cerrabas la app justo después de apuntar, podía perderse lo último."
-  ]
+   "En las fotos ya no pone «embutido»: dice cuál es, como lomo embuchado, jamón, chorizo o fuet.",
+   "Distingue pechuga, muslo, contramuslo y alitas, y la carne picada de vacuno, cerdo o pollo.",
+   "Arreglado: «carne picada de ternera» o «de pavo» se contaba dos veces al escribirla."
+  ],
+  "parts": {
+   "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c": {
+    "url": "https://raw.githubusercontent.com/pan23o/porfolio/kcalculator-avisos/partes/7.1-7.2.kcp",
+    "sha": "68f21dcd2a53795cb060fd4b1fbd53e87d9dde4db4fc8827c9b201a7f6558b45",
+    "size": 324504
+   }
+  }
  }
 }
