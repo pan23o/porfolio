@@ -1,12 +1,15 @@
 {
  "latest": {
-  "code": 206,
-  "label": "2.6",
-  "sha": "acad5f596ed9206d561229a40a476cea5373a0ee395fed4f4e01dd148c1ed4ce",
-  "size": 7823391,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.6.apk",
+  "code": 207,
+  "label": "2.7",
+  "sha": "79b5a889a8605c2f8027ba322191d1490bee63d1807928858e95a719599acff8",
+  "size": 7825631,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.7.apk",
   "notes": [
-   "La aleta del descanso ya mira hacia donde nada"
+   "Repite un ejercicio en el mismo entreno: en sus tres puntos, «Repetir con otro agarre»",
+   "Subtítulo para cada uno, como «Agarre abierto», y cada agarre recuerda sus propios kilos",
+   "«Separar en dos», para los que tienen juntas las series de dos agarres",
+   "Arreglado: al importar de Hevy se juntaban los ejercicios repetidos. Importa otra vez el mismo archivo y se separan solos"
   ]
  }
 }
