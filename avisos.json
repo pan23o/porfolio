@@ -1,15 +1,12 @@
 {
  "latest": {
-  "code": 205,
-  "label": "2.5",
-  "sha": "b38a16787e3008aa1cb57ab182502e6f04ee36eb998639687cd871e4bdb870af",
+  "code": 206,
+  "label": "2.6",
+  "sha": "acad5f596ed9206d561229a40a476cea5373a0ee395fed4f4e01dd148c1ed4ce",
   "size": 7823391,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.5.apk",
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.6.apk",
   "notes": [
-   "Animales nuevos y mucho más realistas, hechos por artistas de 3D",
-   "El bebé sale del escaneo de un tiburón de verdad",
-   "Gran blanco, megalodón con cicatrices y mosasaurio con púas, dientes y boca que se abre",
-   "En tu resumen del año nada tu propio animal"
+   "La aleta del descanso ya mira hacia donde nada"
   ]
  }
 }
