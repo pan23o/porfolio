@@ -1,13 +1,12 @@
 {
  "latest": {
-  "code": 309,
-  "label": "3.9",
-  "sha": "480b4747db5944006354aeaed8f6b740b54f62556980c85a842859edfd699a68",
-  "size": 18579553,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.9.apk",
+  "code": 310,
+  "label": "3.10",
+  "sha": "3fd0c4613aefd2a2762343faa1fd14d4c07ad28deecf31b0926b9d7713a81555",
+  "size": 18579601,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.10.apk",
   "notes": [
-   "El tiburón de las tarjetas, a lo bestia: enorme, con la boca abierta y lanzándose a morder tus números",
-   "Arreglado: con cifras cortas, el número pisaba el título de la tarjeta"
+   "El tiburón de las tarjetas ahora es un gran blanco de verdad: sube desde el fondo a morder tus números"
   ]
  }
 }
