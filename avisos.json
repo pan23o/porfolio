@@ -11,24 +11,30 @@
   "112b5d62272e53e6664d5da8bed082180bb9d308c1868a465389560737412b0f": 68,
   "02532ad9f138a6768f5333602daa30bf6272a497e52ce2b222a6d6d4a7c3b886": 70,
   "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c": 71,
-  "233bd5f98039b62d0bf1f7ca59553acda169a9f9a9e12e9a36f52a280391a283": 72
+  "233bd5f98039b62d0bf1f7ca59553acda169a9f9a9e12e9a36f52a280391a283": 72,
+  "5e027e24ae1ad22c1672ba209a660be089c51b986bb9b1754ea5b26dcfbf4489": 73
  },
  "latest": {
-  "code": 72,
-  "label": "7.2",
-  "sha": "233bd5f98039b62d0bf1f7ca59553acda169a9f9a9e12e9a36f52a280391a283",
-  "size": 411257666,
-  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-7.2/KCALculator-7.2.apk",
+  "code": 73,
+  "label": "7.3",
+  "sha": "5e027e24ae1ad22c1672ba209a660be089c51b986bb9b1754ea5b26dcfbf4489",
+  "size": 411474753,
+  "url": "https://github.com/pan23o/porfolio/releases/download/kcalculator-7.3/KCALculator-7.3.apk",
   "notes": [
-   "En las fotos ya no pone «embutido»: dice cuál es, como lomo embuchado, jamón, chorizo o fuet.",
-   "Distingue pechuga, muslo, contramuslo y alitas, y la carne picada de vacuno, cerdo o pollo.",
-   "Arreglado: «carne picada de ternera» o «de pavo» se contaba dos veces al escribirla."
+   "Las fotos reconocen muchas más comidas: sopas, cremas, gazpacho, pescados, postres y casi 300 en total.",
+   "Una sopa ya no sale como pechuga de pollo.",
+   "Más de 60 comidas nuevas también al escribirlas."
   ],
   "parts": {
    "d40939f1accf584ffa6f8d0e48fb61f54239894459206f2b8da9923a6dbf866c": {
-    "url": "https://raw.githubusercontent.com/pan23o/porfolio/kcalculator-avisos/partes/7.1-7.2.kcp",
-    "sha": "68f21dcd2a53795cb060fd4b1fbd53e87d9dde4db4fc8827c9b201a7f6558b45",
-    "size": 324504
+    "url": "https://raw.githubusercontent.com/pan23o/porfolio/kcalculator-avisos/partes/7.1-7.3.kcp",
+    "sha": "49ce68e16f54ef795baaa10fc170239554259e772b1b843189ae7d5f7db7aac6",
+    "size": 536858
+   },
+   "233bd5f98039b62d0bf1f7ca59553acda169a9f9a9e12e9a36f52a280391a283": {
+    "url": "https://raw.githubusercontent.com/pan23o/porfolio/kcalculator-avisos/partes/7.2-7.3.kcp",
+    "sha": "8e7d9d569a6b6d542817dd151b9a633ed91001186331099bd380675c3bd64770",
+    "size": 426600
    }
   }
  }
