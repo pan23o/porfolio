@@ -1,13 +1,14 @@
 {
  "latest": {
-  "code": 208,
-  "label": "2.8",
-  "sha": "fe998ee6bf4481debb2ac67524ce8501bfadc92ac124b451db32fa1244dd8f2a",
-  "size": 7830307,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.8.apk",
+  "code": 209,
+  "label": "2.9",
+  "sha": "0b6e9156fc02c23c82efae807ee7d4f58821c51a5f2aba7baa7a4349da19a0d1",
+  "size": 7831115,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.9.apk",
   "notes": [
-   "El descanso en las notificaciones, a lo grande: cuenta atrás enorme y la aleta avanzando",
-   "Mientras descansas hay un solo aviso; el del entreno vuelve al acabar"
+   "Si terminas con algo sin hacer, te avisa de lo que falta",
+   "Descártalo solo por hoy: tu rutina no lo pierde y vuelve el próximo día",
+   "También en los tres puntos de cada ejercicio, y se puede recuperar mientras entrenas"
   ]
  }
 }
