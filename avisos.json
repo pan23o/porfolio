@@ -1,16 +1,15 @@
 {
  "latest": {
-  "code": 305,
-  "label": "3.5",
-  "sha": "8aae0da6be5da0604c2d9964cbf279c95b2022cb0495af0246a1f4b60edbfff7",
-  "size": 11359434,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.5.apk",
+  "code": 306,
+  "label": "3.6",
+  "sha": "c002999afdd1ad6e69a445ef279f46cdd0df993efa8447ac3cdcf51114d20c62",
+  "size": 16445821,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.6.apk",
   "notes": [
-   "Elige tu tiburón: blanco, martillo, tigre, zorro o ballena. Todos en 3D realista y crecen de bebé a gigante",
-   "Cámbialo cuando quieras: conserva su tamaño y su fuerza",
-   "Fuera el dinosaurio: el megalodón es ahora la última fase",
-   "Tus amigos ven la especie que has elegido",
-   "En Entrenamiento ya se ve el tiburón entero, sin cortarle la aleta"
+   "Imágenes nuevas en todos los ejercicios: un tío musculado haciendo el movimiento entero",
+   "El músculo que trabajas sale en rojo fuerte y los que ayudan, en rojo más apagado",
+   "96 ejercicios nuevos de CrossFit, HYROX, boxeo, MMA y judo: ya son 326",
+   "Filtro por deporte en el buscador de ejercicios"
   ]
  }
 }
