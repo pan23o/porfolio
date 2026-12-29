@@ -151,6 +151,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:34px;border:0;border-radiu
 .monton li p{margin-top:18px;max-width:34ch;font-size:1.2rem;font-weight:550}
 .monton img{align-self:end;width:100%;height:auto;margin-top:44px;border:9px solid #000;border-bottom:0;border-radius:36px 36px 0 0;translate:0 calc((1 - var(--v,1))*70px)}
 .azul{background:var(--accion)}.clara{background:var(--texto);color:#0a1230}.negra{background:#000;box-shadow:inset 0 0 0 2px #22367f}.negra img{border-color:#22367f}.celeste{background:var(--claro);color:#0a1230}
+.monton .dibujo{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.monton .dibujo img{align-self:center;height:78%;margin:0;border:0;border-radius:0;object-fit:contain}
 #cartas .saltos{margin-top:18px}#cartas .saltos button:not([aria-pressed=true]){background:#0a1230;color:#fff}#cartas .clara .saltos button[aria-pressed=true]{background:#2b4bd6;color:#fff}
 .dudas{display:grid;grid-template-columns:1fr 1fr;gap:70px 7vw}
 .dudas h2{font-size:clamp(1.8rem,3vw,2.8rem);margin-bottom:20px}
@@ -181,7 +182,7 @@ footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{mar
  .figura{clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
  .caza{grid-template-columns:minmax(0,1fr);gap:16px}.presa{gap:27svh}.presa .vida .boton{margin-top:0}#presas button{height:52px;padding:4px}#presas{gap:6px}#especies{gap:6px;max-width:none;margin-top:12px}.fase b{font-size:min(1.7rem,6.6vw)}#especies button{font-size:13px}#especies img{height:42px}
  .monton li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;height:min(76svh,640px);padding:30px 22px 0;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
- .monton li>div{align-self:start}.monton img{align-self:start;justify-self:center;width:min(100%,330px);margin-top:26px;border-width:7px;border-radius:30px 30px 0 0}.monton ol{gap:20vh}.monton li p{margin-top:12px;font-size:1.08rem}
+ .monton li>div{align-self:start}.monton img{align-self:start;justify-self:center;width:min(100%,330px);margin-top:26px;border-width:7px;border-radius:30px 30px 0 0}.monton .dibujo{grid-template-columns:minmax(0,1fr)}.monton .dibujo img{width:100%;height:100%;min-height:0;padding:14px 18px 22px 0;translate:none}.monton ol{gap:20vh}.monton li p{margin-top:12px;font-size:1.08rem}
  h1{font-size:min(16.4vw,24svh);margin:4svh 0 auto -.04em}h1 span+span{text-align:left}
  .pie{flex-direction:column;align-items:flex-start}
  .series.series,.crece.crece{padding-top:46svh}
