@@ -43,15 +43,15 @@ function miBicho() {                                                            
 }
 // ---------- cómo se ve: cada fase tiene su cuerpo y la fuerza lo llena o lo deja en los huesos ----------
 const CUERPOS = [
-  { t: .8, gordo: 0, cria: 1, marcas: 0, fiera: 0, tono: [.2, .205, .215], raya: [.1, .1, .11] }, { t: .83, gordo: 0, cria: .74, marcas: 0, fiera: 0, tono: [.165, .175, .185], raya: [.08, .085, .09] }, { t: .87, gordo: 0, cria: .46, marcas: 0, fiera: .1, tono: [.13, .142, .152], raya: [.055, .06, .065] },
-  { t: .91, gordo: 0, cria: .2, marcas: .4, fiera: .4, tono: [.1, .113, .12], raya: [.035, .04, .043] }, { t: .96, gordo: .04, cria: 0, marcas: 1, fiera: .8, tono: [.066, .078, .08], raya: [.018, .022, .023] }, { t: .98, gordo: .03, cria: 0, marcas: 1, fiera: 1, mosa: 1, tono: [.03, .052, .07], raya: [.006, .012, .018] }]
+  { ani: 'whaler', boca: .4, t: .8, fino: 1, cria: 1, claro: .85, lomo: .75, gris: .45, tinte: [1, 1, 1], fiera: 0 }, { ani: 'whaler', boca: .4, t: .86, fino: 1, cria: .45, claro: .75, lomo: .9, gris: .4, tinte: [.98, 1, 1.02], fiera: 0 }, { ani: 'whaler', boca: .4, t: .9, fino: 1.1, claro: .65, lomo: 1, gris: .4, tinte: [.92, 1, 1.08], fiera: .1 },
+  { ani: 'blanco', t: .88, fino: 1, claro: .78, lomo: .3, gris: .2, tinte: [.96, 1, 1.03], fiera: .35 }, { ani: 'creto', t: .93, fino: 1.06, claro: .95, gris: .6, tinte: [.93, 1, 1.05], fiera: .8 }, { ani: 'tylo', t: .98, fino: 1, claro: .8, gris: .75, liso: .5, tinte: [.72, 1, 1.18], fiera: 1 }]
 function cuerpoB(fase, k, f) {
   const a = CUERPOS[fase], b = CUERPOS[fase + 1] || a, x = (p, q) => p + (q - p) * k * .6, d = 1 - f / 100
-  return { t: a.t + (b.t - a.t) * k * .6, brio: .35 + .75 * f / 100, forma: { gordo: x(a.gordo, b.gordo) - .34 * Math.pow(d, 1.3), cria: x(a.cria, b.cria), marcas: a.marcas, mosa: a.mosa || 0, fiera: x(a.fiera, b.fiera) * (1 - d * .6), palido: Math.pow(d, 1.4), tono: a.tono.map((v, i) => x(v, b.tono[i])), raya: a.raya.map((v, i) => x(v, b.raya[i])) } }
+  return { t: a.t + (b.t - a.t) * k * .6, brio: .35 + .75 * f / 100, forma: { ani: a.ani, boca: a.boca, gordo: .05 * f / 100 - .3 * Math.pow(d, 1.3), fino: a.ani === b.ani ? x(a.fino, b.fino) : a.fino, claro: a.ani === b.ani ? x(a.claro, b.claro) : a.claro, cria: a.cria && x(a.cria, b.cria || 0), gris: a.gris, liso: a.liso, lomo: a.lomo, tinte: a.tinte, fiera: x(a.fiera, b.fiera) * (1 - d * .6), palido: Math.pow(d, 1.4) } }
 }
 const bic = { c: null, N: null }
 const quietoB = () => matchMedia('(prefers-reduced-motion:reduce)').matches
-function vista(fase, k, f) { const q = cuerpoB(fase, k, f); const c = bic.c; bic.N?.talla(Math.min(1.65, q.t * 1.26 * (c?.clientWidth || 2) / (c?.clientHeight || 1))); bic.N?.forma(q.forma, q.brio); bic.N?.hondo(f <= 10 ? .7 : 0) }
+function vista(fase, k, f) { const q = cuerpoB(fase, k, f); Tiburon.pide(q.forma.ani); if (k > .8) Tiburon.pide(CUERPOS[fase + 1]?.ani); const c = bic.c; bic.N?.talla(Math.min(1.65, q.t * 1.26 * (c?.clientWidth || 2) / (c?.clientHeight || 1))); bic.N?.forma(q.forma, q.brio); bic.N?.hondo(f <= 10 ? .7 : 0) }
 /** Un solo lienzo para toda la app: se muda al hueco que haya en pantalla. */
 function ponBicho() {
   const h = (dlg().open && dlg().querySelector('[data-bicho]')) || $('#vista [data-bicho]'); if (!h) return cuidaBicho()
@@ -73,6 +73,7 @@ function cuidaBicho() {
   if (ve && quietoB()) { bic.N.para(); bic.N.foto() } else ve ? bic.N.anda() : bic.N.para()
 }
 document.addEventListener('visibilitychange', () => cuidaBicho())
+addEventListener('animal', () => { if (quietoB()) cuidaBicho() }) // sin movimiento solo hay una foto: se repite al llegar el animal
 /** De una medida a otra, pasando por las fases que haya en medio. */
 function crecer(de, a, ms, cada, fin) {
   const t0 = performance.now(), yo = bic.anim = {}; let fase = Logica.talla(de.xp).fase
