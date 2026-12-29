@@ -25,7 +25,7 @@
 <section class="mar" id="inicio">
  <header class="enc">
   <p class="marca" id="marca"><svg viewBox="10 60 492 404" aria-hidden="true"><path fill-rule="evenodd" d="M122 72H496L448 168H146L16 198L48 126Z M188 196H270L238 260L204 280Z M300 196H384L350 292L396 456L264 370L216 304L264 268Z"/></svg>Tiburón</p>
-  <a class="boton claro" href="#app">Probar la app</a>
+  <a class="boton claro" id="arriba" href="#app">Probar la app</a>
  </header>
  <h1><span>Caza tu</span> <span>récord</span></h1>
  <div class="pie enc">
@@ -42,6 +42,18 @@
   <div class="saltos" id="fases" role="group" aria-label="Las seis fases"></div>
   <div class="brio"><p>Fuerza <b id="fuerza"></b> <span id="animo" role="status"></span></p><div class="tira" aria-hidden="true"><i id="barra"></i></div><button type="button" class="boton" id="entrena">Entrenar hoy</button><button type="button" class="boton hueco" id="falta">Faltar un día</button></div>
   <p class="nota">Cuenta hecha con entrenos de 20 series y 7.000 kg. Los días de descanso que marques no le quitan fuerza.</p>
+ </div>
+</section>
+
+<section class="presa" id="presa">
+ <div class="enc">
+  <h2>Cada semana, una presa</h2>
+  <p>Entrena y muérdele. Quitas más vida con más series, más kilos y récords.</p>
+ </div>
+ <img class="agua" id="retrato" alt="" hidden>
+ <div class="caza enc">
+  <div class="vida"><p><b id="p-nombre"></b> <span id="p-tipo"></span></p><b class="queda" id="p-queda"></b><div class="tira roja" aria-hidden="true"><i id="p-barra"></i></div><p id="p-dice" role="status"></p><button type="button" class="boton" id="p-entrena"></button></div>
+  <div class="colec"><p>Tu colección: <b id="p-van">0 de 11</b></p><div id="presas" role="group" aria-label="Elige una presa"></div></div>
  </div>
 </section>
 
@@ -101,28 +113,33 @@
 <section class="monton" id="monton">
  <h2 class="enc">Lo que lleva dentro</h2>
  <ol class="enc" id="cartas">
-  <li class="clara"><div><h3>Estrénala en cuatro pasos</h3><p>Tu nombre, los días que quieres entrenar y tu primera rutina. ¿Tienes prisa? Te lo saltas.</p></div><img src="img/bienvenida.webp" width="780" height="1080" loading="lazy" alt="Bienvenida de Tiburón: apunta cada serie, mira cómo mejoras y sin red social"></li>
+  <li class="clara"><div><h3>Estrénala en cuatro pasos</h3><p>Tu nombre, los días que quieres entrenar y tu primera rutina. ¿Tienes prisa? Te lo saltas.</p></div><img src="img/bienvenida.webp" width="780" height="1080" loading="lazy" alt="Bienvenida de Tiburón: apunta cada serie, mira cómo mejoras y solo tú ves tus entrenos"></li>
+  <li class="azul"><div><h3>Tu tiburón contra el suyo</h3><p>Añade a un amigo con su código o búscalo en tus contactos. Cada entreno muerde, y el domingo gana quien más daño haya hecho. Se mide contra tu semana normal, así que es justo aunque uno levante el doble.</p></div><img src="img/duelo.webp" width="780" height="1080" loading="lazy" alt="Duelo de la semana con Álex: su tiburón delante del tuyo y la vida de cada uno"></li>
   <li class="negra"><div><h3>Te dice qué toca hoy</h3><p>El peso y las repeticiones, según tus últimas veces. Si te estancas, te avisa. Y si te pones una meta, calcula cuándo llegas.</p></div><img src="img/hoy.webp" width="780" height="1080" loading="lazy" alt="Press de banca con la propuesta de hoy: 75 kilos por 6 repeticiones o más"></li>
-  <li class="azul"><div><h3>Tu año, contado por el tiburón</h3><p>Cuántos kilos has movido, tus récords y tu ejercicio del año. El tiburón sigue tu dedo mientras bajas.</p></div><img src="img/resumen.webp" width="780" height="1080" loading="lazy" alt="Resumen del año de Tiburón, con el tiburón nadando entre peces"></li>
+  <li class="celeste"><div><h3>Presume en tus historias</h3><p>De un entreno o de tu año entero, con tu tiburón delante. Elige tarjeta:</p><div class="saltos" id="disenos" role="group" aria-label="Diseño de la tarjeta"></div></div><img id="historia" src="img/historia-3.webp" width="780" height="1080" loading="lazy" alt=""></li>
   <li class="clara"><div><h3>Cada ejercicio, explicado</h3><p>Los pasos, el error que evitar y el músculo que trabaja, en rojo.</p></div><img src="img/ejercicio.webp" width="780" height="1080" loading="lazy" alt="Cómo se hace una sentadilla, con el dibujo y los pasos"></li>
-  <li class="negra"><div><h3>Cada serie, como la haces</h3><p>Calentamiento, descendentes, al fallo, RPE y superseries. Si repites un ejercicio con otro agarre, cada uno recuerda sus kilos. Y marcas la serie desde el aviso, sin desbloquear el móvil.</p></div><img src="img/entreno.webp" width="780" height="1080" loading="lazy" alt="Un entreno en marcha, con series marcadas y el descanso"></li>
-  <li class="celeste"><div><h3>No pierdas la racha</h3><p>Calendario del año, informe de cada mes y un aviso los días que sueles entrenar.</p></div><img src="img/constancia.webp" width="780" height="1080" loading="lazy" alt="Calendario del año y racha de once semanas"></li>
+  <li class="negra"><div><h3>Cada serie, como la haces</h3><p>Calentamiento, descendentes, al fallo, RPE y superseries. Si repites un ejercicio con otro agarre, cada uno recuerda sus kilos. Y en la notificación ves la cuenta atrás del descanso y marcas la serie, sin desbloquear el móvil.</p></div><img src="img/entreno.webp" width="780" height="1080" loading="lazy" alt="Un entreno en marcha, con series marcadas y el descanso"></li>
+  <li class="azul"><div><h3>No pierdas la racha</h3><p>Calendario del año, informe de cada mes y un aviso los días que sueles entrenar.</p></div><img src="img/constancia.webp" width="780" height="1080" loading="lazy" alt="Calendario del año y racha de once semanas"></li>
  </ol>
 </section>
 
 <section class="dudas" id="dudas">
  <div class="enc">
   <h2>Lo que se pregunta</h2>
-  <p class="no">No lleva red social, vídeos, reloj ni versión para iPhone.</p>
+  <p class="no">No lleva publicaciones ni seguidores, vídeos, reloj ni versión para iPhone.</p>
  </div>
  <div class="enc">
   <details><summary>¿Puedo traer lo que tengo en Hevy?</summary><p>Sí. Sacas el archivo CSV desde los ajustes de Hevy y Tiburón lo lee y te rehace las rutinas. También lee el archivo de medidas. Y si un día te quieres ir, exporta en ese mismo formato.</p></details>
   <details><summary>¿Y si un día no puedo entrenar?</summary><p>Tu tiburón pierde un poco de fuerza, pero nunca tamaño. Marca tus días de descanso y esos no cuentan. Si entrenas, la recupera.</p></details>
+  <details><summary>¿Y si dejo algo sin hacer?</summary><p>Al terminar te avisa de lo que falta. Puedes ir a hacerlo o descartarlo solo por hoy: tu rutina no lo pierde.</p></details>
+  <details><summary>¿Y si la presa se escapa?</summary><p>No pierdes nada, y el lunes sale otra. Su vida se ajusta a lo que haces en una semana normal tuya. El primer lunes de cada mes toca un jefe: orca, calamar gigante, ictiosaurio o ballena.</p></details>
+  <details><summary>¿Qué ven mis amigos?</summary><p>Tu nombre, tu tiburón, cuántas presas llevas y el daño que haces cada semana. Nunca tus entrenos, pesos, medidas ni correo. Es opcional, hace falta una cuenta y los dos tenéis que aceptar.</p></details>
+  <details><summary>¿Qué pasa con mis contactos si los busco?</summary><p>Los nombres y los teléfonos no salen del móvil. Se compara una huella de cada número y no se guarda. Si quieres que te encuentren a ti, sí se guarda la huella del tuyo, y puedes quitarla cuando quieras.</p></details>
   <details><summary>¿Quién ve mis entrenos?</summary><p>Tú. Sin cuenta, todo se queda en tu móvil. Si inicias sesión, tus entrenos, rutinas, medidas y objetivos se guardan también en internet, en Supabase. Las fotos no se suben nunca.</p></details>
   <details><summary>¿Hace falta una cuenta?</summary><p>No. Sirve para tener lo mismo en varios móviles, y es la misma cuenta que en KCALculator. Sin ella, la app puede guardar una copia automática en una carpeta del móvil.</p></details>
   <details><summary>¿Qué hace falta para conectarla con KCALculator?</summary><p>Tener las dos en el mismo móvil, con KCALculator 6.6 o posterior. Para el peso, KCALculator 7.0 y Tiburón 1.9. Para ver tu semana de comida, KCALculator 7.1 y Tiburón 2.0: solo pasan los totales de cada día terminado, ni platos ni fotos. Si corriges o borras un entreno en Tiburón, allí cambia también.</p></details>
   <details><summary>¿Las kcal son exactas?</summary><p>No, son una estimación. Salen de tu peso, el tiempo y lo duro que fue el entreno.</p></details>
-  <details><summary>¿En qué móviles va?</summary><p>En Android 9 o posterior. La descarga ocupa unos 8 MB y luego se actualiza desde la propia app, con tu permiso.</p></details>
+  <details><summary>¿En qué móviles va?</summary><p>En Android 9 o posterior. La descarga ocupa unos 11 MB y luego se actualiza desde la propia app, con tu permiso.</p></details>
  </div>
 </section>
 
@@ -132,7 +149,7 @@
  <div class="enc dos"><a class="boton claro" id="bajar" hidden>Descargar para Android</a><a class="boton hueco" href="#app">Probar la app</a></div>
 </section>
 </main>
-<footer class="enc"><p>Hecha por Iván Ledesma, igual que <a href="../web-kcalculator/">KCALculator</a>. <a href="https://pan23o.github.io/porfolio/">Ver más trabajos</a></p><p>Dibujos de los ejercicios: <a href="https://repdb.co">Exercise data by RepDB (repdb.co)</a></p><p>Animales en 3D, modificados: <a href="https://sketchfab.com/3d-models/animated-swimming-great-white-shark-loop-297ed35c6a5f43749b0ae189d991a3f1">Great White Shark</a>, de LasquetiSpice; <a href="https://sketchfab.com/3d-models/cretoxyrhina-cb6c498b19cf432ea8effdd71ab6b8d3">Cretoxyrhina</a> y <a href="https://sketchfab.com/3d-models/tylosaurus-17a0332ed82b4383ae9fda9fa32b1080">Tylosaurus</a>, de Julian Johnson-Mortimer (los tres, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="https://sketchfab.com/3d-models/cc0-indonesian-whaler-shark-c8c0853a047e4fefa0ce98be353bcf6a">Escaneo de un tiburón real</a>, de ffish.asia y floraZia.com (CC0).</p><p>Hevy es una marca de sus dueños y no tiene relación con Tiburón. <a href="../legal.html">Aviso legal y privacidad</a></p></footer>
+<footer class="enc"><p>Hecha por Iván Ledesma, igual que <a href="../web-kcalculator/">KCALculator</a>. <a href="https://pan23o.github.io/porfolio/">Ver más trabajos</a></p><p>Dibujos de los ejercicios: <a href="https://repdb.co">Exercise data by RepDB (repdb.co)</a></p><p>Animales en 3D, modificados: <a href="https://sketchfab.com/3d-models/animated-swimming-great-white-shark-loop-297ed35c6a5f43749b0ae189d991a3f1">Great White Shark</a>, de LasquetiSpice; <a href="https://sketchfab.com/3d-models/cretoxyrhina-cb6c498b19cf432ea8effdd71ab6b8d3">Cretoxyrhina</a> y <a href="https://sketchfab.com/3d-models/tylosaurus-17a0332ed82b4383ae9fda9fa32b1080">Tylosaurus</a>, de Julian Johnson-Mortimer (los tres, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="https://sketchfab.com/3d-models/cc0-indonesian-whaler-shark-c8c0853a047e4fefa0ce98be353bcf6a">Escaneo de un tiburón real</a>, de ffish.asia y floraZia.com (CC0).</p><p>Presas en 3D, modificadas: <a href="https://sketchfab.com/3d-models/none-442372b7f02b4730882d41d959726156">Flatback Sea Turtle</a>, de DigitalLife3D; <a href="https://sketchfab.com/3d-models/none-f39c6c7bf3454a50877ca0f2c7f07cb9">Anglerfish 3D</a>, de Vipin Bhonde; <a href="https://sketchfab.com/3d-models/none-db32f6164828462eaf8d3fe87c0aad85">ORCA</a>, de Cenker Turhan; <a href="https://sketchfab.com/3d-models/none-da07e3ff73914ff28d2b8cf9da794036">Game-ready Humpback Whale</a>, de Allie2k; <a href="https://sketchfab.com/3d-models/none-ef8609f5efa84984bc1800bdb36aac3c">ichthyosaurus</a>, de Julian Johnson-Mortimer; <a href="https://sketchfab.com/3d-models/none-1f97e07935bf42e3a9cf1aa02f925d7e">Giant Squid (Sculptjanuary 2019, day 1)</a>, de mvick13497 (los seis, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Escaneos de <a href="https://sketchfab.com/3d-models/none-14c4b738e74340e395dbf6296a836090">caballa</a>, <a href="https://sketchfab.com/3d-models/none-8771a3aa9d1a40a19e31a45da2b4e2ef">barracuda</a>, <a href="https://sketchfab.com/3d-models/none-88d6e843abfb44d086341323e99b83ac">atún</a>, <a href="https://sketchfab.com/3d-models/none-acf183a0a0214b58b86b6ad2eeb2eefb">pulpo</a> y <a href="https://sketchfab.com/3d-models/none-9c71e0342a454334b6dce9e33ed1e31b">raya</a>, de ffish.asia y floraZia.com (CC0).</p><p>Hevy es una marca de sus dueños y no tiene relación con Tiburón. <a href="../legal.html">Aviso legal y privacidad</a></p></footer>
 <noscript><p class="sin">Esta web necesita JavaScript para las demostraciones.</p></noscript>
 <script src="tiburon.js"></script>
 <script src="pagina.js"></script>

@@ -21,6 +21,7 @@ const estrecho=()=>innerWidth<=900,mez=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t);
 const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 90 a ti
  inicio:[{x:.03,y:-.36,z:.4,yaw:42,pitch:-3,roll:7,talla:1.06,jaw:.35},{x:-.03,y:-.08,z:.3,yaw:54,pitch:-7,roll:8,talla:.66,jaw:.4}],
  crece:[{x:.61,y:.04,z:0,yaw:128,pitch:-3,roll:-4,talla:1.04,jaw:.2,crece:1},{x:.1,y:.53,z:0,yaw:128,pitch:-3,roll:-4,talla:.5,jaw:.2,crece:1}],
+ presa:[{x:-.46,y:-.02,z:0,yaw:20,pitch:-2,roll:4,talla:.86,jaw:.25,caza:1},{x:-.36,y:.09,z:0,yaw:22,pitch:-2,roll:4,talla:.37,jaw:.25,caza:1}],
  series:[{x:.6,y:-.02,z:0,yaw:118,pitch:-4,roll:-6,talla:1.2,jaw:.12},{x:.1,y:.47,z:0,yaw:118,pitch:-4,roll:-6,talla:.64,jaw:.12}],
  app:[{x:.62,y:.66,z:-1.6,yaw:172,pitch:4,roll:0,talla:1.35,jaw:0},{x:0,y:-.25,z:-3,yaw:170,pitch:4,roll:0,talla:.8,jaw:0,tenue:1}],
  sale:[{x:-2,y:-.35,z:0,yaw:172,pitch:0,roll:0,talla:1.02,jaw:.1},{x:-2.8,y:-.1,z:0,yaw:172,pitch:0,roll:0,talla:.62,jaw:.1}],
@@ -31,7 +32,7 @@ const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 
  vuelve:[{x:-2.4,y:-.2,z:-1.5,yaw:10,pitch:0,roll:0,talla:1.2,jaw:0},{x:-3.4,y:-.2,z:-3,yaw:10,pitch:0,roll:0,talla:.9,jaw:0}],
  dudas:[{x:-.95,y:-.75,z:-3.5,yaw:14,pitch:0,roll:0,talla:1.4,jaw:0},{x:.4,y:-.2,z:-9,yaw:14,pitch:0,roll:0,talla:1.2,jaw:0,tenue:1}],
  final:[{x:0,y:.24,z:1.1,yaw:89,pitch:5,roll:0,talla:1.2,jaw:.95},{x:0,y:.24,z:.4,yaw:89,pitch:5,roll:0,talla:.8,jaw:.95}]};
-for(const l of Object.values(POSES))for(const p of l){p.crece??=0;p.tenue??=0}// tenue: en el móvil pasa por detrás del texto y no puede estorbar
+for(const l of Object.values(POSES))for(const p of l){p.crece??=0;p.tenue??=0;p.caza??=0}// tenue: en el móvil pasa por detrás del texto y no puede estorbar
 /* tu tiburón: las mismas fases, medidas y cuerpos que en la app */
 const FASES=[// nombre, puntos, metros, tamaño en la web
  ['Bebé',0,.4,.5],['Cría',500,1.2,.54],['Joven',2500,2.4,.6],['Gran blanco',10000,3.8,.67],['Megalodón',26000,10,.79],['Mosasaurio',60000,15,.86]];
@@ -99,7 +100,7 @@ function destino(){
 }
 /* y cómo llega: cada valor es un muelle sin rebote, así arranca, frena y gira con peso.
    La cuenta es exacta para cualquier intervalo: va igual a 60, a 90 o a 120 imágenes por segundo */
-const RAPIDEZ={x:3.4,y:4.6,z:4,yaw:7.5,pitch:5,roll:3.6,pag:6,cabeceo:5,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2,crece:5,tenue:6,edad:5,brio:4};
+const RAPIDEZ={x:3.4,y:4.6,z:4,yaw:7.5,pitch:5,roll:3.6,pag:6,cabeceo:5,talla:5.2,jaw:5,mx:3,my:3,hondo:5,bx:7,cabeza:6.5,cola:3.2,nado:3.2,crece:5,tenue:6,caza:5,gol:7,edad:5,brio:4};
 const E={},vE={};
 function muelle(k,meta,dt){if(!(k in E)){E[k]=meta;vE[k]=0;return meta}const w=RAPIDEZ[k],d=E[k]-meta,u=(vE[k]+w*d)*dt,e=Math.exp(-w*dt);vE[k]=(vE[k]-w*u)*e;return E[k]=meta+(d+u)*e}
 const lim=(v,m)=>m*Math.tanh(v/m);
@@ -127,6 +128,7 @@ function pinta(ms){
    if(g>=.44&&!sonado){sonado=true;muerdeSon()}
    if(g>=.47&&trasMorder){const f=trasMorder;trasMorder=null;f();$('todo').classList.remove('golpe');void $('todo').offsetWidth;$('todo').classList.add('golpe')}}
  }
+ const otro=presa(ms,dt,s,p,cal);if(otro.ex)extra=otro.ex;
  const intro=entra&&entra(ms,p);if(intro?.suelta)yawAntes=null;
  // el cuerpo responde al movimiento: se inclina y se dobla hacia donde gira, y colea según corre
  if(yawAntes===null)yawAntes=p.yaw;giraV+=((p.yaw-yawAntes)/dt-giraV)*(1-Math.exp(-dt*12));yawAntes=p.yaw;const gira=quieto?0:lim(giraV,150);
@@ -136,9 +138,24 @@ function pinta(ms){
  const os=(Math.pow(Math.max(0,fondo),.8)*.74).toFixed(3);if(os!==pinta.os)$('hondo').style.opacity=pinta.os=os;
  const te=(1-.68*Math.min(1,Math.max(0,golpe?0:p.tenue))).toFixed(2);if(te!==pinta.te)$('tiburon').style.opacity=pinta.te=te;
  const q={...p,forma:cu.forma,t:s,fase:quieto?2:fase,fuerza:.72+.12*Math.sin(s*.29)*cal+Math.min(.65,E.nado*.4),cabeza:muelle('cabeza',gira*.0013,dt),cola:muelle('cola',gira*.0015,dt),aleteo:cal*(Math.sin(fase*.5-.8)*.5+Math.sin(s*.7)*.3),ladeo:lim(gira/110,.8),luz:1.12-fondo*.35,baja:fondo*tope/alto*.5,niebla:[.02+.03*(1-fondo),.05+.12*(1-fondo),.09+.18*(1-fondo)],bruma:.1,rayos:0};
+ if(otro.q)q.otro={...otro.q,t:s,ladeo:0,luz:q.luz,niebla:q.niebla,bruma:q.bruma};
  if(intro?.q)Object.assign(q,intro.q);
  pinta.q=q;T&&T.dibuja(q);
 }
+/* la presa: huye delante, acusa cada mordisco y, cuando la cazas, sale otra */
+const PRESAS=[// animal, nombre, con artículo, tamaño, cuánto se dobla, aletas, ritmo, claro, brillo, vida, jefe
+ ['caballa','Caballa','la caballa',.5,.8,.5,1,1,.9,100],['barracuda','Barracuda','la barracuda',.62,.8,.5,1,.95,.8,100],['atun','Atún rojo','el atún rojo',.66,.8,.5,1,1.15,.9,100],['pulpo','Pulpo','el pulpo',.66,.5,.5,.7,.8,.5,100],['raya','Raya águila','la raya águila',.8,.15,1.5,.6,1.1,.5,100],['tortuga','Tortuga marina','la tortuga',.62,.08,.7,.55,.95,.35,100],['rape','Rape abisal','el rape abisal',.52,.6,.5,.8,1.3,.6,100],
+ ['orca','Orca','la orca',.92,.45,.5,.7,.95,.8,125,1],['calamar','Calamar gigante','el calamar gigante',.95,.5,.5,.6,1,.8,125,1],['ictio','Ictiosaurio','el ictiosaurio',.92,.75,.5,.9,.95,.6,125,1],['ballena','Ballena jorobada','la ballena jorobada',1,.25,.5,.45,1.2,.6,125,1]]
+ .map(([ani,n,el,t,f,al,v,claro,brillo,vida,jefe])=>({ani,n,el,t,f,al,v,vida,jefe,forma:{ani,claro,brillo,carne:0}}));
+let pr=4,pega=0,dado=true,huye=0,llega=0,fas2=0,alPegar=null;
+function presa(ms,dt,s,p,cal){
+ const r={},c=p.caza,P=PRESAS[pr],e=estrecho();if(!('gol' in E)){E.gol=0;vE.gol=0}
+ if(pega){const g=(ms-pega)/900;if(g>=.4&&!dado){dado=true;vE.gol+=7;muerdeSon();const f=alPegar;alPegar=null;f?.()}
+  if(g>=1)pega=0;else if(c>.3){const k=g<.4?Math.pow(g/.4,2):1-Math.pow((g-.4)/.6,.7),sac=g>.41?Math.sin((g-.41)*48)*(1-g)*1.4:0;p.x+=k*(e?.3:.36);p.y+=k*.08;p.z+=k*.35;p.jaw=g<.34?1.15*Math.min(1,g/.22):g<.41?1.15*(1-(g-.34)/.07):0;p.yaw+=sac*7;p.roll+=sac*9;r.ex=k*1.5}}
+ if(c<.02)return r;const go=muelle('gol',0,dt),fin=huye?Math.min(1,(ms-huye)/900):0,ent=quieto?0:Math.pow(1-Math.min(1,llega?(ms-llega)/900:1),3);
+ fas2=(fas2+dt*(2.6+Math.abs(go)*6)*P.v)%(Math.PI*200);
+ if(fin<1&&Tiburon.hay(P.ani)){llega||=ms;r.q={x:(e?.42:.4)+(1-c)*2+ent*1.6+cal*Math.sin(s*.41+1)*.03+go*.12+fin*fin*1.8,y:(e?.19:.14)+cal*Math.sin(s*.53+2)*.03+go*.05+fin*.3,z:-.15,yaw:18+cal*Math.sin(s*.37)*6-go*14,pitch:cal*Math.sin(s*.5)*4+go*10,roll:go*22,talla:P.t*(e?P.jefe?.35:.42:.8)*(1-fin*.55),jaw:0,fase:quieto?2:fas2,fuerza:P.f,aleteo:cal*Math.sin(fas2*.55)*P.al,forma:P.forma}}
+ return r}
 /* si el equipo no llega, baja la resolución por pasos en vez de ir a tirones */
 let lentos=0,cuenta=0,nivel=1;
 const bucle=ms=>{const d=ms-ultimo;if(visible){if(++cuenta>20&&d<300){lentos=Math.max(0,lentos+(d>21?1:-.25));if(lentos>24&&nivel>.45){nivel*=.8;lentos=0;cuenta=0;T&&T.talla(nivel)}}pinta(ms)}if(!quieto)requestAnimationFrame(bucle)};
@@ -195,6 +212,20 @@ $('muerde').onclick=()=>muerde();$('inicio').addEventListener('click',e=>{if(!e.
  $('falta').onclick=()=>{brio=Math.max(10,brio-6);fuerza();Son.tono(260,{hasta:120,dura:.3,vol:.2,tipo:'triangle'})};
  ve();fuerza();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(+r.value===0)va(400,quieto?0:3800)}},{threshold:.5}).observe(r)}
 
+/* cazar: tres entrenos por presa, cuatro si es un jefe */
+{const DANO=[[34,'Un entreno normal.'],[38,'Has subido peso.'],[42,'Con récord: muerde más fuerte.']],cazadas=new Set(),bt=[];let vida=0,n=0;
+ const ve=()=>{const P=PRESAS[pr];$('p-nombre').textContent=P.n;$('p-tipo').textContent=P.jefe?'Jefe del mes':'Presa de la semana';$('p-queda').textContent=vida;$('p-barra').style.width=100*vida/P.vida+'%';
+  $('p-entrena').textContent=vida?'Entrenar':cazadas.size===PRESAS.length?'Empezar otra vez':'Siguiente presa';$('p-van').textContent=`${cazadas.size} de ${PRESAS.length}`;
+  bt.forEach((b,i)=>{const c=cazadas.has(i);b.classList.toggle('cazada',c);b.setAttribute('aria-pressed',i===pr);b.setAttribute('aria-label',PRESAS[i].n+(c?', cazada':', sin cazar'))});if(quieto)pinta(0)};
+ const pon=i=>{alPegar=null;dado=true;pega=0;pr=i;vida=PRESAS[i].vida;n=0;huye=0;llega=0;if(T)Tiburon.pide(PRESAS[i].ani);else{$('retrato').hidden=false;$('retrato').src=`app/animales/foto/${PRESAS[i].ani}.webp`}$('p-dice').textContent=PRESAS[i].jefe?'Sale uno el primer lunes de cada mes y aguanta más.':'Tienes hasta el domingo.';ve()};
+ const da=()=>{const[d,t]=DANO[n++%3];vida=Math.max(0,vida-d);const P=PRESAS[pr];if(vida){$('p-dice').textContent=`${t} Le quitas ${d}.`}else{cazadas.add(pr);huye=ultimo||1;$('p-dice').textContent=cazadas.size===PRESAS.length?'Las has cazado todas. El mar es tuyo.':`¡Cazada! Tu tiburón se ha comido ${P.el}.`;Son.notas([523,659,784,1047],{paso:.09,dura:.35,vol:.22,tipo:'triangle',en:.16})}ve()};
+ const entrena=()=>{if(!vida){if(cazadas.size===PRESAS.length)cazadas.clear();let i=pr;do i=(i+1)%PRESAS.length;while(cazadas.has(i));return pon(i)}
+  if(pega&&!dado){const f=alPegar;alPegar=null;dado=true;f?.();if(!vida)return}
+  if(quieto||!T){muerdeSon();return da()}alPegar=da;dado=false;pega=ultimo||performance.now()};
+ PRESAS.forEach((P,i)=>{const b=document.createElement('button');b.type='button';b.title=P.n;b.innerHTML=`<img src="app/animales/foto/${P.ani}.webp" width="260" height="156" alt="" loading="lazy">`;b.onclick=()=>pon(i);$('presas').append(b);bt.push(b)});
+ $('p-entrena').onclick=entrena;$('presa').addEventListener('click',e=>{if(!e.target.closest('.caza'))entrena()});
+ vida=PRESAS[pr].vida;$('p-dice').textContent='Tienes hasta el domingo.';ve();if(!T)pon(pr);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();Tiburon.pide(PRESAS[pr].ani)}},{rootMargin:'900px'}).observe($('presa'))}
+
 /* tres series: cada una la marca de un mordisco */
 const SERIES=[['80 kg × 8','80 kg × 9','Una más que la última vez.'],['80 kg × 8','80 kg × 9','Otra más. Descansa.'],['80 kg × 7','82,5 kg × 8','Récord: nunca habías movido 82,5 kg.']];let van=0;
 function filas(){$('filas').innerHTML=SERIES.map((s,i)=>`<li class="${i<van?i===van-1?'ya nueva':'ya':i===van?'toca':''}"><span>${i+1}</span><span>Antes, ${s[0]}</span><b>${s[1]}</b></li>`).join('');$('hecha').textContent=van<3?'Serie hecha':'Otra vez'}
@@ -202,17 +233,18 @@ $('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la prim
 $('dice').textContent='Te toca la primera.';filas();
 
 /* la app de verdad, cuando te acercas */
-const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes ver las seis fases.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Rutinas','Abre una, o entra en Explorar y añade uno de los programas hechos.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
+const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes ver las seis fases.'],['presa','Modo presa','La presa de esta semana y tu colección. Toca una que ya esté cazada para verla nadar.'],['amigos','Amigos','Dos amigos inventados. Entra en Álex para ver el duelo y pícale.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Rutinas','Abre una, o entra en Explorar y añade uno de los programas hechos.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
 let marco,pant=0;
 // la app está hecha para 340 px o más: en móviles más estrechos se encoge entera
 const cabe=()=>{const t=$('telefono');t.style.setProperty('--z',Math.min(1,t.clientWidth/340))};cabe();addEventListener('resize',cabe);
 // el resumen del año no tiene dirección propia: se abre desde dentro de la app
-const va=k=>{const w=marco.contentWindow;if(k==='resumen'){w.irDemo('historial');w.eval('A.resumen()')}else if(k==='bicho'){w.irDemo('historial');w.eval("va('bicho')")}else if(k==='comida'){w.irDemo('historial');w.eval("va('comida',1)")}else w.irDemo(k)};
+const va=k=>{const w=marco.contentWindow;if(k==='resumen'){w.irDemo('historial');w.eval('A.resumen()')}else if(k==='bicho'){w.irDemo('historial');w.eval("va('bicho')")}else if(k==='presa'||k==='amigos'){w.irDemo('historial');w.eval(`va('${k}')`)}else if(k==='comida'){w.irDemo('historial');w.eval("va('comida',1)")}else w.irDemo(k)};
 const TEMAS=[['tiburon','Tiburón','#000','#2b4bd6'],['negro','Negro','#000','#fff'],['grafito','Grafito','#17181a','#c9ced6'],['blanco','Blanco','#fff','#000'],['kcal','KCAL','#000','#ffda3a'],['orilla','Orilla','#fff','#0b1a4a'],['sangre','Sangre','#000','#d92736'],['selva','Selva','#000','#3ddc84']];let tema=0;
 const viste=()=>marco.contentWindow.eval(`A.tema('${TEMAS[tema][0]}')`);
 grupo($('temas'),TEMAS.map(()=>''),i=>{tema=i;$('tema').textContent=TEMAS[i][1];if(marco)try{viste()}catch{}});
 [...$('temas').children].forEach((b,i)=>{b.setAttribute('aria-label',TEMAS[i][1]);b.title=TEMAS[i][1];b.style.setProperty('--f',TEMAS[i][2]);b.style.setProperty('--c',TEMAS[i][3])});
-function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(['resumen','bicho','comida'].includes(k)?'historial':k);marco.onload=()=>{if(tema)viste();if(['resumen','bicho','comida'].includes(k))va(k)};marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
+const DENTRO=['resumen','bicho','comida','presa','amigos'];
+function abre(){marco=document.createElement('iframe');const k=PANTALLAS[pant][0];marco.src='app/#'+(DENTRO.includes(k)?'historial':k);marco.onload=()=>{if(tema)viste();if(DENTRO.includes(k))va(k)};marco.title='Tiburón con entrenos inventados';$('telefono').replaceChildren(marco)}
 const observa=new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();abre()}},{rootMargin:'400px'});observa.observe($('telefono'));
 grupo($('saltos'),PANTALLAS.map(p=>p[1]),i=>{pant=i;$('pista').textContent=PANTALLAS[i][2];
  if(!marco){observa.disconnect();abre()}else try{va(PANTALLAS[i][0])}catch{abre()}
@@ -227,6 +259,10 @@ $('ve-comida').onclick=veComida;if(location.hash==='#comida')addEventListener('l
  const apila=()=>{pide=false;const H=innerHeight,r=$('cartas').getBoundingClientRect();if(r.bottom<0||r.top>H)return;const tops=cs.map(c=>c.getBoundingClientRect().top);
   cs.forEach((c,i)=>{const sig=i+1<cs.length?Math.min(1,Math.max(0,1-(tops[i+1]-H*.09-(i+1)*20)/(H*.7))):0;c.style.setProperty('--s',(1-sig*.05).toFixed(4));c.style.setProperty('--v',Math.min(1,Math.max(0,1-(tops[i]-H*.09)/(H*.7))).toFixed(3))})};
  if(!quieto){addEventListener('scroll',()=>{if(!pide){pide=true;requestAnimationFrame(apila)}},{passive:true});addEventListener('resize',apila);apila()}}
+
+/* las tarjetas que se comparten: nombre, imagen y qué se ve */
+{const D=[['Entreno',3,'Tarjeta de un entreno con el tiburón a por la presa de la semana'],['Tu año',0,'Tarjeta del año con un gran blanco y 786.912 kilos movidos'],['Días',1,'Tarjeta del año con 39 días de entreno en el calendario'],['Músculos',2,'Tarjeta del año con los músculos más trabajados']],im=$('historia');im.alt=D[0][2];
+ grupo($('disenos'),D.map(d=>d[0]),i=>{im.src=`img/historia-${D[i][1]}.webp`;im.alt=D[i][2]})}
 
 /* kcal: la fórmula de la app (MET menos 1, por peso y horas) */
 const MET=[3.5,5,6];let duro=1;
@@ -248,9 +284,9 @@ grupo($('ejercicios'),EJ.map(e=>e[0]),trabaja);trabaja(0);
 /* la descarga: siempre la última versión que haya publicada */
 fetch('https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json').then(r=>r.json()).then(({latest:v})=>{
  if(!/^https:\/\/raw\.githubusercontent\.com\/pan23o\/porfolio\/[\w./-]+\.apk$/.test(v.url))return;
- const b=$('bajar');b.href=v.url;b.hidden=false;$('titular').textContent='Llévatela al móvil.';
+ const b=$('bajar');b.href=v.url;b.hidden=false;$('titular').textContent='Llévatela al móvil.';if(/Android/.test(navigator.userAgent)){$('arriba').href=v.url;$('arriba').textContent='Descargar'}
  $('version').textContent=`Versión ${v.label}, ${nf(Math.round(v.size/1e5)/10)} MB. Para Android 9 o posterior.`}).catch(()=>{});
 
 /* lo demás que se toca suena a burbujas */
-document.addEventListener('click',e=>{if(e.target.closest('.saltos:not(#fases) button,#temas button,summary,a.boton'))burbuja()});
+document.addEventListener('click',e=>{if(e.target.closest('.saltos:not(#fases) button,#temas button,#presas button,summary,a.boton'))burbuja()});
 document.addEventListener('input',e=>{const r=e.target;if(r.type==='range'&&Son.cada('mando',60))burbuja(300+600*(r.value-r.min)/(r.max-r.min))});
