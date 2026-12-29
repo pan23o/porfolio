@@ -1,14 +1,14 @@
 {
  "latest": {
-  "code": 300,
-  "label": "3.0",
-  "sha": "6243e6d21691c264b866251720d4a4cbc7c485ab61d6ff7ac694c492735eb146",
-  "size": 10969556,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.0.apk",
+  "code": 301,
+  "label": "3.1",
+  "sha": "60ae5aab14ae0fc9f66957524e10468dd1c8951c20423539b78eb353871ea8dc",
+  "size": 10973996,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.1.apk",
   "notes": [
+   "Busca en tus contactos quién tiene Tiburón y agrégalo con un toque",
    "Modo presa: cada semana hay un animal que cazar y le quitas vida entrenando",
-   "11 presas en 3D para tu colección, y un jefe cada mes: orca, calamar gigante, ballena…",
-   "Agrega amigos con un código y mira sus tiburones",
+   "11 presas en 3D para tu colección, y un jefe cada mes",
    "Duelo semanal con cada amigo: gana quien más daño haga. Y puedes picarle"
   ]
  }
