@@ -1,14 +1,15 @@
 {
  "latest": {
-  "code": 203,
-  "label": "2.3",
-  "sha": "d9f6148d838cc96e8400a7367d491416dfe31333c8a4e8786431dd14d8c73477",
-  "size": 4369250,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.3.apk",
+  "code": 204,
+  "label": "2.4",
+  "sha": "07d46fb767fcd0f0a53e2e527a9f4d2957983324e6449a0cfed640b2228028f0",
+  "size": 5251310,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.4.apk",
   "notes": [
-   "Tu tiburón ahora es un martillo de dibujos animados, como el del logo: de bebé con ojazos a fiera con cicatrices",
-   "El mismo martillo nada en tu resumen del año",
-   "Comida y entreno se pone al día sola al llegar datos nuevos"
+   "Tu tiburón, ahora realista: nace como un bebé de tiburón, a mitad es un gran blanco y acaba en mosasaurio",
+   "Fases nuevas: gran blanco, megalodón (10 m) y mosasaurio (15 m)",
+   "Rayos de sol en el agua, piel con cicatrices y dientes de verdad",
+   "Tus datos, más seguros: al abrir manda siempre la copia más nueva"
   ]
  }
 }
