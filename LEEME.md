@@ -4,7 +4,7 @@
   Pantallas: `#entreno` (a medias y con el descanso corriendo), `#rutinas`, `#historial` (pestaña Inicio), `#progreso` (pestaña Perfil), `#ejercicios`. El resumen del año se abre desde el botón azul de Inicio (diciembre y enero) o con `A.resumen()`.
 - `marca/`: logo, logo pequeño (32 px o menos), marino, icono y la aleta del descanso.
 - `letra/`: Archivo variable (woff2) y su licencia, SIL OFL 1.1.
-- `capturas/`: PNG de 1080 × 2280.
+- `capturas/`: PNG. Las de la 3.4 (780 × 1688): `rutinas` (Entrenamiento), `semana`, `semana-pendiente`, `tiburon` y `presa`.
 
 ## Colores
 fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acción #2b4bd6 (solo relleno, con texto blanco), gráficas #4c6fff, texto #f1f4ff, texto suave #9aa7d4, enlaces y récords #a9c1ff, error #ff8273.
