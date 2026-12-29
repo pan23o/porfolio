@@ -4,7 +4,7 @@
   Pantallas: `#entreno` (a medias y con el descanso corriendo), `#rutinas`, `#historial` (pestaña Inicio), `#progreso` (pestaña Perfil), `#ejercicios`. El resumen del año se abre desde el botón azul de Inicio (diciembre y enero) o con `A.resumen()`.
 - `marca/`: logo, logo pequeño (32 px o menos), marino, icono y la aleta del descanso.
 - `letra/`: Archivo variable (woff2) y su licencia, SIL OFL 1.1.
-- `capturas/`: PNG. Las de la 3.4 (780 × 1688): `rutinas` (Entrenamiento), `semana`, `semana-pendiente`, `tiburon` y `presa`. De la 3.5: `elige`, `martillo`, `tigre`, `zorro` y `ballena`. La de `fases` y las `fase5` antiguas enseñan el mosasaurio, que ya no existe: no usarlas.
+- `capturas/`: PNG. Las de la 3.4 (780 × 1688): `rutinas` (Entrenamiento), `semana`, `semana-pendiente`, `tiburon` y `presa`. De la 3.6: `ejercicios-crossfit`, `ejercicios-boxeo`, `ejercicios-judo`, `ejercicio-jalon` y `ejercicio-press`. De la 3.5: `elige`, `martillo`, `tigre`, `zorro` y `ballena`. La de `fases` y las `fase5` antiguas enseñan el mosasaurio, que ya no existe: no usarlas.
 
 ## Colores
 fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acción #2b4bd6 (solo relleno, con texto blanco), gráficas #4c6fff, texto #f1f4ff, texto suave #9aa7d4, enlaces y récords #a9c1ff, error #ff8273.
@@ -12,7 +12,7 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 3.5)
+## Qué hace (versión 3.6)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
@@ -38,8 +38,8 @@ Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por de
 No tiene: publicaciones ni seguidores, vídeos de los ejercicios, versión para iPhone ni para reloj.
 
 ## Datos
-Android 9 o posterior. APK de unos 12 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas y, si inicias sesión, para sincronizar. Sin cuenta, todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
-Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el músculo en rojo: **la web tiene que llevar visible «Exercise data by RepDB (repdb.co)» con enlace a https://repdb.co**. No se pueden usar como referencia para generar imágenes con IA ni ofrecer sueltos. El cuerpo es de react-native-body-highlighter (MIT).
+Android 9 o posterior. APK de unos 16 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas y, si inicias sesión, para sincronizar. Sin cuenta, todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
+Los textos son propios. Las imágenes de los ejercicios (3.6) son propias, hechas con un cuerpo en 3D: **la web tiene que llevar visible «Cuerpo de los ejercicios: Humain Ecorche Anatomie, de HEPL3D, CC BY 4.0, modificado» con enlace a https://sketchfab.com/3d-models/2675f44ae7bf4467b4a6c8fd180004b8**. RepDB ya no se usa: hay que quitar su crédito y sus dibujos. El mapa muscular es de react-native-body-highlighter (MIT).
 
 ## Novedades de la 1.9
 - Peso compartido con KCALculator, en los dos sentidos y sin pasar por la nube (hace falta KCALculator 7.0).
@@ -56,3 +56,7 @@ Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el múscu
 - **Modo presa**: cada semana, un animal que cazar. Cada entreno le quita vida según las series, los kilos y los récords, y su vida se ajusta a una semana normal tuya. El primer lunes de cada mes sale un jefe (orca, calamar gigante, ictiosaurio o ballena). Las cazadas se quedan en una colección de 11 especies en 3D. Si se escapa no se pierde nada. Demo: `app/index.html`, pestaña Entrenamiento. Retratos con fondo transparente en `app/animales/foto/`.
 - **Amigos y duelos** (opcional, con cuenta): se agregan con un código o buscando en los contactos del móvil (3.1; los nombres y teléfonos no salen del móvil) y el otro tiene que aceptar. Se ve el tiburón del amigo y cada semana hay un duelo: el daño se mide contra la semana normal de cada uno. Se pueden mandar frases hechas para picar. Los amigos ven nombre, tiburón y daño por semana; nunca entrenos, pesos, medidas ni correo.
 - **Créditos nuevos, obligatorios** donde se enseñen las presas: Flatback Sea Turtle, de DigitalLife3D; Anglerfish 3D, de Vipin Bhonde; ORCA, de Cenker Turhan; Humpback Whale, de Allie2k; ichthyosaurus, de Julian Johnson-Mortimer; Giant Squid, de mvick13497 (CC BY 4.0, modificados). Los demás son escaneos de ffish.asia / floraZia.com (CC0). Enlaces en `modelo/CREDITOS.md`.
+
+## Novedades de la 3.6
+- **Imágenes nuevas en todos los ejercicios**: una figura musculada en 3D que hace el movimiento completo, con el músculo principal en rojo fuerte y los secundarios en rojo apagado. Van en `app/ej/`: `<id>.webp` es una tira con los momentos en fila (560×420 cada uno) y `<id>-m.webp` la miniatura; cuántos momentos tiene cada una está en `modelo/dibujos.txt` (`id número modo`: v va y vuelve, c da vueltas, u solo va).
+- **96 ejercicios nuevos**, 326 en total: CrossFit, HYROX, boxeo, MMA y judo, con un filtro por deporte en el buscador.

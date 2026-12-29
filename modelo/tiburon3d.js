@@ -72,10 +72,10 @@ function crea(lienzo){
   g.disable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);
   if(q.rayos!==0){plano(Y,qu);g.uniform1f(Y.u.as,as);g.uniform1f(Y.u.luz,q.luz);g.drawArrays(g.TRIANGLES,0,3)}
   if(q.motas!==0){plano(M,bm);g.uniform1f(M.u.baja,q.baja||0);g.uniform1f(M.u.dpr,dpr);g.uniform2f(M.u.pr,F/as*Math.max(1,as)*.5,F*.5);g.drawArrays(g.POINTS,0,130)}
-  const o=q.forma||{ani:'tylo'};let n=o.ani,ma=malla(n);if(!ma){if(!ult)return false;n=ult;ma=malla(n)}ult=n;const A=ANI[n];
+  const o=q.forma||{ani:'blanco'};let n=o.ani,ma=malla(n);if(!ma){if(!ult)return false;n=ult;ma=malla(n)}ult=n;const A=ANI[n];
   g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.useProgram(S.p);
   const animal=(q,o,A,ma)=>{
-  const r=Math.PI/180,ya=-q.yaw*r,pi=q.pitch*r,ro=q.roll*r,e=q.talla*E*.87,cy=Math.cos(ya),sy=Math.sin(ya),cp=Math.cos(pi),sp=Math.sin(pi),al=(q.alto??10)*r,ca=Math.cos(al),sa=Math.sin(al),cr=Math.cos(ro),sr=Math.sin(ro);
+  const r=Math.PI/180,ya=-q.yaw*r,pi=q.pitch*r,ro=q.roll*r,e=q.talla*E*.87,cy=Math.cos(ya),sy=Math.sin(ya),cp=Math.cos(pi),sp=Math.sin(pi),al=(q.alto??o.alto??10)*r,ca=Math.cos(al),sa=Math.sin(al),cr=Math.cos(ro),sr=Math.sin(ro);
   // cámara un poco por encima * Ry * Rz(pitch) * Rx(roll)
   const G=[cy*cp,-cy*sp*cr+sy*sr,cy*sp*sr+sy*cr, sp,cp*cr,-cp*sr, -sy*cp,sy*sp*cr+cy*sr,-sy*sp*sr+cy*cr],R=[0,1,2].map(k=>G[k]).concat([0,1,2].map(k=>ca*G[3+k]-sa*G[6+k]),[0,1,2].map(k=>sa*G[3+k]+ca*G[6+k])).map(v=>v*e/E);
   g.uniformMatrix4fv(S.u.mv,false,[R[0],R[3],R[6],0,R[1],R[4],R[7],0,R[2],R[5],R[8],0,0,0,-cam+q.z,1]);g.uniform2f(S.u.pr,F/as,F);g.uniform3f(S.u.o,q.x,q.y,0);
