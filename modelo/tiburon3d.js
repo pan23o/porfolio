@@ -17,7 +17,7 @@ void main(){vl=n.y;vec3 q=p*1.5,A=q,u=normalize(n.xyz);vo=q;vu=uv*4.-1.;vc=c.rgb
  float w=(1.-q.x)*.5,f=3.5*w-t,M=(.01+.02*w+.12*w*w*w)*fuerza,dM=(.02+.36*w*w)*fuerza*-.5;f-=abs(A.y-.05)*.7*smoothstep(-.85,-1.2,A.x);
  float hx=max(q.x,0.),tx=min(q.x,0.),z=M*sin(f)+cabeza*hx*hx+cola*tx*tx,dz=dM*sin(f)-1.75*M*cos(f)+2.*cabeza*hx+2.*cola*tx,g=atan(dz),C=cos(g),S=sin(g),pz=q.z;
  q=vec3(q.x-S*pz,q.y,z+C*pz);u=vec3(C*u.x-S*u.z,u.y,S*u.x+C*u.z);vec4 e=mv*vec4(q,1.);vp=e.xyz;vn=mat3(mv)*u;float ez=-e.z;gl_Position=vec4(e.x*pr.x+o.x*ez,e.y*pr.y+o.y*ez,ez-.2,ez);}`;
-const FS=`precision highp float;varying vec3 vn,vp,vo,vc;varying vec2 vu;varying float vl;uniform float lomo;uniform sampler2D piel,rel;uniform float tipo,con,hayRel,t,luz,bajo,palido,claro,gris,bri0;uniform vec2 bis;uniform float liso;uniform vec3 niebla,tinte;
+const FS=`precision highp float;varying vec3 vn,vp,vo,vc;varying vec2 vu;varying float vl;uniform float lomo;uniform sampler2D piel,rel;uniform float carne,tipo,con,hayRel,t,luz,bajo,palido,claro,gris,bri0;uniform vec2 bis;uniform float liso;uniform vec3 niebla,tinte;
 float ca(vec2 q){float v=0.;for(int i=0;i<3;i++){float f=float(i);q+=vec2(sin(q.y*1.7+t*.35+f),cos(q.x*1.5-t*.3+f*2.));v+=abs(sin(q.x+q.y));}return pow(1.-v/3.,2.4);}
 float lu(vec3 c){return dot(c,vec3(.3,.55,.15));}
 void main(){
@@ -29,7 +29,7 @@ void main(){
    vec2 dh=vec2(0.);if(con>.5){vec2 a=dFdx(vu),b=dFdy(vu);float h=lu(texture2D(piel,vu).rgb);dh=clamp(vec2(lu(texture2D(piel,vu+a).rgb)-h,lu(texture2D(piel,vu+b).rgb)-h),-.1,.1)*.009;}vec3 r1=cross(dy,n),r2=cross(n,dx);float de=dot(dx,r1);n=normalize(abs(de)*n-sign(de)*(dh.x*r1+dh.y*r2));}
  }
  if(dot(n,v)<0.)n=normalize(n-v*dot(n,v)*1.02);
- vec3 c=pow(tx,vec3(2.2));float rojo=smoothstep(.05,.2,tx.r-max(tx.g,tx.b)),bri=bri0,du=.42;
+ vec3 c=pow(tx,vec3(2.2));float rojo=carne*smoothstep(.05,.2,tx.r-max(tx.g,tx.b)),bri=bri0,du=.42;
  if(tipo<.5){float g=lu(c);c=mix(c,vec3(g),gris*(1.-rojo));c*=mix(tinte,vec3(1.),rojo)*mix(claro,.05+.45*smoothstep(bis.x-.02,bis.x+.3,vo.x),rojo);c=mix(c,vec3(.05)*tinte*(.5+2.*sqrt(g)),liso*(1.-rojo));c*=1.-lomo*.7*smoothstep(-.35,.55,vl);c=mix(c,vec3(lu(c)*1.15+.02),palido*.75);bri=mix(bri,1.1,rojo);du=mix(.4,.26,rojo);}
  else if(tipo<1.5){c=mix(vec3(lu(c)),c,.3)*vec3(1.12,1.04,.9)*1.25;bri=.9;du=.24;}
  else{bri=2.6;du=.09;c*=.8;}
@@ -74,16 +74,20 @@ function crea(lienzo){
   if(q.motas!==0){plano(M,bm);g.uniform1f(M.u.baja,q.baja||0);g.uniform1f(M.u.dpr,dpr);g.uniform2f(M.u.pr,F/as*Math.max(1,as)*.5,F*.5);g.drawArrays(g.POINTS,0,130)}
   const o=q.forma||{ani:'tylo'};let n=o.ani,ma=malla(n);if(!ma){if(!ult)return false;n=ult;ma=malla(n)}ult=n;const A=ANI[n];
   g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.useProgram(S.p);
+  const animal=(q,o,A,ma)=>{
   const r=Math.PI/180,ya=-q.yaw*r,pi=q.pitch*r,ro=q.roll*r,e=q.talla*E*.87,cy=Math.cos(ya),sy=Math.sin(ya),cp=Math.cos(pi),sp=Math.sin(pi),al=(q.alto??10)*r,ca=Math.cos(al),sa=Math.sin(al),cr=Math.cos(ro),sr=Math.sin(ro);
   // cámara un poco por encima * Ry * Rz(pitch) * Rx(roll)
   const G=[cy*cp,-cy*sp*cr+sy*sr,cy*sp*sr+sy*cr, sp,cp*cr,-cp*sr, -sy*cp,sy*sp*cr+cy*sr,-sy*sp*sr+cy*cr],R=[0,1,2].map(k=>G[k]).concat([0,1,2].map(k=>ca*G[3+k]-sa*G[6+k]),[0,1,2].map(k=>sa*G[3+k]+ca*G[6+k])).map(v=>v*e/E);
   g.uniformMatrix4fv(S.u.mv,false,[R[0],R[3],R[6],0,R[1],R[4],R[7],0,R[2],R[5],R[8],0,0,0,-cam+q.z,1]);g.uniform2f(S.u.pr,F/as,F);g.uniform3f(S.u.o,q.x,q.y,0);
   const U=(k,v)=>S.u[k]!==undefined&&g.uniform1f(S.u[k],v);
-  U('t',q.fase);for(const k of['cabeza','cola','aleteo','ladeo'])U(k,q[k]||0);U('jaw',q.jaw*(o.boca||1)-A.j);U('fuerza',q.fuerza??1);U('luz',q.luz);U('bajo',q.bruma||.12);U('gordo',o.gordo||0);U('fino',o.fino||1);U('cria',o.cria||0);U('palido',o.palido||0);U('claro',o.claro??1);U('gris',o.gris||0);U('liso',o.liso||0);U('lomo',o.lomo||0);U('bri0',o.brillo??.45);
+  U('t',q.fase);for(const k of['cabeza','cola','aleteo','ladeo'])U(k,q[k]||0);U('jaw',q.jaw*(o.boca||1)-A.j);U('fuerza',q.fuerza??1);U('carne',o.carne??1);U('luz',q.luz);U('bajo',q.bruma||.12);U('gordo',o.gordo||0);U('fino',o.fino||1);U('cria',o.cria||0);U('palido',o.palido||0);U('claro',o.claro??1);U('gris',o.gris||0);U('liso',o.liso||0);U('lomo',o.lomo||0);U('bri0',o.brillo??.45);
   g.uniform2fv(S.u.bis,A.bis);g.uniform3fv(S.u.niebla,q.niebla||[.02,.07,.12]);g.uniform3fv(S.u.tinte,o.tinte||[1,1,1]);
   g.bindBuffer(g.ARRAY_BUFFER,ma.bv);pon('p',3,g.SHORT,true,0);pon('da',2,g.UNSIGNED_BYTE,true,6);pon('n',4,g.BYTE,true,8);pon('uv',2,g.UNSIGNED_SHORT,true,12);pon('c',4,g.UNSIGNED_BYTE,true,16);
   g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ma.bi);g.uniform1i(S.u.piel,0);g.uniform1i(S.u.rel,1);
-  for(const x of A.g){U('tipo',x.t);U('con',x.c<0?0:1);U('hayRel',x.m<0?0:1);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,ma.tx[x.m]||null);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,ma.tx[x.c]||null);g.drawElements(g.TRIANGLES,x.n,g.UNSIGNED_SHORT,x.a*2)}
+  for(const x of A.g){U('tipo',x.t);U('con',x.c<0?0:1);U('hayRel',x.m<0?0:1);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,ma.tx[x.m]||null);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,ma.tx[x.c]||null);g.drawElements(g.TRIANGLES,x.n,g.UNSIGNED_SHORT,x.a*2)}};
+  animal(q,o,A,ma);
+  // la presa o el rival, en la misma agua
+  if(q.otro){const m=malla(q.otro.forma.ani);if(m)animal(q.otro,q.otro.forma,ANI[q.otro.forma.ani],m)}
   return true;
  }
  return{dibuja,talla};
@@ -103,29 +107,38 @@ function Nado(lienzo){
  const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,E={},V={},W={x:3.4,y:3.4,z:4,yaw:4.4,pitch:5,roll:4,jaw:9,hondo:1.6,nado:3.2,cabeza:6.5,cola:3.2};
  const muelle=(k,m,dt)=>{if(!(k in E)){E[k]=m;V[k]=0;return m}const w=W[k],d=E[k]-m,u=(V[k]+w*d)*dt,e=Math.exp(-w*dt);V[k]=(V[k]-w*u)*e;return E[k]=m+(d+u)*e};
  const lim=(v,m)=>m*Math.tanh(v/m);
- let meta=null,hon=0,tam=.62,mord=0,avisa=null,ult=0,fase=0,cara=35,lado=1,id=0,q={x:0,y:0,yaw:35,talla:.62},nivel=1,lentos=0,forma=null,brio=1;
+ let meta=null,hon=0,tam=.62,mord=0,avisa=null,ult=0,fase=0,cara=35,lado=1,id=0,q={x:0,y:0,yaw:35,talla:.62},nivel=1,lentos=0,forma=null,brio=1,otro=null,fas2=0,ido=0,toc=0,caz=0;
  function paso(ms){
   const dt=Math.min(.1,Math.max(.001,(ms-ult)/1000));ult=ms;const s=ms/1000,cal=quieto?0:1;
   // con el dedo puesto apunta con la boca, no con el centro del cuerpo; se da la vuelta si el dedo queda detrás
   if(meta&&(meta[0]-(E.x||0))*lado<-.12)lado=-lado;
   const largo=tam*.82/1.26*lienzo.clientHeight/lienzo.clientWidth*.9;
   const ancho=tam/1.26*lienzo.clientHeight/lienzo.clientWidth,sitio=Math.min(.35,Math.max(.03,.86-ancho)),hueco=.12*Math.min(1,ancho); // cuanto más grande, menos se pasea: no se sale
-  const mx=meta?meta[0]-lado*largo:Math.sin(s*.33)*sitio-hueco*lado,my=meta?meta[1]:Math.sin(s*.47)*.16*Math.min(1,Math.max(.2,1.75-tam))+.03;
+  if(otro){lado=1}
+  const mx=otro?-.4:meta?meta[0]-lado*largo:Math.sin(s*.33)*sitio-hueco*lado,my=otro?-.1+Math.sin(s*.6)*.05:meta?meta[1]:Math.sin(s*.47)*.16*Math.min(1,Math.max(.2,1.75-tam))+.03;
   const x=muelle('x',mx,dt),y=muelle('y',my,dt);
   // mira hacia donde nada; de cara cuando casi ha llegado
-  const falta=mx-x;if(meta)cara=lado>0?34:146;else if(falta>.14)cara=30;else if(falta<-.14)cara=150;else if(Math.abs(V.x)<.12)cara=E.yaw>90?122:58;if(!meta)lado=E.yaw>90?-1:1;
-  let yaw=muelle('yaw',cara,dt),z=0,jaw=.12,sac=0,ex=0;
-  if(mord){const g=(ms-mord)/900;if(g>=1){mord=0}else{const k=g<.4?Math.pow(g/.4,2):1-Math.pow((g-.4)/.6,.7);z=k*.75;ex=k*1.5;jaw=g<.34?1.15*Math.min(1,g/.22):g<.41?1.15*(1-(g-.34)/.07):0;sac=g>.41?Math.sin((g-.41)*48)*(1-g)*1.4:0}
+  const falta=mx-x;if(otro)cara=otro.modo==='rival'?24:20;else if(meta)cara=lado>0?34:146;else if(falta>.14)cara=30;else if(falta<-.14)cara=150;else if(Math.abs(V.x)<.12)cara=E.yaw>90?122:58;if(!meta)lado=E.yaw>90?-1:1;
+  let emb=0,yaw=muelle('yaw',cara,dt),z=0,jaw=.12,sac=0,ex=0;
+  if(mord){const g=(ms-mord)/900;if(g>=1){mord=0}else{const k=g<.4?Math.pow(g/.4,2):1-Math.pow((g-.4)/.6,.7);z=k*(otro?.35:.75);ex=k*1.5;emb=k;jaw=g<.34?1.15*Math.min(1,g/.22):g<.41?1.15*(1-(g-.34)/.07):0;sac=g>.41?Math.sin((g-.41)*48)*(1-g)*1.4:0}
    if(avisa&&(ms-mord)/900>=.4){const f=avisa;avisa=null;f()}}
   const gira=lim(V.yaw,150),pr=Math.hypot(V.x,V.y*.8);muelle('nado',Math.min(1.4,pr*.8)+ex,dt);const h=muelle('hondo',hon,dt);
   fase=(fase+dt*(1.9+E.nado*4.6)*brio)%(Math.PI*200);
   q={x,y,z:muelle('z',z,dt),yaw:yaw+cal*Math.sin(s*.4)*4+sac*7,pitch:muelle('pitch',lim(V.y*26-V.hondo*60,34),dt),roll:muelle('roll',lim(gira*.17,24),dt)+sac*9,talla:tam,jaw:mord?jaw*(1-(forma?.cria||0)*.35):muelle('jaw',jaw*(1-(forma?.cria||0)*.95)+(forma?.fiera||0)*.42,dt),
    t:s,fase:quieto?2:fase,fuerza:.72+Math.min(.65,E.nado*.4),cabeza:muelle('cabeza',gira*.0013,dt),cola:muelle('cola',gira*.0015,dt),aleteo:cal*Math.sin(fase*.5-.8)*.5,ladeo:lim(gira/110,.8),
    luz:1.12-h*.4,baja:h*4,forma,niebla:[.02,.07-.04*h,.12-.07*h],bruma:.22};
+  if(otro){
+   // la presa huye delante; el rival, de frente. Al morder, el tiburón entra y el otro acusa el golpe
+   q.x+=emb*.42;const riv=otro.modo==='rival';if(mord&&(ms-mord)/900>=.38&&toc!==mord){toc=mord;V.gol=(V.gol||0)+7;if(caz)ido=ms}
+   if(!('gol' in E)){E.gol=0;V.gol=V.gol||0}W.gol=7;const go=muelle('gol',0,dt),fin=caz&&quieto?1:ido?Math.min(1,(ms-ido)/900):0;
+   fas2=(fas2+dt*(riv?3:2.6+Math.abs(go)*6)*(otro.v||1))%(Math.PI*200);
+   if(fin<1)q.otro={x:(riv?.44:.47)+Math.sin(s*.41+1)*.03+go*.12+fin*fin*1.6,y:.14+Math.sin(s*.53+2)*.05+go*.06+fin*.3,z:-.15,yaw:(riv?156:18)+cal*Math.sin(s*.37)*6-go*14,pitch:cal*Math.sin(s*.5)*4+go*10,roll:go*22,talla:otro.t*(1-fin*.55),jaw:riv?.25+.2*Math.max(0,Math.sin(s*.7)):0,
+    t:s,fase:quieto?2:fas2,fuerza:otro.f??.8,aleteo:cal*Math.sin(fas2*.55)*(otro.al??.5),ladeo:0,luz:q.luz,forma:otro.forma,niebla:q.niebla,bruma:q.bruma};
+  }
   T.dibuja(q);
  }
  const bucle=ms=>{const d=ms-ult;if(d>21&&d<300){if(++lentos>40&&nivel>.5){nivel*=.8;lentos=0;T.talla(nivel)}}else lentos=Math.max(0,lentos-.25);paso(ms);id=requestAnimationFrame(bucle)};
- const N={sigue(x,y){meta=x===undefined?null:[x,y]},muerde(f){avisa?.();avisa=f||null;mord=ult||performance.now()},hondo(v){hon=v},talla(v){tam=v},forma(o,b=1){forma=o;brio=b},foto(){paso(performance.now())},
+ const N={sigue(x,y){meta=x===undefined?null:[x,y]},muerde(f){avisa?.();avisa=f||null;mord=ult||performance.now()},hondo(v){hon=v},talla(v){tam=v},forma(o,b=1){forma=o;brio=b},otro(o){if(o!==otro){otro=o;ido=0;caz=0}},caza(si){caz=si},foto(){paso(performance.now())},
   boca(){const r=q.yaw*Math.PI/180,k=q.talla*.82/1.26;return{x:q.x+Math.cos(r)*k*lienzo.clientHeight/lienzo.clientWidth,y:q.y+Math.sin(q.pitch*Math.PI/180)*k}},
   anda(){if(!id){ult=performance.now();id=requestAnimationFrame(bucle)}},para(){cancelAnimationFrame(id);id=0},mide(){T.talla(nivel)}};
  N.anda();return N;

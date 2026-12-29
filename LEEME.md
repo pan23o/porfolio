@@ -12,7 +12,7 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 2.9)
+## Qué hace (versión 3.1)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
@@ -34,10 +34,10 @@ Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por de
 - Kcal de cada entreno, estimadas con el peso, el tiempo y el esfuerzo. Las manda a KCALculator (con KCALculator 6.6 o posterior) y a Health Connect.
 - Importa el CSV de Hevy (también en español, y compartiéndolo desde Hevy), recrea las rutinas y exporta en el mismo formato. Copia de seguridad en un archivo.
 
-No tiene: red social, vídeos de los ejercicios, versión para iPhone ni para reloj.
+No tiene: publicaciones ni seguidores, vídeos de los ejercicios, versión para iPhone ni para reloj.
 
 ## Datos
-Android 9 o posterior. APK de 4,3 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas y, si inicias sesión, para sincronizar. Sin cuenta, todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
+Android 9 o posterior. APK de unos 12 MB. Funciona sin internet: solo lo usa para buscar y bajar versiones nuevas y, si inicias sesión, para sincronizar. Sin cuenta, todo se guarda en el móvil. Permisos: internet, instalar actualizaciones, notificaciones, vibración, alarmas exactas y, si se conecta, escribir en Health Connect. Descarga pública: https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/avisos.json da siempre la última versión (`latest.url`, `label`, `size`, `sha`). No enlaces un APK fijo: léelo de ahí.
 Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el músculo en rojo: **la web tiene que llevar visible «Exercise data by RepDB (repdb.co)» con enlace a https://repdb.co**. No se pueden usar como referencia para generar imágenes con IA ni ofrecer sueltos. El cuerpo es de react-native-body-highlighter (MIT).
 
 ## Novedades de la 1.9
@@ -50,3 +50,8 @@ Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el múscu
 - El aviso de fin de descanso dice qué toca, con kilos y repeticiones. Las pulseras y relojes que reflejan los avisos del móvil lo enseñan.
 - Comida y entreno: resumen semanal con KCALculator. No anunciar hasta que salga KCALculator 7.1.
 - Capturas: `capturas/fase0.png` a `fase5.png`, y `capturas/fases.png` con todas en grande. La animación está en `app/index.html`.
+
+## Novedades de la 3.0
+- **Modo presa**: cada semana, un animal que cazar. Cada entreno le quita vida según las series, los kilos y los récords, y su vida se ajusta a una semana normal tuya. El primer lunes de cada mes sale un jefe (orca, calamar gigante, ictiosaurio o ballena). Las cazadas se quedan en una colección de 11 especies en 3D. Si se escapa no se pierde nada. Demo: `app/index.html`, pestaña Entrenamiento. Retratos con fondo transparente en `app/animales/foto/`.
+- **Amigos y duelos** (opcional, con cuenta): se agregan con un código o buscando en los contactos del móvil (3.1; los nombres y teléfonos no salen del móvil) y el otro tiene que aceptar. Se ve el tiburón del amigo y cada semana hay un duelo: el daño se mide contra la semana normal de cada uno. Se pueden mandar frases hechas para picar. Los amigos ven nombre, tiburón y daño por semana; nunca entrenos, pesos, medidas ni correo.
+- **Créditos nuevos, obligatorios** donde se enseñen las presas: Flatback Sea Turtle, de DigitalLife3D; Anglerfish 3D, de Vipin Bhonde; ORCA, de Cenker Turhan; Humpback Whale, de Allie2k; ichthyosaurus, de Julian Johnson-Mortimer; Giant Squid, de mvick13497 (CC BY 4.0, modificados). Los demás son escaneos de ffish.asia / floraZia.com (CC0). Enlaces en `modelo/CREDITOS.md`.

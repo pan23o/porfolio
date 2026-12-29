@@ -51,7 +51,7 @@ function cuerpoB(fase, k, f) {
 }
 const bic = { c: null, N: null }
 const quietoB = () => matchMedia('(prefers-reduced-motion:reduce)').matches
-function vista(fase, k, f) { const q = cuerpoB(fase, k, f); Tiburon.pide(q.forma.ani); if (k > .8) Tiburon.pide(CUERPOS[fase + 1]?.ani); const c = bic.c; bic.N?.talla(Math.min(1.65, q.t * 1.26 * (c?.clientWidth || 2) / (c?.clientHeight || 1))); bic.N?.forma(q.forma, q.brio); bic.N?.hondo(f <= 10 ? .7 : 0) }
+function vista(fase, k, f) { const q = cuerpoB(fase, k, f); Tiburon.pide(q.forma.ani); if (k > .8) Tiburon.pide(CUERPOS[fase + 1]?.ani); const c = bic.c; bic.N?.talla((bic.o ? .6 : 1) * Math.min(1.65, q.t * 1.26 * (c?.clientWidth || 2) / (c?.clientHeight || 1))); bic.N?.forma(q.forma, q.brio); bic.N?.hondo(f <= 10 ? .7 : 0) }
 /** Un solo lienzo para toda la app: se muda al hueco que haya en pantalla. */
 function ponBicho() {
   const h = (dlg().open && dlg().querySelector('[data-bicho]')) || $('#vista [data-bicho]'); if (!h) return cuidaBicho()
@@ -64,7 +64,7 @@ function ponBicho() {
     c.addEventListener('pointerdown', e => { va(e); N?.vibra(18); bic.N?.muerde(); clearTimeout(bic.s); bic.s = setTimeout(() => bic.N?.sigue(), 1600) }); c.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') va(e) })
   } else if (bic.N && bic.c.parentNode !== h) h.append(bic.c)
   if (!bic.N) return h.classList.add('sin3')
-  bic.N.mide(); const b = miBicho(); if (!bic.anim) vista(b.fase, b.k, b.fuerza); cuidaBicho()
+  bic.N.mide(); const b = miBicho(); bic.o = ponOtro(h); if (!bic.anim) vista(b.fase, b.k, b.fuerza); cuidaBicho()
 }
 /** Solo se mueve cuando se ve: entrenando o detrás de un diálogo no gasta batería. */
 function cuidaBicho() {
@@ -95,7 +95,7 @@ function estadoB(b) {
 }
 function tarjetaBicho() {
   const b = miBicho()
-  return `<div class="bichoT"><div class="pecera" data-bicho></div><button ${at('va', 'bicho')}><span class="t"><b>${esc(nomB())}</b><small>${Logica.FASES[b.fase].n}, ${mBicho(b.m)}</small></span><span class="fz"><small>Fuerza <b class="num">${b.fuerza}</b></small>${barraF(b.fuerza)}</span>${ic('der')}<small class="hoyB">${estadoB(b)}</small></button></div>`
+  return `<div class="bichoT"><div class="pecera" data-bicho ${db.entrenos.length && !misCazas().hoy.cazada ? `data-otro="presa:${misCazas().hoy.p}"` : ''}></div><button ${at('va', 'bicho')}><span class="t"><b>${esc(nomB())}</b><small>${Logica.FASES[b.fase].n}, ${mBicho(b.m)}</small></span><span class="fz"><small>Fuerza <b class="num">${b.fuerza}</b></small>${barraF(b.fuerza)}</span>${ic('der')}<small class="hoyB">${estadoB(b)}</small></button>${db.entrenos.length ? filaPresa() : ''}${filaDuelo()}</div>`
 }
 const L7 = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], N7 = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 PANT.bicho = () => {
@@ -125,10 +125,10 @@ Object.assign(A, {
 })
 /** Al acabar un entreno: se le ve crecer lo que ha crecido con él. */
 function creceCon(w) {
-  const b = miBicho(), g = Logica.come(w, ej, Logica.records(db.entrenos, ej)[w.id]), a = Logica.talla(b.xp - g), h = b.dias.find(x => x.d === Logica.dia(w.a)), otra = db.entrenos.some(x => x !== w && Logica.dia(x.a) === Logica.dia(w.a)), f0 = b.hoy === 'si' && !otra ? (b.dias.at(-2)?.f ?? 50) : b.fuerza, evo = b.fase > a.fase, cm = Math.max(1, Math.round((b.m - a.m) * 100))
+  const b = miBicho(), g = Logica.come(w, ej, Logica.records(db.entrenos, ej)[w.id]), a = Logica.talla(b.xp - g), h = b.dias.find(x => x.d === Logica.dia(w.a)), otra = db.entrenos.some(x => x !== w && Logica.dia(x.a) === Logica.dia(w.a)), f0 = b.hoy === 'si' && !otra ? (b.dias.at(-2)?.f ?? 50) : b.fuerza, evo = b.fase > a.fase, mu = muerdeCon(w), cm = Math.max(1, Math.round((b.m - a.m) * 100))
   return {
-    html: `<div class="pecera" data-bicho><div class="rot" id="rotB"><b>${Logica.FASES[a.fase].n}</b><span class="num">${mBicho(a.m)}</span></div></div><p class="crecio"><b>${evo ? `${esc(nomB())} ha evolucionado: ${Logica.FASES[b.fase].n}` : `${esc(nomB())} ha crecido ${nf(cm, 0)} cm`}</b>${b.fuerza > f0 ? ` <span class="suave">Fuerza +${b.fuerza - f0}</span>` : ''}</p>`,
-    anima: () => { bic.anim = {}; ponBicho(); vista(a.fase, a.k, f0); const yo = bic.anim; setTimeout(() => { if (bic.anim !== yo || !dlg().open) { if (bic.anim === yo) bic.anim = null; return } if (!evo) bic.N?.muerde(); crecer({ xp: b.xp - g, f: f0 }, { xp: b.xp, f: b.fuerza }, 2200, T => rotulo(T), () => rotulo(b)) }, 700) }
+    html: `<div class="pecera" data-bicho ${mu ? `data-otro="presa:${mu.p}"` : ''}><div class="rot" id="rotB"><b>${Logica.FASES[a.fase].n}</b><span class="num">${mBicho(a.m)}</span></div></div><p class="crecio"><b>${evo ? `${esc(nomB())} ha evolucionado: ${Logica.FASES[b.fase].n}` : `${esc(nomB())} ha crecido ${nf(cm, 0)} cm`}</b>${b.fuerza > f0 ? ` <span class="suave">Fuerza +${b.fuerza - f0}</span>` : ''}</p>${mu ? mu.html : ''}`,
+    anima: () => { bic.anim = {}; ponBicho(); vista(a.fase, a.k, f0); const yo = bic.anim; setTimeout(() => { if (bic.anim !== yo || !dlg().open) { if (bic.anim === yo) bic.anim = null; return } if (mu && bic.o) bic.N?.caza(mu.caza); if (!evo || mu) bic.N?.muerde(); crecer({ xp: b.xp - g, f: f0 }, { xp: b.xp, f: b.fuerza }, 2200, T => rotulo(T), () => rotulo(b)) }, 700) }
   }
 }
 // al cerrar un diálogo el tiburón vuelve a su sitio
