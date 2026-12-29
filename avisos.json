@@ -1,15 +1,15 @@
 {
  "latest": {
-  "code": 204,
-  "label": "2.4",
-  "sha": "07d46fb767fcd0f0a53e2e527a9f4d2957983324e6449a0cfed640b2228028f0",
-  "size": 5251310,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.4.apk",
+  "code": 205,
+  "label": "2.5",
+  "sha": "b38a16787e3008aa1cb57ab182502e6f04ee36eb998639687cd871e4bdb870af",
+  "size": 7823391,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.5.apk",
   "notes": [
-   "Tu tiburón, ahora realista: nace como un bebé de tiburón, a mitad es un gran blanco y acaba en mosasaurio",
-   "Fases nuevas: gran blanco, megalodón (10 m) y mosasaurio (15 m)",
-   "Rayos de sol en el agua, piel con cicatrices y dientes de verdad",
-   "Tus datos, más seguros: al abrir manda siempre la copia más nueva"
+   "Animales nuevos y mucho más realistas, hechos por artistas de 3D",
+   "El bebé sale del escaneo de un tiburón de verdad",
+   "Gran blanco, megalodón con cicatrices y mosasaurio con púas, dientes y boca que se abre",
+   "En tu resumen del año nada tu propio animal"
   ]
  }
 }
