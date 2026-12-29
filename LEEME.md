@@ -4,7 +4,7 @@
   Pantallas: `#entreno` (a medias y con el descanso corriendo), `#rutinas`, `#historial` (pestaña Inicio), `#progreso` (pestaña Perfil), `#ejercicios`. El resumen del año se abre desde el botón azul de Inicio (diciembre y enero) o con `A.resumen()`.
 - `marca/`: logo, logo pequeño (32 px o menos), marino, icono y la aleta del descanso.
 - `letra/`: Archivo variable (woff2) y su licencia, SIL OFL 1.1.
-- `capturas/`: PNG. Las de la 3.4 (780 × 1688): `rutinas` (Entrenamiento), `semana`, `semana-pendiente`, `tiburon` y `presa`.
+- `capturas/`: PNG. Las de la 3.4 (780 × 1688): `rutinas` (Entrenamiento), `semana`, `semana-pendiente`, `tiburon` y `presa`. De la 3.5: `elige`, `martillo`, `tigre`, `zorro` y `ballena`. La de `fases` y las `fase5` antiguas enseñan el mosasaurio, que ya no existe: no usarlas.
 
 ## Colores
 fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acción #2b4bd6 (solo relleno, con texto blanco), gráficas #4c6fff, texto #f1f4ff, texto suave #9aa7d4, enlaces y récords #a9c1ff, error #ff8273.
@@ -12,7 +12,7 @@ fondo #000000, superficie #0a1230, superficie alta #14235c, marino #0b1a4a, acci
 ## La aleta
 Cruza la pantalla de izquierda a derecha en lo que dura el descanso (90 s por defecto), a velocidad constante. Sube y baja 3 px: sin(ms / 420) × 3 + 2. Con «reducir movimiento» avanza igual, porque enseña cuánto queda, pero sin el vaivén.
 
-## Qué hace (versión 3.4)
+## Qué hace (versión 3.5)
 - Entrenos en vivo: kilos, repeticiones, lo que hiciste la última vez, calentamiento, descendentes, al fallo, RPE, superseries, notas.
 - Descanso automático por ejercicio, con aviso aunque la pantalla esté apagada (Android).
 - Te dice qué peso y repeticiones tocan hoy según tus últimas veces, y avisa si te has estancado en un ejercicio.
@@ -46,7 +46,7 @@ Los textos son propios. Los dibujos son de RepDB, pasados a gris y con el múscu
 - Bienvenida para quien estrena la app, con una página que presenta KCALculator (`capturas/bienvenida-0.png`, `capturas/bienvenida-3.png`).
 
 ## Novedades de la 2.0
-- **Tu tiburón** (2.5): animales en 3D hechos por artistas y un escaneo de un tiburón real, animados por nosotros. Los modelos van aparte en `app/animales/` y **los créditos son obligatorios** donde se enseñen: Great White Shark, de LasquetiSpice; Cretoxyrhina y Tylosaurus, de Julian Johnson-Mortimer (los tres CC BY 4.0, modificados); escaneo de ffish.asia / floraZia.com (CC0). Enlaces en `modelo/CREDITOS.md`. El animal crece con los kilos, las series y los récords. Seis fases: bebé (40 cm), cría (1,2 m), joven (2,4 m), gran blanco (3,8 m), megalodón (10 m) y mosasaurio (15 m). El tamaño no se pierde nunca; la fuerza baja un poco cada día que fallas, y los días de descanso no cuentan. Se ve en `capturas/fases.png`.
+- **Tu tiburón** (2.5): animales en 3D hechos por artistas y un escaneo de un tiburón real, animados por nosotros. Los modelos van aparte en `app/animales/` y **los créditos son obligatorios** donde se enseñen: Great White Shark, de LasquetiSpice; Cretoxyrhina, de Julian Johnson-Mortimer; Tiger Shark, de cebraVFX; Thresher Shark, de ALHipwell; Whale Shark 3D Model, de CanYuTsai (todos CC BY 4.0, modificados); escaneos (el pequeño y el martillo) de ffish.asia / floraZia.com (CC0). Enlaces en `modelo/CREDITOS.md`. El animal crece con los kilos, las series y los récords. Cinco fases: bebé (40 cm), cría (1,2 m), joven (2,4 m), gran blanco (3,8 m) y megalodón (10 m). **Desde la 3.5 se elige especie**: blanco, martillo, tigre, zorro o ballena; todas crecen igual y se cambia cuando se quiera. El mosasaurio ya no existe. El tamaño no se pierde nunca; la fuerza baja un poco cada día que fallas, y los días de descanso no cuentan. Se ve en `capturas/fases.png`.
 - **Fuerza**: baja un poco cada día que se falla y sube al entrenar. Los días de descanso marcados no cuentan.
 - El aviso de fin de descanso dice qué toca, con kilos y repeticiones. Las pulseras y relojes que reflejan los avisos del móvil lo enseñan.
 - Comida y entreno: resumen semanal con KCALculator. No anunciar hasta que salga KCALculator 7.1.

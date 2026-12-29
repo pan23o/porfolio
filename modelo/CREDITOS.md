@@ -7,7 +7,10 @@ Todos están modificados: menos triángulos, postura recta, colores, mandíbula 
 | Bebé, cría y joven | [Indonesian Whaler Shark](https://sketchfab.com/3d-models/cc0-indonesian-whaler-shark-c8c0853a047e4fefa0ce98be353bcf6a) (escaneo de un animal real) | ffish.asia / floraZia.com | CC0 |
 | Gran blanco | [Animated Swimming Great White Shark Loop](https://sketchfab.com/3d-models/animated-swimming-great-white-shark-loop-297ed35c6a5f43749b0ae189d991a3f1) | LasquetiSpice | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Megalodón | [Cretoxyrhina](https://sketchfab.com/3d-models/cretoxyrhina-cb6c498b19cf432ea8effdd71ab6b8d3) | Julian Johnson-Mortimer | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Mosasaurio | [Tylosaurus](https://sketchfab.com/3d-models/tylosaurus-17a0332ed82b4383ae9fda9fa32b1080) (púas añadidas) | Julian Johnson-Mortimer | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Martillo | [Smooth Hammerhead Shark](https://sketchfab.com/3d-models/cc0-smooth-hammerhead-shark-3d1e1898e87c4187bbf3e6a264a9f933) (escaneo de un animal real) | ffish.asia / floraZia.com | CC0 |
+| Tigre | [Tiger Shark](https://sketchfab.com/3d-models/tiger-shark-8a19770317984b4a9628934acd587a67) | cebraVFX | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Zorro | [Thresher Shark - High to Low Poly Sculpt](https://sketchfab.com/3d-models/thresher-shark-high-to-low-poly-sculpt-8cec073a919743038fd4a69fde7fe245) | ALHipwell | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Ballena | [Whale Shark 3D Model](https://sketchfab.com/3d-models/whale-shark-3d-modelzip-f9a2d0397d79403b82c57a2df59732d5) | CanYuTsai | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 Si se usan en otro sitio, los créditos van con ellos.
 
