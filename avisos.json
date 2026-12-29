@@ -1,13 +1,13 @@
 {
  "latest": {
-  "code": 308,
-  "label": "3.8",
-  "sha": "8ae7d9b52fe85f6478d1830cabfd2c6988527836bc16079442ea50392a23d622",
-  "size": 18578961,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.8.apk",
+  "code": 309,
+  "label": "3.9",
+  "sha": "480b4747db5944006354aeaed8f6b740b54f62556980c85a842859edfd699a68",
+  "size": 18579553,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.9.apk",
   "notes": [
-   "Tarjetas para compartir más limpias: el tiburón ahora es una silueta blanca minimalista",
-   "El azul se funde con el negro poco a poco, y las letras TIBURÓN del fondo también"
+   "El tiburón de las tarjetas, a lo bestia: enorme, con la boca abierta y lanzándose a morder tus números",
+   "Arreglado: con cifras cortas, el número pisaba el título de la tarjeta"
   ]
  }
 }
