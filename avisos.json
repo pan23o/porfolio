@@ -1,15 +1,13 @@
 {
  "latest": {
-  "code": 207,
-  "label": "2.7",
-  "sha": "79b5a889a8605c2f8027ba322191d1490bee63d1807928858e95a719599acff8",
-  "size": 7825631,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.7.apk",
+  "code": 208,
+  "label": "2.8",
+  "sha": "fe998ee6bf4481debb2ac67524ce8501bfadc92ac124b451db32fa1244dd8f2a",
+  "size": 7830307,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.8.apk",
   "notes": [
-   "Repite un ejercicio en el mismo entreno: en sus tres puntos, «Repetir con otro agarre»",
-   "Subtítulo para cada uno, como «Agarre abierto», y cada agarre recuerda sus propios kilos",
-   "«Separar en dos», para los que tienen juntas las series de dos agarres",
-   "Arreglado: al importar de Hevy se juntaban los ejercicios repetidos. Importa otra vez el mismo archivo y se separan solos"
+   "El descanso en las notificaciones, a lo grande: cuenta atrás enorme y la aleta avanzando",
+   "Mientras descansas hay un solo aviso; el del entreno vuelve al acabar"
   ]
  }
 }
