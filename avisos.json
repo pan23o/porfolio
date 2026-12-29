@@ -1,14 +1,15 @@
 {
  "latest": {
-  "code": 209,
-  "label": "2.9",
-  "sha": "0b6e9156fc02c23c82efae807ee7d4f58821c51a5f2aba7baa7a4349da19a0d1",
-  "size": 7831115,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-2.9.apk",
+  "code": 300,
+  "label": "3.0",
+  "sha": "6243e6d21691c264b866251720d4a4cbc7c485ab61d6ff7ac694c492735eb146",
+  "size": 10969556,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.0.apk",
   "notes": [
-   "Si terminas con algo sin hacer, te avisa de lo que falta",
-   "Descártalo solo por hoy: tu rutina no lo pierde y vuelve el próximo día",
-   "También en los tres puntos de cada ejercicio, y se puede recuperar mientras entrenas"
+   "Modo presa: cada semana hay un animal que cazar y le quitas vida entrenando",
+   "11 presas en 3D para tu colección, y un jefe cada mes: orca, calamar gigante, ballena…",
+   "Agrega amigos con un código y mira sus tiburones",
+   "Duelo semanal con cada amigo: gana quien más daño haga. Y puedes picarle"
   ]
  }
 }
