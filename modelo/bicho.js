@@ -1,7 +1,7 @@
 // ---------- tu tiburón: crece con lo que levantas y pierde fuerza los días que fallas ----------
 // No se guarda nada de él: sale entero de los entrenos, así que es el mismo en todos tus móviles.
 Object.assign(Logica, (L => {
-  const FASES = [{ n: 'Bebé', xp: 0, m: .4 }, { n: 'Cría', xp: 500, m: 1.2 }, { n: 'Joven', xp: 2500, m: 2.4 }, { n: 'Martillo', xp: 10000, m: 3.8 }, { n: 'Fiera', xp: 26000, m: 5.2 }, { n: 'Rey del mar', xp: 60000, m: 6.1 }]
+  const FASES = [{ n: 'Bebé', xp: 0, m: .4 }, { n: 'Cría', xp: 500, m: 1.2 }, { n: 'Joven', xp: 2500, m: 2.4 }, { n: 'Gran blanco', xp: 10000, m: 3.8 }, { n: 'Megalodón', xp: 26000, m: 10 }, { n: 'Mosasaurio', xp: 60000, m: 15 }]
   const SUBE = 8, BAJA = 6, SUELO = 10
   const mas = (d, n) => { const f = new Date(d + 'T12:00'); f.setDate(f.getDate() + n); return L.dia(+f) }, dow = d => (new Date(d + 'T12:00').getDay() + 6) % 7 + 1
   /** Lo que alimenta un entreno: series, kilos y récords. Con tope, para que un número mal puesto no lo dispare. */
@@ -10,7 +10,7 @@ Object.assign(Logica, (L => {
   function talla(xp) {
     let i = FASES.length - 1; while (i && xp < FASES[i].xp) i--
     const a = FASES[i], b = FASES[i + 1], k = b ? (xp - a.xp) / (b.xp - a.xp) : 0
-    return { fase: i, k, m: b ? a.m + (b.m - a.m) * k : Math.min(8, a.m + Math.log2(xp / a.xp) * .7) }
+    return { fase: i, k, m: b ? a.m + (b.m - a.m) * k : Math.min(20, a.m + Math.log2(xp / a.xp) * 1.5) }
   }
   /** Días de descanso que valían ese día: [1..7], o undefined si aún no se han elegido. */
   const libreEl = (aj, d) => (aj.libres || []).filter(x => x.d <= d).at(-1)?.l
@@ -43,11 +43,11 @@ function miBicho() {                                                            
 }
 // ---------- cómo se ve: cada fase tiene su cuerpo y la fuerza lo llena o lo deja en los huesos ----------
 const CUERPOS = [
-  { t: .5, gordo: .08, cria: 1, marcas: 0, fiera: 0, tono: [.46, .72, 1] }, { t: .53, gordo: .03, cria: .55, marcas: 0, fiera: 0, tono: [.38, .62, .98] }, { t: .59, gordo: -.02, cria: .16, marcas: 0, fiera: 0, tono: [.31, .53, .94] },
-  { t: .66, gordo: .05, cria: 0, marcas: .4, fiera: .15, tono: [.26, .44, .86] }, { t: .76, gordo: .11, cria: 0, marcas: .8, fiera: .6, tono: [.23, .37, .74] }, { t: .86, gordo: .16, cria: 0, marcas: 1, fiera: 1, tono: [.2, .31, .62] }]
+  { t: .8, gordo: 0, cria: 1, marcas: 0, fiera: 0, tono: [.2, .205, .215], raya: [.1, .1, .11] }, { t: .83, gordo: 0, cria: .74, marcas: 0, fiera: 0, tono: [.165, .175, .185], raya: [.08, .085, .09] }, { t: .87, gordo: 0, cria: .46, marcas: 0, fiera: .1, tono: [.13, .142, .152], raya: [.055, .06, .065] },
+  { t: .91, gordo: 0, cria: .2, marcas: .4, fiera: .4, tono: [.1, .113, .12], raya: [.035, .04, .043] }, { t: .96, gordo: .04, cria: 0, marcas: 1, fiera: .8, tono: [.066, .078, .08], raya: [.018, .022, .023] }, { t: .98, gordo: .03, cria: 0, marcas: 1, fiera: 1, mosa: 1, tono: [.03, .052, .07], raya: [.006, .012, .018] }]
 function cuerpoB(fase, k, f) {
   const a = CUERPOS[fase], b = CUERPOS[fase + 1] || a, x = (p, q) => p + (q - p) * k * .6, d = 1 - f / 100
-  return { t: a.t + (b.t - a.t) * k * .6, brio: .35 + .75 * f / 100, forma: { gordo: x(a.gordo, b.gordo) - .34 * Math.pow(d, 1.3), cria: x(a.cria, b.cria), marcas: a.marcas, fiera: x(a.fiera, b.fiera) * (1 - d * .6), palido: Math.pow(d, 1.4), tono: a.tono.map((v, i) => x(v, b.tono[i])) } }
+  return { t: a.t + (b.t - a.t) * k * .6, brio: .35 + .75 * f / 100, forma: { gordo: x(a.gordo, b.gordo) - .34 * Math.pow(d, 1.3), cria: x(a.cria, b.cria), marcas: a.marcas, mosa: a.mosa || 0, fiera: x(a.fiera, b.fiera) * (1 - d * .6), palido: Math.pow(d, 1.4), tono: a.tono.map((v, i) => x(v, b.tono[i])), raya: a.raya.map((v, i) => x(v, b.raya[i])) } }
 }
 const bic = { c: null, N: null }
 const quietoB = () => matchMedia('(prefers-reduced-motion:reduce)').matches
