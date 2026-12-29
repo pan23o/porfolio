@@ -1,16 +1,16 @@
 {
  "latest": {
-  "code": 304,
-  "label": "3.4",
-  "sha": "54bee32c22bc3d4e988077a45f080d2a5c54559d21b3357590669df060a76bea",
-  "size": 10980288,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.4.apk",
+  "code": 305,
+  "label": "3.5",
+  "sha": "8aae0da6be5da0604c2d9964cbf279c95b2022cb0495af0246a1f4b60edbfff7",
+  "size": 11359434,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.5.apk",
   "notes": [
-   "Mi semana: elige qué rutina toca cada día y sale la primera al entrar",
-   "Si te saltas un día, te lo guarda hasta el domingo; el lunes se empieza de cero",
-   "Entrenamiento, más limpio: la presa y los duelos están al tocar tu tiburón",
-   "Los títulos ya no se parten con la letra grande",
-   "«Más tarde» ya no calla las versiones siguientes"
+   "Elige tu tiburón: blanco, martillo, tigre, zorro o ballena. Todos en 3D realista y crecen de bebé a gigante",
+   "Cámbialo cuando quieras: conserva su tamaño y su fuerza",
+   "Fuera el dinosaurio: el megalodón es ahora la última fase",
+   "Tus amigos ven la especie que has elegido",
+   "En Entrenamiento ya se ve el tiburón entero, sin cortarle la aleta"
   ]
  }
 }
