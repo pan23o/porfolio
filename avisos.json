@@ -1,15 +1,14 @@
 {
  "latest": {
-  "code": 306,
-  "label": "3.6",
-  "sha": "c002999afdd1ad6e69a445ef279f46cdd0df993efa8447ac3cdcf51114d20c62",
-  "size": 16445821,
-  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.6.apk",
+  "code": 307,
+  "label": "3.7",
+  "sha": "da5589ee577ac5954780081f7fca3039b878ad7ddf06e1e69c5fd50e44ee6801",
+  "size": 18578341,
+  "url": "https://raw.githubusercontent.com/pan23o/porfolio/tiburon-avisos/Tiburon-3.7.apk",
   "notes": [
-   "Imágenes nuevas en todos los ejercicios: un tío musculado haciendo el movimiento entero",
-   "El músculo que trabajas sale en rojo fuerte y los que ayudan, en rojo más apagado",
-   "96 ejercicios nuevos de CrossFit, HYROX, boxeo, MMA y judo: ya son 326",
-   "Filtro por deporte en el buscador de ejercicios"
+   "75 ejercicios nuevos de gimnasio, 401 en total: máquinas, poleas, multipower, a una mano, a una pierna, abdomen y gomas",
+   "Imágenes corregidas: máquinas completas y el músculo se ve bien en peso muerto, buenos días, tríceps y más",
+   "Al importar de Hevy reconoce muchos más ejercicios en español"
   ]
  }
 }
