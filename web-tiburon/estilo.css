@@ -64,8 +64,9 @@ section:not(.mar){padding:clamp(90px,14vh,170px) var(--lado)}
 
 /* tu tiburón, de bebé a rey del mar */
 .crece{min-height:125svh;display:flex;align-items:center}.crece>.enc{width:min(100%,600px)}
-.crece h2{font-size:clamp(2.1rem,4.4vw,4.2rem)}
-.fase{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;margin-top:24px}.fase b{font-size:clamp(1.7rem,3vw,2.7rem);font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.1}.fase span{font-size:1.5rem;font-weight:750;color:var(--claro);font-variant-numeric:tabular-nums}.fase small{grid-column:1/-1;font-size:1rem;font-weight:550}
+.crece h2{font-size:clamp(2.1rem,3.8vw,3.8rem)}
+.fase{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;margin-top:24px}.fase b{font-size:clamp(1.7rem,3vw,2.7rem);font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.1}.fase span{white-space:nowrap;font-size:1.5rem;font-weight:750;color:var(--claro);font-variant-numeric:tabular-nums}.fase small{grid-column:1/-1;font-size:1rem;font-weight:550}
+#especies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:480px;margin-top:18px}#especies button{display:block;padding:0 0 6px;border:0;background:#0a1230;color:#fff;font-weight:650;font-size:15px;cursor:pointer}#especies img{display:block;width:100%;height:54px;object-fit:cover;margin-bottom:5px}#especies button:hover{background:#14235c}#especies button[aria-pressed=true]{background:var(--texto);color:#000;box-shadow:0 0 0 3px var(--texto)}
 .crece .mando{margin-top:14px}.crece .saltos{margin-top:10px}
 .brio{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:480px}.brio p,.tira{flex:1 0 100%}.brio p{font-weight:650}.brio p b{font-weight:850;font-variant-numeric:tabular-nums}
 .tira{height:12px;margin-bottom:8px;background:#a9c1ff40;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}.tira i{display:block;height:100%;background:var(--claro);transition:width .35s}
@@ -152,7 +153,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:34px;border:0;border-radiu
 .monton li p{margin-top:18px;max-width:34ch;font-size:1.2rem;font-weight:550}
 .monton img{align-self:end;width:100%;height:auto;margin-top:44px;border:9px solid #000;border-bottom:0;border-radius:36px 36px 0 0;translate:0 calc((1 - var(--v,1))*70px)}
 .azul{background:var(--accion)}.clara{background:var(--texto);color:#0a1230}.negra{background:#000;box-shadow:inset 0 0 0 2px #22367f}.negra img{border-color:#22367f}.celeste{background:var(--claro);color:#0a1230}
-.celeste .saltos{margin-top:18px}.celeste .saltos button:not([aria-pressed=true]){background:#0a1230;color:#fff}
+#cartas .saltos{margin-top:18px}#cartas .saltos button:not([aria-pressed=true]){background:#0a1230;color:#fff}#cartas .clara .saltos button[aria-pressed=true]{background:#2b4bd6;color:#fff}
 .dudas{display:grid;grid-template-columns:1fr 1fr;gap:70px 7vw}
 .dudas h2{font-size:clamp(1.8rem,3vw,2.8rem);margin-bottom:20px}
 .no{margin-top:22px;color:#b9c5ec;max-width:44ch}
@@ -180,7 +181,7 @@ footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{mar
  .telefono,.temas{grid-column:auto;grid-row:auto}.temas{margin-top:-26px}#temas{gap:6px}#temas button{height:48px}
  .telefono{justify-self:center;height:min(760px,82svh)}
  .musculos .cuenta{order:-1}
- .caza{grid-template-columns:minmax(0,1fr);gap:16px}.presa{gap:27svh}.presa .vida .boton{margin-top:0}#presas button{height:52px;padding:4px}#presas{gap:6px}
+ .caza{grid-template-columns:minmax(0,1fr);gap:16px}.presa{gap:27svh}.presa .vida .boton{margin-top:0}#presas button{height:52px;padding:4px}#presas{gap:6px}#especies{gap:6px;max-width:none;margin-top:12px}.fase b{font-size:min(1.7rem,6.6vw)}#especies button{font-size:13px}#especies img{height:42px}
  .monton li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;height:min(76svh,640px);padding:30px 22px 0;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
  .monton li>div{align-self:start}.monton img{align-self:start;justify-self:center;width:min(100%,330px);margin-top:26px;border-width:7px;border-radius:30px 30px 0 0}.monton ol{gap:20vh}.monton li p{margin-top:12px;font-size:1.08rem}
  h1{font-size:min(16.4vw,24svh);margin:4svh 0 auto -.04em}h1 span+span{text-align:left}
@@ -193,7 +194,7 @@ footer{padding:34px var(--lado) 44px;color:#b9c5ec;font-size:16px}footer p+p{mar
 @media(max-width:560px){
  body{font-size:17px}
  .marca{font-size:min(1.15rem,5vw);gap:8px}.marca svg{width:36px}.mar header .boton{padding:10px 20px 10px 14px}
- .pie .boton{width:100%}.celeste .saltos{gap:5px}.celeste .saltos button{padding:6px 14px 6px 10px;font-size:15px}
+ .pie .boton{width:100%}#cartas .saltos{gap:5px}#cartas .saltos button{padding:6px 14px 6px 10px;font-size:15px}
  .hoja{padding:18px 16px 20px}.hoja li{gap:9px;font-size:min(1rem,4.3vw)}.hoja li b{font-size:min(1.4rem,5.4vw)}.hoja li *{white-space:nowrap}.hoja .boton{width:100%}
  .telefono{border-width:5px;border-radius:30px;width:calc(100vw - 20px);max-width:390px;margin:0 -8px}.telefono iframe{border-radius:25px}
 }

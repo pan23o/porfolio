@@ -20,7 +20,7 @@ const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const estrecho=()=>innerWidth<=900,mez=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t);
 const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 90 a ti
  inicio:[{x:.03,y:-.36,z:.4,yaw:42,pitch:-3,roll:7,talla:1.06,jaw:.35},{x:-.03,y:-.08,z:.3,yaw:54,pitch:-7,roll:8,talla:.66,jaw:.4}],
- crece:[{x:.61,y:.04,z:0,yaw:128,pitch:-3,roll:-4,talla:1.04,jaw:.2,crece:1},{x:.1,y:.53,z:0,yaw:128,pitch:-3,roll:-4,talla:.5,jaw:.2,crece:1}],
+ crece:[{x:.61,y:.04,z:0,yaw:128,pitch:-3,roll:-4,talla:1.04,jaw:.2,crece:1},{x:.08,y:.61,z:0,yaw:128,pitch:-3,roll:-4,talla:.47,jaw:.2,crece:1}],
  presa:[{x:-.46,y:-.02,z:0,yaw:20,pitch:-2,roll:4,talla:.86,jaw:.25,caza:1},{x:-.36,y:.09,z:0,yaw:22,pitch:-2,roll:4,talla:.37,jaw:.25,caza:1}],
  series:[{x:.6,y:-.02,z:0,yaw:118,pitch:-4,roll:-6,talla:1.2,jaw:.12},{x:.1,y:.47,z:0,yaw:118,pitch:-4,roll:-6,talla:.64,jaw:.12}],
  app:[{x:.62,y:.66,z:-1.6,yaw:172,pitch:4,roll:0,talla:1.35,jaw:0},{x:0,y:-.25,z:-3,yaw:170,pitch:4,roll:0,talla:.8,jaw:0,tenue:1}],
@@ -35,15 +35,22 @@ const POSES={// x, y en medias pantallas; z hacia ti; yaw 0 mira a la derecha y 
 for(const l of Object.values(POSES))for(const p of l){p.crece??=0;p.tenue??=0;p.caza??=0}// tenue: en el móvil pasa por detrás del texto y no puede estorbar
 /* tu tiburón: las mismas fases, medidas y cuerpos que en la app */
 const FASES=[// nombre, puntos, metros, tamaño en la web
- ['Bebé',0,.4,.5],['Cría',500,1.2,.54],['Joven',2500,2.4,.6],['Gran blanco',10000,3.8,.67],['Megalodón',26000,10,.79],['Mosasaurio',60000,15,.86]];
+ ['Bebé',0,.4,.5],['Cría',500,1.2,.54],['Joven',2500,2.4,.6],['Gran blanco',10000,3.8,.67],['Megalodón',26000,10,.79]];
 const CUERPOS=[
  {ani:'whaler',boca:.4,fino:1,cria:1,claro:.85,lomo:.75,gris:.45,tinte:[1,1,1],fiera:0},{ani:'whaler',boca:.4,fino:1,cria:.45,claro:.75,lomo:.9,gris:.4,tinte:[.98,1,1.02],fiera:0},{ani:'whaler',boca:.4,fino:1.1,cria:0,claro:.65,lomo:1,gris:.4,tinte:[.92,1,1.08],fiera:.1},
- {ani:'blanco',fino:1,cria:0,claro:.78,lomo:.3,gris:.2,tinte:[.96,1,1.03],fiera:.35},{ani:'creto',fino:1.06,cria:0,claro:.95,gris:.6,tinte:[.93,1,1.05],fiera:.8},{ani:'tylo',fino:1,cria:0,claro:.8,gris:.75,liso:.5,tinte:[.72,1,1.18],fiera:1}];
+ {ani:'blanco',fino:1,cria:0,claro:.78,lomo:.3,gris:.2,tinte:[.96,1,1.03],fiera:.35},{ani:'creto',fino:1.06,cria:0,claro:.95,gris:.6,tinte:[.93,1,1.05],fiera:.8}];
+// las demás especies son el mismo animal de bebé a gigante, igual que en la app
+const crece5=(ani,{claro=.85,fiera=1,...o})=>[[1,1,1.08,0],[.45,1,1.03,0],[0,1.03,1,.1],[0,1.07,.93,.35],[0,1.13,.82,.8]].map(([cria,fino,c,f])=>({ani,lomo:0,gris:0,tinte:[1,1,1],...o,cria,fino,claro:c*claro,fiera:f*fiera}));
+const ESPECIES=[// foto, nombre, las dos últimas fases, tamaño y cuerpos
+ ['blanco','Blanco',['Gran blanco','Megalodón'],1,CUERPOS],['martillo','Martillo',['Gran martillo','Martillo colosal'],1,crece5('martillo',{alto:26,boca:.6,claro:.8,lomo:.8,gris:.45,tinte:[.96,1,1.04]})],
+ ['tigre','Tigre',['Tigre adulto','Tigre colosal'],1,crece5('tigre',{boca:.8,claro:.75,lomo:.45})],['zorro','Zorro',['Zorro adulto','Zorro colosal'],1.06,crece5('zorro',{boca:.5,claro:1.1,fiera:.5})],['ballena','Ballena',['Ballena adulta','Ballena colosal'],1,crece5('ballenat',{boca:.6,fiera:.5})]];
+const DE={};for(const[,,,t,c]of ESPECIES)c.forEach((q,j)=>{const d=DE[q.ani]??={c,t,lo:j};d.hi=j});
+let especie=0;const nomFase=i=>i>2?ESPECIES[especie][2][i-3]:FASES[i][0];
 let edad=0,brio=80,animal='creto',cambio=0;
-const cuerpo=(n,f,c)=>{const i=Math.min(4,Math.floor(n)),k=Math.min(1,n-i),d=1-f/100;
- // el cuerpo es el del animal que se ve; entre los tres primeros, que son el mismo, crece poco a poco
- const u=CUERPOS.findIndex(q=>q.ani===animal),h=animal==='whaler'?Math.min(2,Math.max(0,n)):u,a=CUERPOS[Math.floor(h)],b=CUERPOS[Math.ceil(h)],x=z=>mez(a[z],b[z],h%1);
- return{t:mez(1,mez(FASES[i][3],FASES[i+1][3],k)/.66,c),forma:{...a,fino:x('fino'),claro:x('claro'),cria:x('cria'),fiera:x('fiera')*(1-d*.6*c),gordo:c*(.05*f/100-.3*Math.pow(d,1.3)),palido:c*Math.pow(d,1.4)}}};
+const cuerpo=(n,f,c)=>{const i=Math.min(3,Math.floor(n)),k=Math.min(1,n-i),d=1-f/100;
+ // el cuerpo es el del animal que se ve; mientras no cambie de animal, crece poco a poco
+ const D=DE[animal],h=Math.min(D.hi,Math.max(D.lo,n)),a=D.c[Math.floor(h)],b=D.c[Math.ceil(h)],x=z=>mez(a[z],b[z],h%1);
+ return{t:mez(1,mez(FASES[i][3],FASES[i+1][3],k)*D.t/.66,c),forma:{...a,fino:x('fino'),claro:x('claro'),cria:x('cria'),fiera:x('fiera')*(1-d*.6*c),gordo:c*(.05*f/100-.3*Math.pow(d,1.3)),palido:c*Math.pow(d,1.4)}}};
 /* sonidos hechos con código, sin archivos: solo suenan después de tocar algo, y el botón los calla */
 const Son=(()=>{
  let c=null,sal=null,buf=null,si=true;const ult={};try{si=localStorage.getItem('sonido')!=='no'}catch{}
@@ -79,13 +86,13 @@ try{T=Tiburon($('tiburon'))}catch(e){console.warn('Sin WebGL: la web sigue sin e
 let sinAnimal=!T,llego=false;if(T){
  addEventListener('sinanimal',()=>sinAnimal=true);
  addEventListener('animal',()=>{if(!llego&&Tiburon.hay('creto')){llego=true;if(!entra&&!quieto){E.y=-2.1;vE.y=0}}if(quieto)pinta(0)});Tiburon.pide('creto');
- const cerca=(m,...l)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();l.forEach(Tiburon.pide)}},{rootMargin:m}).observe($('crece'));cerca('1200px','whaler','blanco');cerca('0px','tylo')}
-// qué animal toca: en «crece», el de la fase; en el resto de la página, siempre el megalodón
-const toca=c=>c>.5?CUERPOS[Math.min(5,Math.floor(edad+.001))].ani:'creto';
-// y cómo cambia: el mosasaurio, en pleno mordisco con la boca delante de ti; los otros, dando una vuelta sobre sí mismos
+ const cerca=(m,...l)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();l.forEach(Tiburon.pide)}},{rootMargin:m}).observe($('crece'));cerca('1200px','whaler','blanco')}
+// qué animal toca: en «crece», el de tu especie y tu fase; en el resto de la página, siempre el megalodón
+const toca=c=>c>.5?ESPECIES[especie][4][Math.min(4,Math.floor(edad+.001))].ani:'creto';
+// y cómo cambia: dando una vuelta sobre sí mismo
 function muda(ms,c){const a=toca(c);
  if(cambio){const g=(ms-cambio)/620;if(g>=.5&&Tiburon.hay(a))animal=a;if(g>=1)cambio=0;else return 360*suave(g)}
- else if(a!==animal&&!golpe&&T&&Tiburon.hay(a)){if(quieto)animal=a;else if(c>.5&&(a==='tylo'||animal==='tylo'))muerde(()=>{const b=toca(1);if(Tiburon.hay(b))animal=b});else cambio=ms}
+ else if(a!==animal&&!golpe&&T&&Tiburon.hay(a)){if(quieto)animal=a;else cambio=ms}
  return 0}
 /* las medidas se toman al cambiar la página, nunca al deslizar */
 const mide=()=>{alto=innerHeight;tope=Math.max(1,document.documentElement.scrollHeight-alto);const e=+estrecho(),am=document.querySelector('.alli').getBoundingClientRect(),al=am.top+scrollY,kc=$('kcal').getBoundingClientRect().top+scrollY;
@@ -118,7 +125,7 @@ function pinta(ms){
  // paseo tranquilo cuando no pasa nada
  p.x+=cal*(Math.sin(s*.41)*.022+Math.sin(s*.23+1)*.014+E.mx*.03);p.y+=cal*(Math.sin(s*.53)*.018+Math.sin(s*.31+2)*.013-E.my*.03);
  p.yaw+=cal*(Math.sin(s*.33)*4+Math.sin(s*.19+1)*3+E.mx*9);
- const vuelta=muda(ms,p.crece),cu=cuerpo(muelle('edad',edad,dt),muelle('brio',brio,dt),Math.min(1,Math.max(0,p.crece)));const mo=animal==='tylo';p.roll+=vuelta;p.talla*=cu.t*(mo?mez(.9,1,Math.min(1,p.crece)):1);p.jaw=p.jaw*(mo?.65:1)*(1-cu.forma.cria*.95)+Math.min(1,p.crece)*cu.forma.fiera*.42;
+ const vuelta=muda(ms,p.crece),cu=cuerpo(muelle('edad',edad,dt),muelle('brio',brio,dt),Math.min(1,Math.max(0,p.crece)));p.roll+=vuelta;p.talla*=cu.t;p.jaw=p.jaw*(1-cu.forma.cria*.95)+Math.min(1,p.crece)*cu.forma.fiera*.42;
  let g=0,extra=0;
  if(golpe){// toma impulso, embiste, cierra, sacude la presa y se va
   g=(ms-golpe)/1500;
@@ -199,14 +206,15 @@ mide();if(quieto)addEventListener('scroll',()=>pinta(0),{passive:true});requestA
 $('muerde').onclick=()=>muerde();$('inicio').addEventListener('click',e=>{if(!e.target.closest('a,button'))muerde()});
 
 /* crece con lo que levantas y pierde fuerza si faltas */
-{const XP=170,r=$('m-crece'),bt=[],nombre=m=>m<1?nf(Math.round(m*100))+' cm':nf(Math.round(m*10)/10)+' m',como=m=>m<1?'Cabe en una bañera':m<2?'Como una persona tumbada':m<4?'Como una barca pequeña':m<6?'Más largo que un coche':m<10?'Como una furgoneta larga':m<15?'Como un autobús':'Más largo que un autobús';
+{const XP=170,r=$('m-crece'),bt=[],nombre=m=>m<1?nf(Math.round(m*100))+' cm':nf(Math.round(m*10)/10)+' m',como=m=>m<1?'Cabe en una bañera':m<2?'Como una persona tumbada':m<4?'Como una barca pequeña':m<6?'Más largo que un coche':m<10?'Como una furgoneta larga':'Como un autobús';
  let auto=0,antes=-1;
- const ve=()=>{edad=r.value/100;const i=Math.min(5,Math.floor(edad)),A=FASES[i],B=FASES[Math.min(5,i+1)],k=edad-i,m=mez(A[2],B[2],k),n=Math.round(mez(A[1],B[1],k)/XP);
-  $('fase').textContent=A[0];$('metros').textContent=nombre(m);$('como').textContent=como(m);$('o-crece').textContent=nf(n);r.style.setProperty('--p',edad*20+'%');r.setAttribute('aria-valuetext',`${n} entrenos: ${A[0]}, ${nombre(m)}`);
+ const ve=()=>{edad=r.value/100;const i=Math.min(4,Math.floor(edad)),A=FASES[i],B=FASES[Math.min(4,i+1)],k=edad-i,m=mez(A[2],B[2],k),n=Math.round(mez(A[1],B[1],k)/XP);
+  $('fase').textContent=nomFase(i);$('metros').textContent=nombre(m);$('como').textContent=como(m);$('o-crece').textContent=nf(n);r.style.setProperty('--p',edad*25+'%');r.setAttribute('aria-valuetext',`${n} entrenos: ${nomFase(i)}, ${nombre(m)}`);
   bt.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(antes>=0&&i!==antes)Son.notas(i>antes?[330,440+i*60]:[440+i*60,330],{paso:.08,dura:.25,vol:.2,tipo:'triangle'});antes=i;if(quieto)pinta(0)};
  const fuerza=()=>{$('fuerza').textContent=brio;$('barra').style.width=brio+'%';$('animo').textContent=brio>=85?'A tope.':brio>=60?'Fuerte.':brio>=35?'Aguanta.':brio>10?'Flojo. Le hace falta un entreno.':'Dormido. El tamaño no lo pierde.';if(quieto)pinta(0)};
  const para=()=>{cancelAnimationFrame(auto)},va=(meta,ms)=>{para();const de=+r.value,t0=performance.now();if(quieto){r.value=meta;return ve()}const f=t=>{const u=Math.min(1,(t-t0)/ms);r.value=mez(de,meta,suave(u));ve();if(u<1)auto=requestAnimationFrame(f)};auto=requestAnimationFrame(f)};
  FASES.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=()=>va(i*100,700);$('fases').append(b);bt.push(b)});
+ ESPECIES.forEach(([k,n],j)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<img src="app/animales/foto/t-${k}.webp" width="260" height="140" alt="" loading="lazy"><span>${n}</span>`;b.onclick=()=>{especie=j;marca($('especies'),j);bt.forEach((x,i)=>x.textContent=nomFase(i));if(T)Tiburon.pide(toca(1));if(+r.value<200)va(300,1200);else ve();burbuja(300+j*60)};$('especies').append(b)});marca($('especies'),0);
  r.oninput=()=>{para();ve();if(Son.cada('crece',70))Son.tono(300-edad*36,{hasta:200-edad*24,dura:.1,vol:.16})};
  $('entrena').onclick=()=>{brio=Math.min(100,brio+8);fuerza();muerde()};
  $('falta').onclick=()=>{brio=Math.max(10,brio-6);fuerza();Son.tono(260,{hasta:120,dura:.3,vol:.2,tipo:'triangle'})};
@@ -233,7 +241,7 @@ $('hecha').onclick=()=>{if(van===3){van=0;$('dice').textContent='Te toca la prim
 $('dice').textContent='Te toca la primera.';filas();
 
 /* la app de verdad, cuando te acercas */
-const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes ver las seis fases.'],['presa','Modo presa','La presa de esta semana y tu colección. Toca una que ya esté cazada para verla nadar.'],['amigos','Amigos','Dos amigos inventados. Entra en Álex para ver el duelo y pícale.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Rutinas','Abre una, o entra en Explorar y añade uno de los programas hechos.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
+const PANTALLAS=[['bicho','Tu tiburón','Tócalo y muerde. Más abajo puedes cambiar de especie.'],['presa','Modo presa','La presa de esta semana y tu colección. Toca una que ya esté cazada para verla nadar.'],['amigos','Amigos','Dos amigos inventados. Entra en Álex para ver el duelo y pícale.'],['entreno','Entreno en marcha','Marca una serie con el botón de la derecha: apunta lo de la última vez y empieza el descanso.'],['rutinas','Tu semana','Toca la tira de los días y elige qué rutina va en cada uno.'],['ejercicios','Ejercicios','Entra en uno: el dibujo se mueve y te marca en rojo el músculo que trabaja.'],['comida','Comida y entreno','Una semana inventada. En la app sale con lo que apuntas en KCALculator.'],['progreso','Perfil','Cambia entre volumen, tiempo, kcal y series. También están las medidas y los récords.'],['resumen','Tu año','Toca para bajar y arrastra el dedo: el tiburón te sigue y caza peces.']];
 let marco,pant=0;
 // la app está hecha para 340 px o más: en móviles más estrechos se encoge entera
 const cabe=()=>{const t=$('telefono');t.style.setProperty('--z',Math.min(1,t.clientWidth/340))};cabe();addEventListener('resize',cabe);
@@ -260,9 +268,11 @@ $('ve-comida').onclick=veComida;if(location.hash==='#comida')addEventListener('l
   cs.forEach((c,i)=>{const sig=i+1<cs.length?Math.min(1,Math.max(0,1-(tops[i+1]-H*.09-(i+1)*20)/(H*.7))):0;c.style.setProperty('--s',(1-sig*.05).toFixed(4));c.style.setProperty('--v',Math.min(1,Math.max(0,1-(tops[i]-H*.09)/(H*.7))).toFixed(3))})};
  if(!quieto){addEventListener('scroll',()=>{if(!pide){pide=true;requestAnimationFrame(apila)}},{passive:true});addEventListener('resize',apila);apila()}}
 
-/* las tarjetas que se comparten: nombre, imagen y qué se ve */
-{const D=[['Entreno',3,'Tarjeta de un entreno con el tiburón a por la presa de la semana'],['Tu año',0,'Tarjeta del año con un gran blanco y 786.912 kilos movidos'],['Días',1,'Tarjeta del año con 39 días de entreno en el calendario'],['Músculos',2,'Tarjeta del año con los músculos más trabajados']],im=$('historia');im.alt=D[0][2];
- grupo($('disenos'),D.map(d=>d[0]),i=>{im.src=`img/historia-${D[i][1]}.webp`;im.alt=D[i][2]})}
+/* tarjetas con varias capturas: botón, imagen y qué se ve */
+const album=(caja,id,D)=>{const im=$(id);im.alt=D[0][2];grupo($(caja),D.map(d=>d[0]),i=>{im.src=`img/${D[i][1]}.webp`;im.alt=D[i][2]})};
+album('disenos','historia',[['Entreno','historia-3','Tarjeta de un entreno con el tiburón a por la presa de la semana'],['Tu año','historia-0','Tarjeta del año con un gran blanco y 786.912 kilos movidos'],['Días','historia-1','Tarjeta del año con 39 días de entreno en el calendario'],['Músculos','historia-2','Tarjeta del año con los músculos más trabajados']]);
+album('v-semana','f-semana',[['Hoy','semana-0','Entrenamiento: hoy martes toca Tirón y queda pendiente el Empuje del lunes'],['Tus días','semana-1','Mi semana: una rutina o descanso para cada día'],['Pendiente','semana-2','Día de descanso con el entreno del lunes sin hacer']]);
+album('v-tiburon','f-tiburon',[['Tu tiburón','tiburon','Un gran blanco de 5,74 metros con fuerza 88 de 100'],['Especies','elige','Elige tu tiburón: blanco, martillo, tigre, zorro o ballena'],['Presa','presa','Modo presa: el tiburón detrás de una raya águila'],['Duelo','duelo','Duelo de la semana con Álex: su tiburón delante del tuyo y la vida de cada uno']]);
 
 /* kcal: la fórmula de la app (MET menos 1, por peso y horas) */
 const MET=[3.5,5,6];let duro=1;
